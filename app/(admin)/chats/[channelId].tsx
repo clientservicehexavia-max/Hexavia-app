@@ -1312,7 +1312,7 @@ export default function ChatScreen() {
                         : ["top", "left", "right"]
                     : isIOS
                       ? ["left", "right", "bottom"]
-                      : ["top", "left", "right"]
+                      : ["top", "left", "right", "bottom"]
             }
         >
             <StatusBar style="dark" />
