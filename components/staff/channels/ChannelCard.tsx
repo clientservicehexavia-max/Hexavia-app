@@ -149,9 +149,9 @@ function ChannelCard({
                 onJoin(item.code);
               }
             }}
-            className="bg-white px-4 py-1.5 rounded-xl active:opacity-80 shadow-sm"
+            className="bg-white dark:bg-[#151D30] px-4 py-1.5 rounded-xl active:opacity-80 shadow-sm"
           >
-            <Text className="text-gray-900 font-kumbhBold text-[13px]">
+            <Text className="text-gray-900 dark:text-slate-50 font-kumbhBold text-[13px]">
               Join
             </Text>
           </Pressable>

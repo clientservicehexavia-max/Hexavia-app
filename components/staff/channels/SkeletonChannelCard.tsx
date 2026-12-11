@@ -1,13 +1,19 @@
+import { useAppTheme } from "@/hooks/useAppTheme";
 import React, { useEffect, useRef } from "react";
 import { Animated, View } from "react-native";
 
 export default function SkeletonChannelCard({
   width,
   gap,
+  height = 200,
 }: {
   width: number;
   gap: number;
+  height?: number;
 }) {
+  const { isDark } = useAppTheme();
+  const baseBg = isDark ? "#151D30" : "#F3F4F6";
+  const blockBg = isDark ? "#243049" : "#E5E7EB";
   const pulse = useRef(new Animated.Value(0.3)).current;
 
   useEffect(() => {
@@ -23,7 +29,7 @@ export default function SkeletonChannelCard({
           duration: 700,
           useNativeDriver: false,
         }),
-      ])
+      ]),
     );
     loop.start();
     return () => loop.stop();
@@ -36,9 +42,9 @@ export default function SkeletonChannelCard({
         marginRight: gap,
         borderRadius: 24,
         padding: 16,
-        backgroundColor: "#F3F4F6",
+        backgroundColor: baseBg,
         opacity: pulse,
-        height: 200,
+        height,
       }}
     >
       <View
@@ -46,7 +52,7 @@ export default function SkeletonChannelCard({
           width: 56,
           height: 56,
           borderRadius: 16,
-          backgroundColor: "#E5E7EB",
+          backgroundColor: blockBg,
           marginBottom: 12,
         }}
       />
@@ -54,7 +60,7 @@ export default function SkeletonChannelCard({
         style={{
           height: 18,
           borderRadius: 8,
-          backgroundColor: "#E5E7EB",
+          backgroundColor: blockBg,
           width: "70%",
         }}
       />
@@ -62,7 +68,7 @@ export default function SkeletonChannelCard({
         style={{
           height: 12,
           borderRadius: 8,
-          backgroundColor: "#E5E7EB",
+          backgroundColor: blockBg,
           width: "90%",
           marginTop: 10,
         }}
@@ -71,7 +77,7 @@ export default function SkeletonChannelCard({
         style={{
           height: 12,
           borderRadius: 8,
-          backgroundColor: "#E5E7EB",
+          backgroundColor: blockBg,
           width: "55%",
           marginTop: 8,
         }}

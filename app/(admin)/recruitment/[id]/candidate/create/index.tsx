@@ -166,7 +166,7 @@ export default function AddCandidateScreen() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             <PlatformAdaptiveHeader
                 title={isEditMode ? "Edit Candidate" : "Add Candidate"}
@@ -212,26 +212,26 @@ export default function AddCandidateScreen() {
                         </Field>
 
                         <Field label="Email">
-                            <View className="h-14 justify-center rounded-2xl border border-gray-200 bg-white px-4">
+                            <View className="h-14 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                                 <CustomTextInput
                                     value={email}
                                     onChangeText={setEmail}
                                     placeholder="candidate@email.com"
                                     keyboardType="email-address"
                                     autoCapitalize="none"
-                                    className="font-kumbh text-base text-[#111827]"
+                                    className="font-kumbh text-base text-[#111827] dark:text-slate-50"
                                 />
                             </View>
                         </Field>
 
                         <Field label="Phone Number">
-                            <View className="h-14 justify-center rounded-2xl border border-gray-200 bg-white px-4">
+                            <View className="h-14 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                                 <CustomTextInput
                                     value={phone}
                                     onChangeText={setPhone}
                                     placeholder="Phone number"
                                     keyboardType="phone-pad"
-                                    className="font-kumbh text-base text-[#111827]"
+                                    className="font-kumbh text-base text-[#111827] dark:text-slate-50"
                                 />
                             </View>
                         </Field>
@@ -288,14 +288,14 @@ export default function AddCandidateScreen() {
                                             className={`rounded-full border px-3.5 py-2 ${
                                                 active
                                                     ? "border-[#4C5FAB] bg-[#4C5FAB]"
-                                                    : "border-gray-200 bg-white"
+                                                    : "border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                                             }`}
                                         >
                                             <Text
                                                 className={`text-xs font-kumbhBold ${
                                                     active
                                                         ? "text-white"
-                                                        : "text-[#374151]"
+                                                        : "text-[#374151] dark:text-slate-200"
                                                 }`}
                                             >
                                                 {state}

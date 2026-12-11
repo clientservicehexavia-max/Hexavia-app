@@ -1,6 +1,7 @@
 import CustomTextInput from "@/components/ui/CustomInput";
 import HexButton from "@/components/ui/HexButton";
 import { showSuccess } from "@/components/ui/toast";
+import { useAppTheme } from "@/hooks/useAppTheme";
 import { joinChannel } from "@/redux/auth/auth.thunks";
 import { useAppDispatch } from "@/store/hooks";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -47,6 +48,7 @@ const schema = yup.object({
 
 export default function SignupFinalScreen() {
   const router = useRouter();
+  const { isDark, colors } = useAppTheme();
   const toast = useToast();
   const [showPass, setShowPass] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
@@ -75,7 +77,7 @@ export default function SignupFinalScreen() {
           channelCode: `#${values.channelCode}`,
           password: values.password,
           phoneNumber,
-        })
+        }),
       ).unwrap();
 
       showSuccess("Account ready. Please log in.");
@@ -89,9 +91,9 @@ export default function SignupFinalScreen() {
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
       <SafeAreaView
         edges={["top", "left", "right", "bottom"]}
-        className="flex-1 bg-[#F5F7FB]"
+        className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
       >
-        <StatusBar style="dark" />
+        <StatusBar style={isDark ? "light" : "dark"} />
 
         <KeyboardAwareScrollView
           enableOnAndroid
@@ -104,17 +106,17 @@ export default function SignupFinalScreen() {
         >
           {/* Progress (step 3 active) */}
           <View className="flex-row justify-between gap-2">
-            <View className="h-1.5 flex-1 rounded-full bg-gray-200" />
-            <View className="h-1.5 flex-1 rounded-full bg-gray-200" />
+            <View className="h-1.5 flex-1 rounded-full bg-gray-200 dark:bg-[#27344E]" />
+            <View className="h-1.5 flex-1 rounded-full bg-gray-200 dark:bg-[#27344E]" />
             <View className="h-1.5 flex-1 rounded-full bg-primary" />
           </View>
 
           {/* Header */}
           <View className="mt-6 mb-7">
-            <Text className="font-kumbhBold text-3xl text-[#111827]">
+            <Text className="font-kumbhBold text-3xl text-[#111827] dark:text-slate-50">
               Create an Account
             </Text>
-            <Text className="mt-2 font-kumbh text-[15px] leading-6 text-gray-500">
+            <Text className="mt-2 font-kumbh text-[15px] leading-6 text-gray-500 dark:text-slate-400">
               Manage projects, oversee finances, and stay connected with your
               team all within Hexavian ERP.
             </Text>
@@ -122,7 +124,7 @@ export default function SignupFinalScreen() {
 
           {/* Project Code */}
           <View>
-            <Text className="mb-2 font-kumbhBold text-sm text-[#374151]">
+            <Text className="mb-2 font-kumbhBold text-sm text-[#374151] dark:text-slate-200">
               Project Code
             </Text>
             <Controller
@@ -132,13 +134,15 @@ export default function SignupFinalScreen() {
                 const isFocused = focusedField === "channelCode";
                 return (
                   <View
-                    className={`h-14 w-full flex-row items-center rounded-2xl border bg-white px-4 ${
-                      isFocused ? "border-primary" : "border-gray-200"
+                    className={`h-14 w-full flex-row items-center rounded-2xl border bg-white dark:bg-[#151D30] px-4 ${
+                      isFocused
+                        ? "border-primary dark:border-[#93A8FF]"
+                        : "border-gray-200 dark:border-[#27344E]"
                     }`}
                   >
                     <Hash
                       size={18}
-                      color={isFocused ? "#4C5FAB" : "#6B7280"}
+                      color={isFocused ? colors.primary : colors.iconMuted}
                     />
                     <CustomTextInput
                       placeholder="Enter Project Code"
@@ -160,13 +164,13 @@ export default function SignupFinalScreen() {
             />
 
             {/* 👇 Note about default code */}
-            <Text className="mt-1.5 font-kumbh text-xs text-gray-400">
+            <Text className="mt-1.5 font-kumbh text-xs text-gray-400 dark:text-slate-400">
               Default channel code is{" "}
               <Text className="font-kumbhBold">1234</Text>.
             </Text>
 
             {errors.channelCode && (
-              <Text className="mt-1 font-kumbh text-xs text-red-500">
+              <Text className="mt-1 font-kumbh text-xs text-red-500 dark:text-red-400">
                 {errors.channelCode.message}
               </Text>
             )}
@@ -174,7 +178,7 @@ export default function SignupFinalScreen() {
 
           {/* Password */}
           <View className="mt-4">
-            <Text className="mb-2 font-kumbhBold text-sm text-[#374151]">
+            <Text className="mb-2 font-kumbhBold text-sm text-[#374151] dark:text-slate-200">
               Password
             </Text>
             <Controller
@@ -184,13 +188,15 @@ export default function SignupFinalScreen() {
                 const isFocused = focusedField === "password";
                 return (
                   <View
-                    className={`h-14 w-full flex-row items-center rounded-2xl border bg-white px-4 ${
-                      isFocused ? "border-primary" : "border-gray-200"
+                    className={`h-14 w-full flex-row items-center rounded-2xl border bg-white dark:bg-[#151D30] px-4 ${
+                      isFocused
+                        ? "border-primary dark:border-[#93A8FF]"
+                        : "border-gray-200 dark:border-[#27344E]"
                     }`}
                   >
                     <Lock
                       size={18}
-                      color={isFocused ? "#4C5FAB" : "#6B7280"}
+                      color={isFocused ? colors.primary : colors.iconMuted}
                     />
                     <CustomTextInput
                       placeholder="Enter Password"
@@ -206,11 +212,14 @@ export default function SignupFinalScreen() {
                       value={value}
                       className="ml-3 h-full flex-1 text-[16px]"
                     />
-                    <Pressable onPress={() => setShowPass((s) => !s)} hitSlop={8}>
+                    <Pressable
+                      onPress={() => setShowPass((s) => !s)}
+                      hitSlop={8}
+                    >
                       {showPass ? (
-                        <EyeOff size={20} color="#6B7280" />
+                        <EyeOff size={20} color={colors.iconMuted} />
                       ) : (
-                        <Eye size={20} color="#6B7280" />
+                        <Eye size={20} color={colors.iconMuted} />
                       )}
                     </Pressable>
                   </View>
@@ -218,7 +227,7 @@ export default function SignupFinalScreen() {
               }}
             />
             {errors.password && (
-              <Text className="mt-1.5 font-kumbh text-xs text-red-500">
+              <Text className="mt-1.5 font-kumbh text-xs text-red-500 dark:text-red-400">
                 {errors.password.message}
               </Text>
             )}
@@ -226,7 +235,7 @@ export default function SignupFinalScreen() {
 
           {/* Confirm Password */}
           <View className="mt-4">
-            <Text className="mb-2 font-kumbhBold text-sm text-[#374151]">
+            <Text className="mb-2 font-kumbhBold text-sm text-[#374151] dark:text-slate-200">
               Password Confirm
             </Text>
             <Controller
@@ -236,13 +245,15 @@ export default function SignupFinalScreen() {
                 const isFocused = focusedField === "confirmPassword";
                 return (
                   <View
-                    className={`h-14 w-full flex-row items-center rounded-2xl border bg-white px-4 ${
-                      isFocused ? "border-primary" : "border-gray-200"
+                    className={`h-14 w-full flex-row items-center rounded-2xl border bg-white dark:bg-[#151D30] px-4 ${
+                      isFocused
+                        ? "border-primary dark:border-[#93A8FF]"
+                        : "border-gray-200 dark:border-[#27344E]"
                     }`}
                   >
                     <Lock
                       size={18}
-                      color={isFocused ? "#4C5FAB" : "#6B7280"}
+                      color={isFocused ? colors.primary : colors.iconMuted}
                     />
                     <CustomTextInput
                       placeholder="Re-enter Password"
@@ -263,9 +274,9 @@ export default function SignupFinalScreen() {
                       hitSlop={8}
                     >
                       {showConfirm ? (
-                        <EyeOff size={20} color="#6B7280" />
+                        <EyeOff size={20} color={colors.iconMuted} />
                       ) : (
-                        <Eye size={20} color="#6B7280" />
+                        <Eye size={20} color={colors.iconMuted} />
                       )}
                     </Pressable>
                   </View>
@@ -273,7 +284,7 @@ export default function SignupFinalScreen() {
               }}
             />
             {errors.confirmPassword && (
-              <Text className="mt-1.5 font-kumbh text-xs text-red-500">
+              <Text className="mt-1.5 font-kumbh text-xs text-red-500 dark:text-red-400">
                 {errors.confirmPassword.message}
               </Text>
             )}

@@ -305,7 +305,7 @@ export default function CreateClient() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             {/* Header */}
 
@@ -318,7 +318,7 @@ export default function CreateClient() {
                         onPress={handleSubmit(onSubmit)}
                         disabled={!isValid || loading}
                         className={`w-10 h-10 rounded-full items-center justify-center ios:mr-3 ${
-                            !isValid || loading ? "bg-gray-200" : "bg-primary"
+                            !isValid || loading ? "bg-gray-200 dark:bg-[#27344E]" : "bg-primary"
                         }`}
                     >
                         {loading ? (
@@ -349,7 +349,7 @@ export default function CreateClient() {
                     keyboardShouldPersistTaps="handled"
                     showsVerticalScrollIndicator={false}
                 >
-                    <Text className="mb-3 text-xs font-kumbhBold uppercase tracking-wider text-[#6B7280]">
+                    <Text className="mb-3 text-xs font-kumbhBold uppercase tracking-wider text-[#6B7280] dark:text-slate-400">
                         Basic Information
                     </Text>
                     {/* Name */}
@@ -432,9 +432,9 @@ export default function CreateClient() {
                             render={({ field: { value, onChange } }) => (
                                 <Pressable
                                     onPress={() => setBirthdayPickerVisible(true)}
-                                    className="h-14 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-white px-4"
+                                    className="h-14 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4"
                                 >
-                                    <Text className={`font-kumbh text-[15px] ${value ? "text-[#111827]" : "text-[#9CA3AF]"}`}>
+                                    <Text className={`font-kumbh text-[15px] ${value ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"}`}>
                                         {value || "Select date of birth"}
                                     </Text>
                                     <CalendarDays size={18} color="#4C5FAB" />
@@ -460,9 +460,9 @@ export default function CreateClient() {
                                 <Pressable
                                     disabled={loading}
                                     onPress={() => setShowSourceSheet(true)}
-                                    className="h-14 flex-row items-center justify-between border border-gray-200 bg-white rounded-2xl px-4"
+                                    className="h-14 flex-row items-center justify-between border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] rounded-2xl px-4"
                                 >
-                                    <Text className={`font-kumbh text-[15px] capitalize flex-1 ${value ? "text-[#111827]" : "text-[#9CA3AF]"}`}>
+                                    <Text className={`font-kumbh text-[15px] capitalize flex-1 ${value ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"}`}>
                                         {value || "Select Source"}
                                     </Text>
                                     <ChevronDown size={18} color="#4C5FAB" />
@@ -511,10 +511,10 @@ export default function CreateClient() {
                                             onPress={() =>
                                                 setShowIndustrySheet(true)
                                             }
-                                            className="h-14 flex-row items-center justify-between border border-gray-200 bg-white rounded-2xl px-4"
+                                            className="h-14 flex-row items-center justify-between border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] rounded-2xl px-4"
                                         >
                                             <Text
-                                                className={`font-kumbh text-[14px] capitalize flex-1 mr-1 ${value ? "text-[#111827]" : "text-[#9CA3AF]"}`}
+                                                className={`font-kumbh text-[14px] capitalize flex-1 mr-1 ${value ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"}`}
                                                 numberOfLines={1}
                                             >
                                                 {value || "Select Industry"}
@@ -545,10 +545,10 @@ export default function CreateClient() {
                                             onPress={() =>
                                                 setShowStaffSizeSheet(true)
                                             }
-                                            className="h-14 flex-row items-center justify-between border border-gray-200 bg-white rounded-2xl px-4"
+                                            className="h-14 flex-row items-center justify-between border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] rounded-2xl px-4"
                                         >
                                             <Text
-                                                className={`font-kumbh text-[14px] flex-1 mr-1 ${value ? "text-[#111827]" : "text-[#9CA3AF]"}`}
+                                                className={`font-kumbh text-[14px] flex-1 mr-1 ${value ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"}`}
                                                 numberOfLines={1}
                                             >
                                                 {value
@@ -755,7 +755,7 @@ export default function CreateClient() {
                                 className={clsx(
                                     "flex-row items-center gap-2 rounded-2xl px-4 py-3",
                                     loading || uploadingDocument
-                                        ? "bg-gray-300"
+                                        ? "bg-gray-300 dark:bg-[#334155]"
                                         : "bg-primary-500",
                                 )}
                             >
@@ -775,15 +775,15 @@ export default function CreateClient() {
                             {documentFile ? (
                                 <Pressable
                                     onPress={handleRemoveDocument}
-                                    className="rounded-full border border-gray-200 px-3 py-2"
+                                    className="rounded-full border border-gray-200 dark:border-[#27344E] px-3 py-2"
                                 >
-                                    <Text className="text-xs text-gray-600 font-kumbh">
+                                    <Text className="text-xs text-gray-600 dark:text-slate-300 font-kumbh">
                                         Remove
                                     </Text>
                                 </Pressable>
                             ) : null}
                         </View>
-                        <Text className="text-xs text-gray-500 mt-1 font-kumbh">
+                        <Text className="text-xs text-gray-500 dark:text-slate-400 mt-1 font-kumbh">
                             {documentName
                                 ? `Uploaded: ${documentName}`
                                 : "Attach a PDF document (optional)."}
@@ -836,9 +836,9 @@ export default function CreateClient() {
                                             onPress={() =>
                                                 setShowStatusMenu(true)
                                             }
-                                            className="h-14 flex-row items-center justify-between border border-gray-200 bg-white rounded-2xl px-4"
+                                            className="h-14 flex-row items-center justify-between border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] rounded-2xl px-4"
                                         >
-                                            <Text className="text-[#111827] font-kumbh text-[15px]">
+                                            <Text className="text-[#111827] dark:text-slate-50 font-kumbh text-[15px]">
                                                 {capitalize(value)}
                                             </Text>
                                             <ChevronDown
@@ -981,7 +981,7 @@ function capitalize(s: string) {
     return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 }
 function ErrorText({ msg }: { msg: string }) {
-    return <Text className="text-xs text-red-600 mt-1">{msg}</Text>;
+    return <Text className="text-xs text-red-600 dark:text-red-300 mt-1">{msg}</Text>;
 }
 const onlyDigits = (s: string) => s.replace(/[^\d]/g, "");
 

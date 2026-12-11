@@ -11,7 +11,7 @@ export default function SectionTitle({
     return (
         <Text
             className={clsx(
-                "text-base font-kumbhBold text-[#111827]",
+                "text-base font-kumbhBold text-[#111827] dark:text-slate-50",
                 className,
             )}
         >

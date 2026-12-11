@@ -15,6 +15,7 @@ import { showError } from "@/components/ui/toast";
 import { updateChannel } from "@/redux/channels/channels.thunks";
 import type { Channel } from "@/redux/channels/channels.types";
 import { useAppDispatch } from "@/store/hooks";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 type Props = {
   visible: boolean;
@@ -23,6 +24,7 @@ type Props = {
 };
 
 export default function EditChannelModal({ visible, channel, onClose }: Props) {
+  const { colors } = useAppTheme();
   const dispatch = useAppDispatch();
 
   const [name, setName] = useState("");
@@ -87,25 +89,25 @@ export default function EditChannelModal({ visible, channel, onClose }: Props) {
           className="w-full"
         >
           <Pressable onPress={() => {}} className="">
-            <View className="bg-white rounded-[28px] p-5 border border-gray-100">
+            <View className="bg-white dark:bg-[#151D30] rounded-[28px] p-5 border border-gray-100 dark:border-[#243049]">
               <View className="flex-row items-center justify-between mb-4">
-                <Text className="text-[19px] font-kumbhBold text-[#111827]">
+                <Text className="text-[19px] font-kumbhBold text-[#111827] dark:text-slate-50">
                   Edit Project
                 </Text>
                 <Pressable
                   onPress={onClose}
-                  className="h-9 w-9 rounded-full bg-[#F3F4F6] items-center justify-center"
+                  className="h-9 w-9 rounded-full bg-[#F3F4F6] dark:bg-[#1D263B] items-center justify-center"
                   accessibilityLabel="Close modal"
                 >
-                  <X size={18} color="#111827" />
+                  <X size={18} color={colors.text} />
                 </Pressable>
               </View>
 
               <View className="mb-3">
-                <Text className="text-[12px] font-kumbhBold text-[#374151] mb-1.5">
+                <Text className="text-[12px] font-kumbhBold text-[#374151] dark:text-slate-200 mb-1.5">
                   Name of Project
                 </Text>
-                <View className="h-12 px-4 rounded-2xl border border-gray-200 bg-[#F9FAFB] justify-center">
+                <View className="h-12 px-4 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] justify-center">
                   <CustomTextInput
                     value={name}
                     onChangeText={setName}
@@ -116,10 +118,10 @@ export default function EditChannelModal({ visible, channel, onClose }: Props) {
               </View>
 
               <View className="mb-3">
-                <Text className="text-[12px] font-kumbhBold text-[#374151] mb-1.5">
+                <Text className="text-[12px] font-kumbhBold text-[#374151] dark:text-slate-200 mb-1.5">
                   Descriptions
                 </Text>
-                <View className="px-4 py-3 rounded-2xl border border-gray-200 bg-[#F9FAFB]">
+                <View className="px-4 py-3 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B]">
                   <CustomTextInput
                     value={desc}
                     onChangeText={setDesc}
@@ -135,10 +137,10 @@ export default function EditChannelModal({ visible, channel, onClose }: Props) {
               <View className="mb-5">
                 <View className="flex-row items-center justify-between">
                   <View>
-                    <Text className="text-[13px] font-kumbhBold text-[#374151] mb-0.5">
+                    <Text className="text-[13px] font-kumbhBold text-[#374151] dark:text-slate-200 mb-0.5">
                       Active project
                     </Text>
-                    <Text className="text-[11px] font-kumbh text-[#6B7280]">
+                    <Text className="text-[11px] font-kumbh text-[#6B7280] dark:text-slate-400">
                       Toggle off to deactivate this project.
                     </Text>
                   </View>
@@ -152,15 +154,15 @@ export default function EditChannelModal({ visible, channel, onClose }: Props) {
               </View>
 
               <View className="mb-5">
-                <Text className="text-[12px] font-kumbhBold text-[#374151] mb-1.5">
+                <Text className="text-[12px] font-kumbhBold text-[#374151] dark:text-slate-200 mb-1.5">
                   Code
                 </Text>
-                <View className="h-12 px-4 rounded-2xl border border-gray-200 bg-gray-100 justify-center">
+                <View className="h-12 px-4 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-gray-100 dark:bg-[#1D263B] justify-center">
                   <CustomTextInput
                     value={code}
                     editable={false}
                     placeholder="#0101"
-                    className="text-gray-400"
+                    className="text-gray-400 dark:text-slate-400"
                     autoCapitalize="none"
                   />
                 </View>

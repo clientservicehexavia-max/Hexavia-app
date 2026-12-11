@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import { Text, View } from "react-native";
 
- export default function Field({
+export default function Field({
   label,
   children,
   className,
@@ -12,7 +12,9 @@ import { Text, View } from "react-native";
 }) {
   return (
     <View className={clsx("mb-4", className)}>
-      <Text className="mb-2 text-sm font-kumbhBold text-[#374151]">{label}</Text>
+      <Text className="mb-2 text-sm font-kumbhBold text-[#374151] dark:text-slate-300">
+        {label}
+      </Text>
       {children}
     </View>
   );

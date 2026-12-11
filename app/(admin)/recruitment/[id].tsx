@@ -63,7 +63,7 @@ export default function RecruitmentDetailScreen() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             <PlatformAdaptiveHeader
                 title="Recruitment Details"
@@ -79,7 +79,7 @@ export default function RecruitmentDetailScreen() {
                                     params: { id: recruitmentId },
                                 })
                             }
-                            className="h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white"
+                            className="h-10 w-10 items-center justify-center rounded-full border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                             hitSlop={8}
                         >
                             <Pencil size={18} color="#4C5FAB" />
@@ -102,15 +102,15 @@ export default function RecruitmentDetailScreen() {
                     </View>
                 ) : null}
                 {error ? (
-                    <View className="mb-3 rounded-2xl border border-red-100 bg-red-50 p-3.5">
-                        <Text className="text-sm font-kumbh text-red-700">
+                    <View className="mb-3 rounded-2xl border border-red-100 dark:border-red-900/60 bg-red-50 dark:bg-red-950/50 p-3.5">
+                        <Text className="text-sm font-kumbh text-red-700 dark:text-red-300">
                             {error}
                         </Text>
                     </View>
                 ) : null}
                 {recruitment && !isAssignedRecruitment ? (
-                    <View className="rounded-[24px] border border-amber-200 bg-amber-50 p-4">
-                        <Text className="text-sm font-kumbh text-amber-800">
+                    <View className="rounded-[24px] border border-amber-200 dark:border-amber-800/70 bg-amber-50 dark:bg-amber-950/50 p-4">
+                        <Text className="text-sm font-kumbh text-amber-800 dark:text-amber-300">
                             You can only view recruitments assigned to you.
                         </Text>
                     </View>
@@ -119,83 +119,83 @@ export default function RecruitmentDetailScreen() {
                     <>
                         {!isAssignedRecruitment ? null : (
                             <>
-                                <View className="mb-4 rounded-[28px] border border-gray-100 bg-white p-5">
+                                <View className="mb-4 rounded-[28px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-5">
                                     <View className="flex-row items-start justify-between gap-3">
                                         <View className="flex-1 flex-row items-center">
-                                            <View className="mr-3.5 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF]">
+                                            <View className="mr-3.5 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]">
                                                 <BriefcaseBusiness
                                                     size={22}
                                                     color="#4C5FAB"
                                                 />
                                             </View>
                                             <View className="flex-1">
-                                                <Text className="text-xl font-kumbhBold text-[#111827]">
+                                                <Text className="text-xl font-kumbhBold text-[#111827] dark:text-slate-50">
                                                     {recruitment.position}
                                                 </Text>
-                                                <Text className="mt-0.5 text-sm font-kumbh text-[#6B7280]">
+                                                <Text className="mt-0.5 text-sm font-kumbh text-[#6B7280] dark:text-slate-400">
                                                     {recruitment.clientName ||
                                                         "No company"}
                                                 </Text>
                                             </View>
                                         </View>
-                                        <View className="rounded-full bg-[#EEF2FF] px-3 py-1.5">
-                                            <Text className="text-xs font-kumbhBold text-[#4C5FAB]">
+                                        <View className="rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-3 py-1.5">
+                                            <Text className="text-xs font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                                 {recruitment.status || "Active"}
                                             </Text>
                                         </View>
                                     </View>
 
-                                    <View className="mt-4 gap-2.5 rounded-2xl bg-[#F5F7FB] p-4">
+                                    <View className="mt-4 gap-2.5 rounded-2xl bg-[#F5F7FB] dark:bg-[#1D263B] p-4">
                                         <View className="flex-row items-center justify-between">
-                                            <Text className="text-xs font-kumbh text-[#6B7280]">
+                                            <Text className="text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                                                 Recruiter
                                             </Text>
-                                            <Text className="text-xs font-kumbhBold text-[#111827]">
+                                            <Text className="text-xs font-kumbhBold text-[#111827] dark:text-slate-50">
                                                 {recruitment.recruiterName ||
                                                     "—"}
                                             </Text>
                                         </View>
                                         <View className="flex-row items-center justify-between">
-                                            <Text className="text-xs font-kumbh text-[#6B7280]">
+                                            <Text className="text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                                                 Employment Type
                                             </Text>
-                                            <Text className="text-xs font-kumbhBold text-[#111827]">
+                                            <Text className="text-xs font-kumbhBold text-[#111827] dark:text-slate-50">
                                                 {recruitment.employmentType ||
                                                     "—"}
                                             </Text>
                                         </View>
                                         <View className="flex-row items-center justify-between">
-                                            <Text className="text-xs font-kumbh text-[#6B7280]">
+                                            <Text className="text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                                                 Openings
                                             </Text>
-                                            <Text className="text-xs font-kumbhBold text-[#111827]">
+                                            <Text className="text-xs font-kumbhBold text-[#111827] dark:text-slate-50">
                                                 {recruitment.numberOfOpenings ||
                                                     0}
                                             </Text>
                                         </View>
                                     </View>
 
-                                    <View className="mt-3 rounded-2xl bg-[#F5F7FB] p-4">
-                                        <Text className="mb-1 text-xs font-kumbhBold text-[#6B7280]">
+                                    <View className="mt-3 rounded-2xl bg-[#F5F7FB] dark:bg-[#1D263B] p-4">
+                                        <Text className="mb-1 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                             Description
                                         </Text>
-                                        <Text className="text-sm font-kumbh leading-5 text-[#374151]">
+                                        <Text className="text-sm font-kumbh leading-5 text-[#374151] dark:text-slate-200">
                                             {recruitment.description ||
                                                 "No description provided"}
                                         </Text>
                                     </View>
                                 </View>
 
-                                <View className="rounded-[24px] border border-gray-100 bg-white p-4">
+                                <View className="rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4">
                                     <View className="mb-3 flex-row items-center justify-between">
                                         <View className="flex-row items-center gap-2">
-                                            <View className="h-9 w-9 items-center justify-center rounded-xl bg-[#EEF2FF]">
+                                            <View className="h-9 w-9 items-center justify-center rounded-xl bg-[#EEF2FF] dark:bg-[#1E2949]">
                                                 <Users
                                                     size={18}
                                                     color="#4C5FAB"
                                                 />
                                             </View>
-                                            <Text className="text-base font-kumbhBold text-[#111827]">
+                                            <Text className="text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                                                 Candidates
                                             </Text>
                                         </View>
@@ -210,9 +210,9 @@ export default function RecruitmentDetailScreen() {
                                                         },
                                                     })
                                                 }
-                                                className="rounded-full bg-[#EEF2FF] px-3.5 py-1.5"
+                                                className="rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-3.5 py-1.5"
                                             >
-                                                <Text className="text-xs font-kumbhBold text-[#4C5FAB]">
+                                                <Text className="text-xs font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                                     View all
                                                 </Text>
                                             </Pressable>
@@ -273,12 +273,12 @@ export default function RecruitmentDetailScreen() {
                                                                 },
                                                             });
                                                         }}
-                                                        className="rounded-2xl border border-gray-100 bg-[#F5F7FB] p-3.5 active:opacity-90"
+                                                        className="rounded-2xl border border-gray-100 dark:border-[#243049] bg-[#F5F7FB] dark:bg-[#1D263B] p-3.5 active:opacity-90"
                                                     >
                                                         <View className="flex-row items-start justify-between">
                                                             <View className="flex-1 pr-2">
                                                                 <Text
-                                                                    className="text-sm font-kumbhBold text-[#111827]"
+                                                                    className="text-sm font-kumbhBold text-[#111827] dark:text-slate-50"
                                                                     numberOfLines={
                                                                         1
                                                                     }
@@ -288,7 +288,7 @@ export default function RecruitmentDetailScreen() {
                                                                     }
                                                                 </Text>
                                                                 <Text
-                                                                    className="mt-1 text-xs font-kumbh text-[#6B7280]"
+                                                                    className="mt-1 text-xs font-kumbh text-[#6B7280] dark:text-slate-400"
                                                                     numberOfLines={
                                                                         1
                                                                     }
@@ -299,7 +299,7 @@ export default function RecruitmentDetailScreen() {
                                                                 </Text>
                                                             </View>
                                                             <View className="flex-row items-center">
-                                                                <Text className="mr-1 text-[11px] font-kumbh text-[#9CA3AF]">
+                                                                <Text className="mr-1 text-[11px] font-kumbh text-[#9CA3AF] dark:text-slate-400">
                                                                     {candidate.updatedAt
                                                                         ? new Date(
                                                                               candidate.updatedAt,
@@ -312,8 +312,8 @@ export default function RecruitmentDetailScreen() {
                                                                 />
                                                             </View>
                                                         </View>
-                                                        <View className="mt-2.5 self-start rounded-full bg-[#EEF2FF] px-3 py-1">
-                                                            <Text className="text-[11px] font-kumbhBold text-[#4C5FAB]">
+                                                        <View className="mt-2.5 self-start rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-3 py-1">
+                                                            <Text className="text-[11px] font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                                                 {candidate.currentStage ||
                                                                     candidate.overallStatus ||
                                                                     "New"}
@@ -323,7 +323,7 @@ export default function RecruitmentDetailScreen() {
                                                 ))}
                                             {recruitment.candidates.length >
                                             5 ? (
-                                                <Text className="pt-1 text-xs font-kumbh text-[#6B7280]">
+                                                <Text className="pt-1 text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                                                     Showing 5 of{" "}
                                                     {
                                                         recruitment.candidates
@@ -334,7 +334,7 @@ export default function RecruitmentDetailScreen() {
                                             ) : null}
                                         </View>
                                     ) : (
-                                        <Text className="py-3 text-sm font-kumbh text-[#6B7280]">
+                                        <Text className="py-3 text-sm font-kumbh text-[#6B7280] dark:text-slate-400">
                                             No candidates added yet
                                         </Text>
                                     )}

@@ -34,6 +34,7 @@ import type { Deal } from "@/redux/deal/deal.types";
 import { selectAllPartners } from "@/redux/partner/partner.selectors";
 import { fetchPartners } from "@/redux/partner/partner.thunks";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 const STAGES = [
     "All",
@@ -142,13 +143,13 @@ const formatAmount = (value?: number) => {
 };
 
 const stageTone: Record<string, string> = {
-    Introduced: "bg-blue-50 text-blue-700 border-blue-100",
-    "Meeting Booked": "bg-indigo-50 text-indigo-700 border-indigo-100",
-    "Proposal Sent": "bg-violet-50 text-violet-700 border-violet-100",
-    Negotiation: "bg-amber-50 text-amber-700 border-amber-100",
-    "Closed Won": "bg-emerald-50 text-emerald-700 border-emerald-100",
-    "Closed Lost": "bg-red-50 text-red-700 border-red-100",
-    "On Hold": "bg-gray-100 text-gray-700 border-gray-200",
+    Introduced: "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-100 dark:border-blue-900/60",
+    "Meeting Booked": "bg-indigo-50 dark:bg-[#1E2949] text-indigo-700 dark:text-indigo-300 border-indigo-100 dark:border-[#334375]",
+    "Proposal Sent": "bg-violet-50 dark:bg-violet-950/50 text-violet-700 dark:text-violet-300 border-violet-100 dark:border-violet-900/60",
+    Negotiation: "bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-100 dark:border-amber-900/60",
+    "Closed Won": "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-100 dark:border-emerald-900/60",
+    "Closed Lost": "bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300 border-red-100 dark:border-red-900/60",
+    "On Hold": "bg-gray-100 dark:bg-[#1D263B] text-gray-700 dark:text-slate-200 border-gray-200 dark:border-[#27344E]",
 };
 
 function InfoItem({
@@ -161,15 +162,15 @@ function InfoItem({
     icon?: React.ReactNode;
 }) {
     return (
-        <View className="flex-1 min-w-[46%] rounded-2xl bg-[#F5F7FB] px-3.5 py-2.5">
+        <View className="flex-1 min-w-[46%] rounded-2xl bg-[#F5F7FB] dark:bg-[#1D263B] px-3.5 py-2.5">
             <View className="flex-row items-center mb-1">
                 {icon}
-                <Text className="text-[11px] text-[#6B7280] font-kumbh ml-1.5">
+                <Text className="text-[11px] text-[#6B7280] dark:text-slate-400 font-kumbh ml-1.5">
                     {label}
                 </Text>
             </View>
             <Text
-                className="text-[14px] text-[#111827] font-kumbhBold"
+                className="text-[14px] text-[#111827] dark:text-slate-50 font-kumbhBold"
                 numberOfLines={1}
             >
                 {value || "—"}
@@ -202,12 +203,12 @@ function Pill({
             className={`px-3.5 h-8 justify-center items-center rounded-full border ${
                 active
                     ? "bg-[#4C5FAB] border-[#4C5FAB]"
-                    : "bg-white border-gray-200"
+                    : "bg-white dark:bg-[#151D30] border-gray-200 dark:border-[#27344E]"
             }`}
         >
             <Text
                 className={`text-xs font-kumbhBold ${
-                    active ? "text-white" : "text-[#4B5563]"
+                    active ? "text-white" : "text-[#4B5563] dark:text-slate-300"
                 }`}
             >
                 {label}
@@ -225,7 +226,7 @@ function FilterSection({
 }) {
     return (
         <View className="mb-5">
-            <Text className="text-[12px] font-kumbhBold uppercase tracking-wider text-[#6B7280] mb-2.5">
+            <Text className="text-[12px] font-kumbhBold uppercase tracking-wider text-[#6B7280] dark:text-slate-400 mb-2.5">
                 {title}
             </Text>
             {children}
@@ -249,12 +250,12 @@ function ChoiceGroup({
                 className={`px-3.5 py-2 rounded-full border ${
                     !value
                         ? "bg-[#4C5FAB] border-[#4C5FAB]"
-                        : "bg-white border-gray-200"
+                        : "bg-white dark:bg-[#151D30] border-gray-200 dark:border-[#27344E]"
                 }`}
             >
                 <Text
                     className={`text-xs font-kumbhBold ${
-                        !value ? "text-white" : "text-[#374151]"
+                        !value ? "text-white" : "text-[#374151] dark:text-slate-200"
                     }`}
                 >
                     Any
@@ -271,12 +272,12 @@ function ChoiceGroup({
                         className={`px-3.5 py-2 rounded-full border ${
                             active
                                 ? "bg-[#4C5FAB] border-[#4C5FAB]"
-                                : "bg-white border-gray-200"
+                                : "bg-white dark:bg-[#151D30] border-gray-200 dark:border-[#27344E]"
                         }`}
                     >
                         <Text
                             className={`text-xs font-kumbhBold capitalize ${
-                                active ? "text-white" : "text-[#374151]"
+                                active ? "text-white" : "text-[#374151] dark:text-slate-200"
                             }`}
                         >
                             {option.label}
@@ -363,6 +364,7 @@ function hasTextMatch(value: string | undefined, query: string) {
 }
 
 export default function DealsList() {
+    const { colors } = useAppTheme();
     const router = useRouter();
     const params = useLocalSearchParams<{
         stage?: string;
@@ -631,11 +633,11 @@ export default function DealsList() {
                 onPress={() =>
                     router.push(`/(admin)/partnerships/deals/${item._id}`)
                 }
-                className="bg-white p-4 mb-3 rounded-[24px] border border-gray-100 active:opacity-85"
+                className="bg-white dark:bg-[#151D30] p-4 mb-3 rounded-[24px] border border-gray-100 dark:border-[#243049] active:opacity-85"
             >
                 <View className="flex-row items-start justify-between gap-2">
                     <Text
-                        className="flex-1 text-[16px] font-kumbhBold text-[#111827]"
+                        className="flex-1 text-[16px] font-kumbhBold text-[#111827] dark:text-slate-50"
                         numberOfLines={2}
                     >
                         {item.title}
@@ -649,13 +651,13 @@ export default function DealsList() {
                 </View>
                 <View className="mt-1">
                     <Text
-                        className="text-[13px] font-kumbh text-[#6B7280]"
+                        className="text-[13px] font-kumbh text-[#6B7280] dark:text-slate-400"
                         numberOfLines={1}
                     >
                         Partner: {partnerName}
                     </Text>
                     <Text
-                        className="text-[12px] font-kumbh text-[#9CA3AF] mt-0.5"
+                        className="text-[12px] font-kumbh text-[#9CA3AF] dark:text-slate-400 mt-0.5"
                         numberOfLines={1}
                     >
                         {item.introductionType || "No introduction type set"}
@@ -677,8 +679,8 @@ export default function DealsList() {
 
                 <View className="mt-3 flex-row flex-wrap gap-2">
                     {commission.outstanding > 0 ? (
-                        <View className="px-2.5 py-1 rounded-full bg-rose-50">
-                            <Text className="text-[11px] text-rose-700 font-kumbhBold">
+                        <View className="px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50">
+                            <Text className="text-[11px] text-rose-700 dark:text-rose-300 font-kumbhBold">
                                 Outstanding:{" "}
                                 {formatAmount(commission.outstanding)}
                             </Text>
@@ -686,14 +688,14 @@ export default function DealsList() {
                     ) : null}
                     <View
                         className={`px-2.5 py-1 rounded-full ${
-                            isFullyPaid ? "bg-emerald-50" : "bg-[#EEF2FF]"
+                            isFullyPaid ? "bg-emerald-50 dark:bg-emerald-950/50" : "bg-[#EEF2FF] dark:bg-[#1E2949]"
                         }`}
                     >
                         <Text
                             className={`text-[11px] font-kumbhBold ${
                                 isFullyPaid
-                                    ? "text-emerald-700"
-                                    : "text-[#4C5FAB]"
+                                    ? "text-emerald-700 dark:text-emerald-300"
+                                    : "text-[#4C5FAB] dark:text-[#93A8FF]"
                             }`}
                         >
                             Payment: {paymentStatus}
@@ -706,15 +708,15 @@ export default function DealsList() {
                         {item.tags.slice(0, 3).map((t: string) => (
                             <View
                                 key={t}
-                                className="bg-[#EEF2FF] rounded-full px-2.5 py-1"
+                                className="bg-[#EEF2FF] dark:bg-[#1E2949] rounded-full px-2.5 py-1"
                             >
-                                <Text className="text-[11px] font-kumbhBold text-[#4C5FAB]">
+                                <Text className="text-[11px] font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                     {t}
                                 </Text>
                             </View>
                         ))}
                         {item.tags.length > 3 ? (
-                            <Text className="text-xs font-kumbh text-[#6B7280] pt-1">
+                            <Text className="text-xs font-kumbh text-[#6B7280] dark:text-slate-400 pt-1">
                                 +{item.tags.length - 3}
                             </Text>
                         ) : null}
@@ -726,7 +728,7 @@ export default function DealsList() {
 
     return (
         <SafeAreaView
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
@@ -749,8 +751,8 @@ export default function DealsList() {
 
             <View className="pt-2 flex-1">
                 <View className="px-4">
-                    <View className="h-14 bg-white border border-gray-200 rounded-2xl px-3.5 mb-3 flex-row items-center">
-                        <Search size={17} color="#6B7280" />
+                    <View className="h-14 bg-white dark:bg-[#151D30] border border-gray-200 dark:border-[#27344E] rounded-2xl px-3.5 mb-3 flex-row items-center">
+                        <Search size={17} color={colors.iconMuted} />
                         <CustomTextInput
                             placeholder="Search deals..."
                             value={query}
@@ -763,13 +765,13 @@ export default function DealsList() {
                             className={`ml-2 h-9 px-3 rounded-full flex-row items-center justify-center border ${
                                 activeFilterCount
                                     ? "bg-[#4C5FAB] border-[#4C5FAB]"
-                                    : "bg-[#F5F7FB] border-gray-200"
+                                    : "bg-[#F5F7FB] dark:bg-[#1D263B] border-gray-200 dark:border-[#27344E]"
                             }`}
                         >
                             <Filter
                                 size={15}
                                 color={
-                                    activeFilterCount ? "#FFFFFF" : "#374151"
+                                    activeFilterCount ? "#FFFFFF" : colors.textSecondary
                                 }
                             />
                             {activeFilterCount ? (
@@ -810,8 +812,8 @@ export default function DealsList() {
                 </View>
 
                 {error && (
-                    <View className="mx-4 bg-red-50 border border-red-100 rounded-2xl px-4 py-3 mb-3">
-                        <Text className="text-red-700 text-xs font-kumbh">
+                    <View className="mx-4 bg-red-50 dark:bg-red-950/50 border border-red-100 dark:border-red-900/60 rounded-2xl px-4 py-3 mb-3">
+                        <Text className="text-red-700 dark:text-red-300 text-xs font-kumbh">
                             {error}
                         </Text>
                     </View>
@@ -838,14 +840,14 @@ export default function DealsList() {
                             />
                         }
                         ListEmptyComponent={
-                            <View className="mt-2 rounded-[24px] bg-white border border-gray-100 px-5 py-12 items-center">
-                                <View className="h-12 w-12 rounded-2xl bg-[#EEF2FF] items-center justify-center mb-3">
+                            <View className="mt-2 rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-5 py-12 items-center">
+                                <View className="h-12 w-12 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mb-3">
                                     <Handshake size={22} color="#4C5FAB" />
                                 </View>
-                                <Text className="text-[#111827] font-kumbhBold text-base">
+                                <Text className="text-[#111827] dark:text-slate-50 font-kumbhBold text-base">
                                     No deals found
                                 </Text>
-                                <Text className="mt-1 text-center text-[#6B7280] font-kumbh text-sm">
+                                <Text className="mt-1 text-center text-[#6B7280] dark:text-slate-400 font-kumbh text-sm">
                                     Try adjusting your search or filter options.
                                 </Text>
                             </View>
@@ -864,22 +866,22 @@ export default function DealsList() {
                     behavior={Platform.OS === "ios" ? "padding" : undefined}
                     className="flex-1 justify-end bg-black/40"
                 >
-                    <View className="bg-white rounded-t-[28px] pt-3 max-h-[88%]">
-                        <View className="w-10 h-1 rounded-full bg-gray-200 self-center mb-3" />
-                        <View className="px-5 pb-3.5 border-b border-gray-100 flex-row items-center justify-between">
+                    <View className="bg-white dark:bg-[#151D30] rounded-t-[28px] pt-3 max-h-[88%]">
+                        <View className="w-10 h-1 rounded-full bg-gray-200 dark:bg-[#27344E] self-center mb-3" />
+                        <View className="px-5 pb-3.5 border-b border-gray-100 dark:border-[#243049] flex-row items-center justify-between">
                             <View>
-                                <Text className="text-[18px] font-kumbhBold text-[#111827]">
+                                <Text className="text-[18px] font-kumbhBold text-[#111827] dark:text-slate-50">
                                     Filter deals
                                 </Text>
-                                <Text className="text-xs font-kumbh text-[#6B7280] mt-0.5">
+                                <Text className="text-xs font-kumbh text-[#6B7280] dark:text-slate-400 mt-0.5">
                                     {filtered.length} of {deals.length} shown
                                 </Text>
                             </View>
                             <Pressable
                                 onPress={() => setShowFilters(false)}
-                                className="w-9 h-9 rounded-full bg-gray-100 items-center justify-center"
+                                className="w-9 h-9 rounded-full bg-gray-100 dark:bg-[#1D263B] items-center justify-center"
                             >
-                                <X size={17} color="#374151" />
+                                <X size={17} color={colors.textSecondary} />
                             </Pressable>
                         </View>
 
@@ -891,7 +893,7 @@ export default function DealsList() {
                             <FilterSection title="Opportunity details">
                                 <View className="gap-4">
                                     <View>
-                                        <Text className="text-xs text-gray-500 mb-2">
+                                        <Text className="text-xs text-gray-500 dark:text-slate-400 mb-2">
                                             Introduction type
                                         </Text>
                                         <ChoiceGroup
@@ -908,7 +910,7 @@ export default function DealsList() {
                                         />
                                     </View>
                                     <View>
-                                        <Text className="text-xs text-gray-500 mb-2">
+                                        <Text className="text-xs text-gray-500 dark:text-slate-400 mb-2">
                                             Deal source
                                         </Text>
                                         <ChoiceGroup
@@ -924,7 +926,7 @@ export default function DealsList() {
                                     </View>
 
                                     <View>
-                                        <Text className="text-xs text-gray-500 mb-2">
+                                        <Text className="text-xs text-gray-500 dark:text-slate-400 mb-2">
                                             Agreement type
                                         </Text>
                                         <ChoiceGroup
@@ -977,7 +979,7 @@ export default function DealsList() {
                             <FilterSection title="Financial reconciliation">
                                 <View className="gap-4">
                                     <View>
-                                        <Text className="text-xs text-gray-500 mb-2">
+                                        <Text className="text-xs text-gray-500 dark:text-slate-400 mb-2">
                                             Payment status
                                         </Text>
                                         <ChoiceGroup
@@ -994,7 +996,7 @@ export default function DealsList() {
                                         />
                                     </View>
                                     <View>
-                                        <Text className="text-xs text-gray-500 mb-2">
+                                        <Text className="text-xs text-gray-500 dark:text-slate-400 mb-2">
                                             Approval status
                                         </Text>
                                         <ChoiceGroup
@@ -1016,7 +1018,7 @@ export default function DealsList() {
                             <FilterSection title="Contributions and documents">
                                 <View className="gap-4">
                                     <View>
-                                        <Text className="text-xs text-gray-500 mb-2">
+                                        <Text className="text-xs text-gray-500 dark:text-slate-400 mb-2">
                                             Relationship strength
                                         </Text>
                                         <ChoiceGroup
@@ -1033,7 +1035,7 @@ export default function DealsList() {
                                         />
                                     </View>
                                     <View>
-                                        <Text className="text-xs text-gray-500 mb-2">
+                                        <Text className="text-xs text-gray-500 dark:text-slate-400 mb-2">
                                             Value rating
                                         </Text>
                                         <ChoiceGroup
@@ -1048,7 +1050,7 @@ export default function DealsList() {
                                         />
                                     </View>
                                     <View>
-                                        <Text className="text-xs text-gray-500 mb-2">
+                                        <Text className="text-xs text-gray-500 dark:text-slate-400 mb-2">
                                             Document type
                                         </Text>
                                         <ChoiceGroup
@@ -1063,7 +1065,7 @@ export default function DealsList() {
                                         />
                                     </View>
                                     <View>
-                                        <Text className="text-xs text-gray-500 mb-2">
+                                        <Text className="text-xs text-gray-500 dark:text-slate-400 mb-2">
                                             Activity type
                                         </Text>
                                         <ChoiceGroup
@@ -1080,7 +1082,7 @@ export default function DealsList() {
                                         />
                                     </View>
                                     <View>
-                                        <Text className="text-xs text-gray-500 mb-2">
+                                        <Text className="text-xs text-gray-500 dark:text-slate-400 mb-2">
                                             Contribution type
                                         </Text>
                                         <ChoiceGroup
@@ -1097,7 +1099,7 @@ export default function DealsList() {
                                         />
                                     </View>
                                     <View>
-                                        <Text className="text-xs text-gray-500 mb-2">
+                                        <Text className="text-xs text-gray-500 dark:text-slate-400 mb-2">
                                             Tags
                                         </Text>
                                         <ChoiceGroup
@@ -1114,7 +1116,7 @@ export default function DealsList() {
                             <FilterSection title="Record metadata">
                                 <View className="gap-4">
                                     <View>
-                                        <Text className="text-xs text-gray-500 mb-2">
+                                        <Text className="text-xs text-gray-500 dark:text-slate-400 mb-2">
                                             Sort order
                                         </Text>
                                         <ChoiceGroup
@@ -1139,12 +1141,12 @@ export default function DealsList() {
                             </FilterSection>
                         </ScrollView>
 
-                        <View className="px-5 py-4 border-t border-gray-100 flex-row gap-3">
+                        <View className="px-5 py-4 border-t border-gray-100 dark:border-[#243049] flex-row gap-3">
                             <Pressable
                                 onPress={resetFilters}
-                                className="flex-1 h-12 rounded-2xl bg-gray-100 items-center justify-center"
+                                className="flex-1 h-12 rounded-2xl bg-gray-100 dark:bg-[#1D263B] items-center justify-center"
                             >
-                                <Text className="text-sm font-kumbhBold text-[#374151]">
+                                <Text className="text-sm font-kumbhBold text-[#374151] dark:text-slate-200">
                                     Reset
                                 </Text>
                             </Pressable>

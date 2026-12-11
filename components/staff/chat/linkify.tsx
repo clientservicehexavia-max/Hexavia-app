@@ -9,7 +9,7 @@ export function renderWithMentionsAndLinks(text: string) {
   const parts = text.split(/(\@\w+|(?:https?:\/\/)?(?:[\w-]+\.)+[a-z]{2,}(?:\/[\w\-./?%&=+#]*)?)/gi);
 
   return (
-    <Text className="text-[15px] font-kumbh text-gray-800" style={{ flexShrink: 1, flexWrap: "wrap" }}>
+    <Text className="text-[15px] font-kumbh text-gray-800 dark:text-slate-100" style={{ flexShrink: 1, flexWrap: "wrap" }}>
       {parts.map((p, i) => {
         if (!p) return null;
 
@@ -24,7 +24,7 @@ export function renderWithMentionsAndLinks(text: string) {
 
         if (MENTION_RX.test(p)) {
           return (
-            <Text key={i} className="text-primary font-kumbhBold">
+            <Text key={i} className="text-primary dark:text-[#93A8FF] font-kumbhBold">
               {p}
             </Text>
           );

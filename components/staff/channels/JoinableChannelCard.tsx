@@ -43,11 +43,11 @@ export default function JoinableChannelCard({
           onPress={() => onJoin(item)}
           disabled={disabled}
           className={`px-5 py-2.5 rounded-full ${
-            disabled ? "bg-white/25" : "bg-white"
+            disabled ? "bg-white/25" : "bg-white dark:bg-[#151D30]"
           }`}
         >
           <Text
-            className={`font-kumbhBold text-[13px] ${disabled ? "text-white/70" : "text-primary"}`}
+            className={`font-kumbhBold text-[13px] ${disabled ? "text-white/70" : "text-primary dark:text-[#93A8FF]"}`}
           >
             {disabled ? "Joined" : "Join"}
           </Text>

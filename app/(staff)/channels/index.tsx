@@ -25,6 +25,7 @@ import { fetchProfile } from "@/redux/user/user.thunks";
 import type { AppDispatch, RootState } from "@/store";
 import { useAppSelector } from "@/store/hooks";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 const PALETTE = [
     // "#37CC86",
@@ -53,6 +54,7 @@ const normalizeCodeLoose = (s: string) =>
         .toLowerCase();
 
 export default function AllChannelsScreen() {
+    const { isDark } = useAppTheme();
     const dispatch = useDispatch<AppDispatch>();
     const isIOS = Platform.OS === "ios";
 
@@ -198,9 +200,9 @@ export default function AllChannelsScreen() {
     return (
         <SafeAreaView
             edges={isIOS ? ["left", "right"] : ["top", "left", "right"]}
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
-            <StatusBar style="dark" />
+            <StatusBar style={isDark ? "light" : "dark"} />
             <View style={viewStyle}>
                 <PlatformAdaptiveHeader title="Projects" />
                 <SearchBar
@@ -236,7 +238,7 @@ export default function AllChannelsScreen() {
                                 size={28}
                                 color={INACTIVE}
                             />
-                            <Text className="mt-2 text-gray-500 font-kumbh">
+                            <Text className="mt-2 text-gray-500 dark:text-slate-400 font-kumbh">
                                 {status === "loading"
                                     ? "Loading Projects..."
                                     : debouncedQuery.trim()

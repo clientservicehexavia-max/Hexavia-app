@@ -48,6 +48,7 @@ import {
     View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 type TabKey = "Overview" | "Deals" | "Documents";
 
@@ -74,7 +75,7 @@ function Section({
 }) {
     return (
         <View className="mb-5">
-            <Text className="mb-2.5 text-[12px] font-kumbhBold uppercase tracking-wider text-[#6B7280]">
+            <Text className="mb-2.5 text-[12px] font-kumbhBold uppercase tracking-wider text-[#6B7280] dark:text-slate-400">
                 {title}
             </Text>
             {children}
@@ -84,9 +85,9 @@ function Section({
 
 function StatCard({ label, value }: { label: string; value: string }) {
     return (
-        <View className="flex-1 rounded-[22px] border border-gray-100 bg-white p-4">
-            <Text className="text-[12px] font-kumbh text-[#6B7280]">{label}</Text>
-            <Text className="mt-1.5 text-[18px] font-kumbhBold text-[#111827]">
+        <View className="flex-1 rounded-[22px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4">
+            <Text className="text-[12px] font-kumbh text-[#6B7280] dark:text-slate-400">{label}</Text>
+            <Text className="mt-1.5 text-[18px] font-kumbhBold text-[#111827] dark:text-slate-50">
                 {value}
             </Text>
         </View>
@@ -111,7 +112,7 @@ function Pill({
         >
             <Text
                 className={`text-xs font-kumbhBold ${
-                    active ? "text-white" : "text-[#6B7280]"
+                    active ? "text-white" : "text-[#6B7280] dark:text-slate-400"
                 }`}
             >
                 {label}
@@ -136,11 +137,11 @@ function ActionButton({
     const rootClass =
         variant === "primary"
             ? "h-12 px-4 rounded-2xl bg-[#4C5FAB] flex-row items-center justify-center"
-            : "h-12 px-4 rounded-2xl bg-[#F9FAFB] border border-gray-200 flex-row items-center justify-center";
+            : "h-12 px-4 rounded-2xl bg-[#F9FAFB] dark:bg-[#1D263B] border border-gray-200 dark:border-[#27344E] flex-row items-center justify-center";
     const textClass =
         variant === "primary"
             ? "font-kumbhBold text-[14px] ml-2 text-white"
-            : "font-kumbhBold text-[14px] ml-2 text-[#111827]";
+            : "font-kumbhBold text-[14px] ml-2 text-[#111827] dark:text-slate-50";
 
     return (
         <Pressable
@@ -165,23 +166,24 @@ function FormModal({
     onClose: () => void;
     children: React.ReactNode;
 }) {
+    const { colors } = useAppTheme();
     return (
         <Modal visible={visible} animationType="slide" transparent>
             <KeyboardAvoidingView
                 className="flex-1 bg-black/40 justify-end"
                 behavior={Platform.OS === "ios" ? "padding" : "height"}
             >
-                <View className="bg-white rounded-t-[28px] pt-3 max-h-[88%]">
-                    <View className="w-10 h-1 rounded-full bg-gray-200 self-center mb-3" />
-                    <View className="px-5 pb-3.5 border-b border-gray-100 flex-row items-center justify-between">
-                        <Text className="text-[18px] font-kumbhBold text-[#111827]">
+                <View className="bg-white dark:bg-[#151D30] rounded-t-[28px] pt-3 max-h-[88%]">
+                    <View className="w-10 h-1 rounded-full bg-gray-200 dark:bg-[#27344E] self-center mb-3" />
+                    <View className="px-5 pb-3.5 border-b border-gray-100 dark:border-[#243049] flex-row items-center justify-between">
+                        <Text className="text-[18px] font-kumbhBold text-[#111827] dark:text-slate-50">
                             {title}
                         </Text>
                         <Pressable
                             onPress={onClose}
-                            className="w-9 h-9 rounded-full bg-gray-100 items-center justify-center"
+                            className="w-9 h-9 rounded-full bg-gray-100 dark:bg-[#1D263B] items-center justify-center"
                         >
-                            <X size={17} color="#374151" />
+                            <X size={17} color={colors.textSecondary} />
                         </Pressable>
                     </View>
                     <ScrollView
@@ -211,18 +213,18 @@ function ContactRow({
     return (
         <Wrapper
             onPress={onPress}
-            className="mb-2.5 flex-row items-center rounded-[22px] bg-white border border-gray-100 p-3.5"
+            className="mb-2.5 flex-row items-center rounded-[22px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-3.5"
         >
-            <View className="mr-3 h-10 w-10 items-center justify-center rounded-2xl bg-[#EEF2FF]">
+            <View className="mr-3 h-10 w-10 items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]">
                 {icon}
             </View>
             <View className="flex-1">
-                <Text className="text-[11px] font-kumbh text-[#6B7280]">
+                <Text className="text-[11px] font-kumbh text-[#6B7280] dark:text-slate-400">
                     {label}
                 </Text>
                 <Text
                     className={`mt-0.5 text-[14px] font-kumbhBold ${
-                        onPress ? "text-[#4C5FAB]" : "text-[#111827]"
+                        onPress ? "text-[#4C5FAB] dark:text-[#93A8FF]" : "text-[#111827] dark:text-slate-50"
                     }`}
                     numberOfLines={2}
                 >
@@ -478,7 +480,7 @@ export default function PartnerDetailScreen() {
 
     if (loading && !partner) {
         return (
-            <SafeAreaView className="flex-1 items-center justify-center bg-[#F5F7FB]">
+            <SafeAreaView className="flex-1 items-center justify-center bg-[#F5F7FB] dark:bg-[#0B1120]">
                 <ActivityIndicator size="large" color="#4C5FAB" />
             </SafeAreaView>
         );
@@ -486,8 +488,8 @@ export default function PartnerDetailScreen() {
 
     if (!partner) {
         return (
-            <SafeAreaView className="flex-1 items-center justify-center bg-[#F5F7FB]">
-                <Text className="text-[#6B7280] font-kumbh">
+            <SafeAreaView className="flex-1 items-center justify-center bg-[#F5F7FB] dark:bg-[#0B1120]">
+                <Text className="text-[#6B7280] dark:text-slate-400 font-kumbh">
                     Partner not found
                 </Text>
             </SafeAreaView>
@@ -560,9 +562,9 @@ export default function PartnerDetailScreen() {
                         {partner.engagementTags.map((tag) => (
                             <View
                                 key={tag}
-                                className="rounded-full bg-[#EEF2FF] px-3 py-1.5"
+                                className="rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-3 py-1.5"
                             >
-                                <Text className="text-xs font-kumbhBold text-[#4C5FAB]">
+                                <Text className="text-xs font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                     {tag}
                                 </Text>
                             </View>
@@ -572,19 +574,19 @@ export default function PartnerDetailScreen() {
             ) : null}
 
             <Section title="Notes">
-                <View className="rounded-[22px] bg-white border border-gray-100 p-4">
-                    <Text className="font-kumbh text-[14px] leading-5 text-[#4B5563]">
+                <View className="rounded-[22px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-4">
+                    <Text className="font-kumbh text-[14px] leading-5 text-[#4B5563] dark:text-slate-300">
                         {partner.notes || "No notes added."}
                     </Text>
                 </View>
             </Section>
 
             <Section title="Metadata">
-                <View className="rounded-[22px] bg-white border border-gray-100 p-4">
-                    <Text className="mb-2 text-[13px] font-kumbh text-[#6B7280]">
+                <View className="rounded-[22px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-4">
+                    <Text className="mb-2 text-[13px] font-kumbh text-[#6B7280] dark:text-slate-400">
                         Created: {formatDate(partner.createdAt)}
                     </Text>
-                    <Text className="text-[13px] font-kumbh text-[#6B7280]">
+                    <Text className="text-[13px] font-kumbh text-[#6B7280] dark:text-slate-400">
                         Last Updated: {formatDate(partner.updatedAt)}
                     </Text>
                 </View>
@@ -603,26 +605,26 @@ export default function PartnerDetailScreen() {
                                 `/(admin)/partnerships/deals/${deal._id}`,
                             )
                         }
-                        className="mb-3 rounded-[24px] border border-gray-100 bg-white p-4 active:opacity-85"
+                        className="mb-3 rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4 active:opacity-85"
                     >
                         <View className="flex-row items-start justify-between gap-3">
                             <View className="flex-1">
                                 <Text
-                                    className="text-[15px] font-kumbhBold text-[#111827]"
+                                    className="text-[15px] font-kumbhBold text-[#111827] dark:text-slate-50"
                                     numberOfLines={2}
                                 >
                                     {deal.title}
                                 </Text>
-                                <Text className="mt-1 text-[13px] font-kumbh text-[#6B7280]">
+                                <Text className="mt-1 text-[13px] font-kumbh text-[#6B7280] dark:text-slate-400">
                                     {deal.introductionType ||
                                         "No introduction type"}
                                 </Text>
-                                <Text className="mt-2 text-[11px] font-kumbh text-[#9CA3AF]">
+                                <Text className="mt-2 text-[11px] font-kumbh text-[#9CA3AF] dark:text-slate-400">
                                     Updated: {formatDate(deal.updatedAt)}
                                 </Text>
                             </View>
-                            <View className="rounded-full bg-[#EEF2FF] px-3 py-1">
-                                <Text className="text-[11px] font-kumbhBold text-[#4C5FAB]">
+                            <View className="rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-3 py-1">
+                                <Text className="text-[11px] font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                     {deal.stage}
                                 </Text>
                             </View>
@@ -630,8 +632,8 @@ export default function PartnerDetailScreen() {
                     </Pressable>
                 ))
             ) : (
-                <View className="rounded-[24px] bg-white border border-gray-100 px-5 py-8 items-center">
-                    <Text className="text-[#6B7280] font-kumbh text-[13px]">
+                <View className="rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-5 py-8 items-center">
+                    <Text className="text-[#6B7280] dark:text-slate-400 font-kumbh text-[13px]">
                         No deals connected yet.
                     </Text>
                 </View>
@@ -652,16 +654,16 @@ export default function PartnerDetailScreen() {
                 partner.documents.map((url, index) => (
                     <View
                         key={`${url}-${index}`}
-                        className="bg-white border border-gray-100 rounded-[22px] p-4 mb-2.5 flex-row items-center justify-between gap-3"
+                        className="bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] rounded-[22px] p-4 mb-2.5 flex-row items-center justify-between gap-3"
                     >
                         <View className="flex-1">
                             <Text
-                                className="text-[#111827] font-kumbhBold text-[14px]"
+                                className="text-[#111827] dark:text-slate-50 font-kumbhBold text-[14px]"
                                 numberOfLines={2}
                             >
                                 {getDocLabel(url)}
                             </Text>
-                            <Text className="text-[#6B7280] font-kumbh text-[12px] mt-0.5">
+                            <Text className="text-[#6B7280] dark:text-slate-400 font-kumbh text-[12px] mt-0.5">
                                 Uploaded document
                             </Text>
                         </View>
@@ -672,7 +674,7 @@ export default function PartnerDetailScreen() {
                                     deletingDocumentIndex === index ||
                                     uploadingDocument
                                 }
-                                className="h-9 w-9 rounded-full bg-red-50 items-center justify-center"
+                                className="h-9 w-9 rounded-full bg-red-50 dark:bg-red-950/50 items-center justify-center"
                             >
                                 <Trash2
                                     size={16}
@@ -685,7 +687,7 @@ export default function PartnerDetailScreen() {
                             </Pressable>
                             <Pressable
                                 onPress={() => Linking.openURL(url)}
-                                className="h-9 w-9 rounded-full bg-[#EEF2FF] items-center justify-center"
+                                className="h-9 w-9 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center"
                             >
                                 <ExternalLink size={16} color="#4C5FAB" />
                             </Pressable>
@@ -693,8 +695,8 @@ export default function PartnerDetailScreen() {
                     </View>
                 ))
             ) : (
-                <View className="rounded-[24px] bg-white border border-gray-100 px-5 py-8 items-center">
-                    <Text className="text-[#6B7280] font-kumbh text-[13px]">
+                <View className="rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-5 py-8 items-center">
+                    <Text className="text-[#6B7280] dark:text-slate-400 font-kumbh text-[13px]">
                         No partner documents uploaded.
                     </Text>
                 </View>
@@ -711,7 +713,7 @@ export default function PartnerDetailScreen() {
     return (
         <>
             <SafeAreaView
-                className="flex-1 bg-[#F5F7FB]"
+                className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
                 edges={
                     isIOS
                         ? ["left", "right"]
@@ -731,14 +733,14 @@ export default function PartnerDetailScreen() {
                                         params: { partnerId },
                                     })
                                 }
-                                className="h-9 w-9 items-center justify-center rounded-full bg-white border border-gray-200"
+                                className="h-9 w-9 items-center justify-center rounded-full bg-white dark:bg-[#151D30] border border-gray-200 dark:border-[#27344E]"
                             >
                                 <Edit2 size={16} color="#4C5FAB" />
                             </Pressable>
                             <Pressable
                                 onPress={handleDelete}
                                 disabled={deleting}
-                                className="h-9 w-9 items-center justify-center rounded-full bg-red-50 border border-red-100"
+                                className="h-9 w-9 items-center justify-center rounded-full bg-red-50 dark:bg-red-950/50 border border-red-100 dark:border-red-900/60"
                             >
                                 {deleting ? (
                                     <ActivityIndicator
@@ -757,17 +759,17 @@ export default function PartnerDetailScreen() {
                     showsVerticalScrollIndicator={false}
                     contentContainerClassName="px-4 pt-3 pb-12"
                 >
-                    <View className="mb-4 rounded-[28px] bg-white border border-gray-100 p-5">
+                    <View className="mb-4 rounded-[28px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-5">
                         <View className="flex-row items-start justify-between">
                             <View className="flex-1 pr-3">
                                 <Text
-                                    className="text-[22px] font-kumbhBold text-[#111827]"
+                                    className="text-[22px] font-kumbhBold text-[#111827] dark:text-slate-50"
                                     numberOfLines={2}
                                 >
                                     {partner.name}
                                 </Text>
                                 <Text
-                                    className="mt-1 text-[14px] font-kumbh text-[#6B7280]"
+                                    className="mt-1 text-[14px] font-kumbh text-[#6B7280] dark:text-slate-400"
                                     numberOfLines={2}
                                 >
                                     {partner.company || "No company added"}
@@ -776,15 +778,15 @@ export default function PartnerDetailScreen() {
                             <View
                                 className={`rounded-full px-3 py-1 ${
                                     partner.status === "active"
-                                        ? "bg-emerald-50"
-                                        : "bg-slate-100"
+                                        ? "bg-emerald-50 dark:bg-emerald-950/50"
+                                        : "bg-slate-100 dark:bg-[#1D263B]"
                                 }`}
                             >
                                 <Text
                                     className={`text-xs capitalize font-kumbhBold ${
                                         partner.status === "active"
-                                            ? "text-emerald-700"
-                                            : "text-slate-700"
+                                            ? "text-emerald-700 dark:text-emerald-300"
+                                            : "text-slate-700 dark:text-slate-200"
                                     }`}
                                 >
                                     {partner.status}
@@ -794,20 +796,20 @@ export default function PartnerDetailScreen() {
 
                         <View className="mt-3.5 flex-row flex-wrap gap-2">
                             {partner.partnerType ? (
-                                <View className="flex-row items-center rounded-full bg-[#EEF2FF] px-3 py-1">
+                                <View className="flex-row items-center rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-3 py-1">
                                     <BriefcaseBusiness
                                         size={13}
                                         color="#4C5FAB"
                                     />
-                                    <Text className="ml-1.5 text-xs capitalize font-kumbhBold text-[#4C5FAB]">
+                                    <Text className="ml-1.5 text-xs capitalize font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                         {partner.partnerType}
                                     </Text>
                                 </View>
                             ) : null}
                             {partner.industry ? (
-                                <View className="flex-row items-center rounded-full bg-[#EEF2FF] px-3 py-1">
+                                <View className="flex-row items-center rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-3 py-1">
                                     <Building2 size={13} color="#4C5FAB" />
-                                    <Text className="ml-1.5 text-xs capitalize font-kumbhBold text-[#4C5FAB]">
+                                    <Text className="ml-1.5 text-xs capitalize font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                         {partner.industry}
                                     </Text>
                                 </View>
@@ -817,7 +819,7 @@ export default function PartnerDetailScreen() {
                         <Pressable
                             onPress={handleGeneratePartnerReport}
                             disabled={generatingReport}
-                            className="mt-4 h-12 flex-row items-center justify-center rounded-2xl bg-[#EEF2FF]"
+                            className="mt-4 h-12 flex-row items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]"
                         >
                             {generatingReport ? (
                                 <ActivityIndicator
@@ -827,7 +829,7 @@ export default function PartnerDetailScreen() {
                             ) : (
                                 <Share2 size={17} color="#4C5FAB" />
                             )}
-                            <Text className="ml-2 text-sm font-kumbhBold text-[#4C5FAB]">
+                            <Text className="ml-2 text-sm font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                 {generatingReport
                                     ? "Generating..."
                                     : "Generate Partner Report"}
@@ -843,7 +845,7 @@ export default function PartnerDetailScreen() {
                         />
                     </View>
 
-                    <View className="mb-5 h-11 flex-row rounded-2xl border border-gray-200 bg-white p-1">
+                    <View className="mb-5 h-11 flex-row rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] p-1">
                         {TABS.map((tab) => (
                             <Pill
                                 key={tab}
@@ -868,10 +870,10 @@ export default function PartnerDetailScreen() {
                 }}
             >
                 <View className="mb-4">
-                    <Text className="text-sm text-[#374151] font-kumbhBold mb-2">
+                    <Text className="text-sm text-[#374151] dark:text-slate-200 font-kumbhBold mb-2">
                         Document name
                     </Text>
-                    <View className="h-12 justify-center rounded-2xl border border-gray-200 bg-[#F9FAFB] px-4">
+                    <View className="h-12 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-4">
                         <CustomTextInput
                             value={documentName}
                             onChangeText={setDocumentName}

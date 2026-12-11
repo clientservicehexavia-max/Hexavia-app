@@ -5,6 +5,7 @@ import clsx from "clsx";
 import { MoreVertical } from "lucide-react-native";
 import React from "react";
 import { Image, Pressable, Text, View, ViewStyle } from "react-native";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 const icons = {
     image: require("@/assets/images/type-image.png"),
@@ -30,6 +31,7 @@ export default function ResourceCard({
     onPress?: () => void;
     onMenu?: () => void;
 }) {
+    const { colors } = useAppTheme();
     const cat = detectCategory(item);
     // console.log("ResourceCard", { item, cat });
     const fileExt = (ext(item.name || item.resourceUpload) || "").toUpperCase();
@@ -46,8 +48,8 @@ export default function ResourceCard({
             className={clsx(
                 "rounded-[22px] p-3 mb-3 mr-0 border",
                 selected
-                    ? "bg-[#EEF2FF] border-primary/30"
-                    : "bg-white border-gray-100",
+                    ? "bg-[#EEF2FF] dark:bg-[#1E2949] border-primary/30 dark:border-[#93A8FF]/45"
+                    : "bg-white dark:bg-[#151D30] border-gray-100 dark:border-[#243049]",
                 className,
             )}
         >
@@ -59,7 +61,7 @@ export default function ResourceCard({
                     resizeMode="contain"
                 />
                 <Pressable hitSlop={10} onPress={onMenu}>
-                    <MoreVertical size={18} color="#111827" />
+                    <MoreVertical size={18} color={colors.text} />
                 </Pressable>
             </View>
 
@@ -67,11 +69,11 @@ export default function ResourceCard({
             {cat === "image" ? (
                 <Image
                     source={{ uri: imageUri }}
-                    className="w-full h-24 rounded-xl bg-gray-100"
+                    className="w-full h-24 rounded-xl bg-gray-100 dark:bg-[#1D263B]"
                     resizeMode="cover"
                 />
             ) : (
-                <View className="w-full h-24 rounded-xl bg-slate-50 items-center justify-center">
+                <View className="w-full h-24 rounded-xl bg-slate-50 dark:bg-[#1D263B] items-center justify-center">
                     <Image
                         source={icons[cat]}
                         className="w-12 h-12"
@@ -90,11 +92,11 @@ export default function ResourceCard({
             {/* caption */}
             <Text
                 numberOfLines={1}
-                className="mt-2.5 text-[#111827] font-kumbhBold text-[13px]"
+                className="mt-2.5 text-[#111827] dark:text-slate-50 font-kumbhBold text-[13px]"
             >
                 {item.name || "Untitled"}
             </Text>
-            <Text className="mt-0.5 text-[11px] text-[#6B7280] font-kumbh">
+            <Text className="mt-0.5 text-[11px] text-[#6B7280] dark:text-slate-400 font-kumbh">
                 {formatCreatedAt((item as any).createdAt)}
             </Text>
         </Pressable>

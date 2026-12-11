@@ -348,7 +348,7 @@ export default function CreateDealScreen() {
 
     return (
         <SafeAreaView
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
@@ -361,7 +361,7 @@ export default function CreateDealScreen() {
                         onPress={handleSubmit}
                         disabled={submitting || loading}
                         className={`w-10 h-10 rounded-full items-center justify-center ios:mr-3 ${
-                            submitting || loading ? "bg-gray-200" : "bg-primary"
+                            submitting || loading ? "bg-gray-200 dark:bg-[#27344E]" : "bg-primary"
                         }`}
                     >
                         {submitting ? (
@@ -423,14 +423,14 @@ export default function CreateDealScreen() {
                                         className={`px-3.5 py-2 rounded-full border ${
                                             active
                                                 ? "border-[#4C5FAB] bg-[#4C5FAB]"
-                                                : "border-gray-200 bg-white"
+                                                : "border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                                         }`}
                                     >
                                         <Text
                                             className={`font-kumbhBold text-xs ${
                                                 active
                                                     ? "text-white"
-                                                    : "text-[#374151]"
+                                                    : "text-[#374151] dark:text-slate-200"
                                             }`}
                                         >
                                             {s}
@@ -457,14 +457,14 @@ export default function CreateDealScreen() {
                                         className={`px-3.5 py-2 rounded-full border ${
                                             active
                                                 ? "border-[#4C5FAB] bg-[#4C5FAB]"
-                                                : "border-gray-200 bg-white"
+                                                : "border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                                         }`}
                                     >
                                         <Text
                                             className={`font-kumbhBold text-xs ${
                                                 active
                                                     ? "text-white"
-                                                    : "text-[#374151]"
+                                                    : "text-[#374151] dark:text-slate-200"
                                             }`}
                                         >
                                             {t}
@@ -488,14 +488,14 @@ export default function CreateDealScreen() {
                                         className={`flex-1 px-2.5 py-2.5 rounded-2xl border items-center justify-center ${
                                             active
                                                 ? "border-[#4C5FAB] bg-[#4C5FAB]"
-                                                : "border-gray-200 bg-white"
+                                                : "border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                                         }`}
                                     >
                                         <Text
                                             className={`font-kumbhBold text-[11px] text-center ${
                                                 active
                                                     ? "text-white"
-                                                    : "text-[#374151]"
+                                                    : "text-[#374151] dark:text-slate-200"
                                             }`}
                                         >
                                             {s}
@@ -519,14 +519,14 @@ export default function CreateDealScreen() {
                                         className={`px-3.5 py-2 rounded-full border ${
                                             active
                                                 ? "border-[#4C5FAB] bg-[#4C5FAB]"
-                                                : "border-gray-200 bg-white"
+                                                : "border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                                         }`}
                                     >
                                         <Text
                                             className={`font-kumbhBold text-xs ${
                                                 active
                                                     ? "text-white"
-                                                    : "text-[#374151]"
+                                                    : "text-[#374151] dark:text-slate-200"
                                             }`}
                                         >
                                             {t}
@@ -539,7 +539,7 @@ export default function CreateDealScreen() {
 
                     {form.agreementType !== "Revenue Share" ? (
                         <Field label="Expected Deal Value">
-                            <View className="h-14 justify-center rounded-2xl border border-gray-200 bg-white px-4">
+                            <View className="h-14 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                                 <CustomTextInput
                                     placeholder="Enter value in numbers"
                                     value={expectedDealValueInput}
@@ -566,7 +566,7 @@ export default function CreateDealScreen() {
                                     : "Agreed Percentage (%)"
                             }
                         >
-                            <View className="h-14 justify-center rounded-2xl border border-gray-200 bg-white px-4">
+                            <View className="h-14 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                                 <CustomTextInput
                                     placeholder="Enter percentage"
                                     value={agreedPercentageInput}
@@ -582,7 +582,7 @@ export default function CreateDealScreen() {
 
                     {form.agreementType === "Fixed Fee" && (
                         <Field label="Fixed Amount">
-                            <View className="h-14 justify-center rounded-2xl border border-gray-200 bg-white px-4">
+                            <View className="h-14 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                                 <CustomTextInput
                                     placeholder="Enter fixed amount"
                                     value={agreedFixedAmountInput}
@@ -602,7 +602,7 @@ export default function CreateDealScreen() {
 
                     {form.agreementType !== "Revenue Share" ? (
                         <Field label="Partner Return">
-                            <View className="h-14 justify-center rounded-2xl border border-gray-200 bg-[#F9FAFB] px-4">
+                            <View className="h-14 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-4">
                                 <CustomTextInput
                                     placeholder="Calculated from agreement terms"
                                     value={formatAmountForInput(partnerReturn)}
@@ -611,8 +611,8 @@ export default function CreateDealScreen() {
                             </View>
                         </Field>
                     ) : (
-                        <View className="mb-4 rounded-2xl border border-primary/20 bg-[#EEF2FF] px-4 py-3.5">
-                            <Text className="text-sm font-kumbhBold text-[#4C5FAB]">
+                        <View className="mb-4 rounded-2xl border border-primary/20 dark:border-[#93A8FF]/35 bg-[#EEF2FF] dark:bg-[#1E2949] px-4 py-3.5">
+                            <Text className="text-sm font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                 Revenue Share deal
                             </Text>
                             <Text className="mt-1 text-xs font-kumbh text-[#4C5FAB]/80">
@@ -638,14 +638,14 @@ export default function CreateDealScreen() {
                                         className={`flex-1 h-12 rounded-2xl border items-center justify-center ${
                                             active
                                                 ? "border-[#4C5FAB] bg-[#4C5FAB]"
-                                                : "border-gray-200 bg-white"
+                                                : "border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                                         }`}
                                     >
                                         <Text
                                             className={`font-kumbhBold text-sm ${
                                                 active
                                                     ? "text-white"
-                                                    : "text-[#374151]"
+                                                    : "text-[#374151] dark:text-slate-200"
                                             }`}
                                         >
                                             {value ? "Yes" : "No"}
@@ -680,14 +680,14 @@ export default function CreateDealScreen() {
                                             className={`flex-1 min-w-[22%] h-11 rounded-2xl border items-center justify-center px-2 ${
                                                 active
                                                     ? "border-[#4C5FAB] bg-[#4C5FAB]"
-                                                    : "border-gray-200 bg-white"
+                                                    : "border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                                             }`}
                                         >
                                             <Text
                                                 className={`font-kumbhBold text-xs text-center ${
                                                     active
                                                         ? "text-white"
-                                                        : "text-[#374151]"
+                                                        : "text-[#374151] dark:text-slate-200"
                                                 }`}
                                             >
                                                 {f.charAt(0).toUpperCase() +
@@ -713,7 +713,7 @@ export default function CreateDealScreen() {
 
                     <Field label="Tags / Categories" className="mb-6">
                         <View className="flex-row mb-2.5 gap-2">
-                            <View className="flex-1 h-12 justify-center rounded-2xl border border-gray-200 bg-white px-4">
+                            <View className="flex-1 h-12 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                                 <CustomTextInput
                                     placeholder="Add tags..."
                                     value={tagInput}
@@ -726,14 +726,14 @@ export default function CreateDealScreen() {
                                 disabled={!tagInput.trim() || submitting}
                                 className={`h-12 px-5 rounded-2xl items-center justify-center ${
                                     !tagInput.trim() || submitting
-                                        ? "bg-gray-200"
+                                        ? "bg-gray-200 dark:bg-[#27344E]"
                                         : "bg-[#4C5FAB]"
                                 }`}
                             >
                                 <Text
                                     className={`font-kumbhBold text-lg ${
                                         !tagInput.trim() || submitting
-                                            ? "text-gray-400"
+                                            ? "text-gray-400 dark:text-slate-400"
                                             : "text-white"
                                     }`}
                                 >
@@ -745,15 +745,15 @@ export default function CreateDealScreen() {
                             {(form.tags || []).map((tag) => (
                                 <View
                                     key={tag}
-                                    className="bg-[#EEF2FF] rounded-full px-3 py-1.5 flex-row items-center gap-1.5"
+                                    className="bg-[#EEF2FF] dark:bg-[#1E2949] rounded-full px-3 py-1.5 flex-row items-center gap-1.5"
                                 >
-                                    <Text className="text-[#4C5FAB] text-xs font-kumbhBold">
+                                    <Text className="text-[#4C5FAB] dark:text-[#93A8FF] text-xs font-kumbhBold">
                                         {tag}
                                     </Text>
                                     <Pressable
                                         onPress={() => handleRemoveTag(tag)}
                                     >
-                                        <Text className="text-[#4C5FAB] font-kumbhBold">
+                                        <Text className="text-[#4C5FAB] dark:text-[#93A8FF] font-kumbhBold">
                                             ×
                                         </Text>
                                     </Pressable>

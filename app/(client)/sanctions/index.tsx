@@ -13,8 +13,10 @@ import {
 import { makeSelectDefaultChannelId } from "@/redux/channels/channels.selectors";
 
 import ClientChannelSanctions from "./ClientChannelSanctions";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 export default function ClientSanctionsIndex() {
+  const { isDark } = useAppTheme();
   const params = useLocalSearchParams<{ channelId?: string; code?: string }>();
 
   const urlChannelId = (params?.channelId && String(params.channelId)) || null;
@@ -34,13 +36,13 @@ export default function ClientSanctionsIndex() {
   const clientChannelId = urlChannelId || channelIdFromCode || fallbackChannelId || null;
 
   return (
-    <View className="flex-1 bg-[#F5F7FB]">
-      <StatusBar style="dark" />
+    <View className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]">
+      <StatusBar style={isDark ? "light" : "dark"} />
       <BackHeader title="Sanctions" />
 
       {!clientChannelId ? (
         <View className="flex-1 items-center justify-center px-6">
-          <Text className="text-gray-600 text-center font-kumbh">
+          <Text className="text-gray-600 dark:text-slate-300 text-center font-kumbh">
             No channel selected for this client. Provide a{" "}
             <Text className="font-kumbhBold">channelId</Text> or{" "}
             <Text className="font-kumbhBold">code</Text> in the URL, or join a channel.

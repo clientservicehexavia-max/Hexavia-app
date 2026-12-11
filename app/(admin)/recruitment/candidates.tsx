@@ -32,6 +32,7 @@ import {
     View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 const STATUS_OPTIONS = [
     "All",
@@ -44,6 +45,7 @@ const STATUS_OPTIONS = [
 ] as const;
 
 export default function RecruitmentCandidatesAggregateScreen() {
+    const { colors } = useAppTheme();
     const isIOS = Platform.OS === "ios";
     const router = useRouter();
     const params = useLocalSearchParams<{ status?: string }>();
@@ -214,7 +216,7 @@ export default function RecruitmentCandidatesAggregateScreen() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             <PlatformAdaptiveHeader
                 title="Candidates"
@@ -225,14 +227,14 @@ export default function RecruitmentCandidatesAggregateScreen() {
                             onPress={openFilters}
                             className={`h-10 w-10 items-center justify-center rounded-full border ${
                                 activeFilterCount
-                                    ? "border-[#4C5FAB]/30 bg-[#EEF2FF]"
-                                    : "border-gray-200 bg-white"
+                                    ? "border-[#4C5FAB]/30 dark:border-[#93A8FF]/45 bg-[#EEF2FF] dark:bg-[#1E2949]"
+                                    : "border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                             }`}
                             hitSlop={8}
                         >
                             <FilterIcon
                                 size={18}
-                                color={activeFilterCount ? "#4C5FAB" : "#374151"}
+                                color={activeFilterCount ? colors.primary : colors.textSecondary}
                             />
                             {activeFilterCount ? (
                                 <View className="absolute right-1 top-1 h-4 min-w-4 items-center justify-center rounded-full bg-[#4C5FAB] px-1">
@@ -256,10 +258,10 @@ export default function RecruitmentCandidatesAggregateScreen() {
             />
 
             <View className="mt-3 flex-1 px-4">
-                <View className="mb-4 h-14 flex-row items-center rounded-2xl border border-gray-200 bg-white px-4">
+                <View className="mb-4 h-14 flex-row items-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                     <Search size={18} color="#9CA3AF" />
                     <CustomTextInput
-                        className="ml-2.5 flex-1 font-kumbh text-base text-[#111827]"
+                        className="ml-2.5 flex-1 font-kumbh text-base text-[#111827] dark:text-slate-50"
                         placeholder="Search candidate, company, campaign"
                         value={query}
                         onChangeText={setQuery}
@@ -267,10 +269,10 @@ export default function RecruitmentCandidatesAggregateScreen() {
                     {query.length > 0 ? (
                         <Pressable
                             onPress={() => setQuery("")}
-                            className="h-6 w-6 items-center justify-center rounded-full bg-gray-100"
+                            className="h-6 w-6 items-center justify-center rounded-full bg-gray-100 dark:bg-[#1D263B]"
                             hitSlop={8}
                         >
-                            <X size={13} color="#6B7280" />
+                            <X size={13} color={colors.iconMuted} />
                         </Pressable>
                     ) : null}
                 </View>
@@ -282,25 +284,25 @@ export default function RecruitmentCandidatesAggregateScreen() {
                 ) : null}
 
                 {error ? (
-                    <View className="mb-3 rounded-2xl border border-red-100 bg-red-50 p-3.5">
-                        <Text className="text-sm font-kumbh text-red-700">
+                    <View className="mb-3 rounded-2xl border border-red-100 dark:border-red-900/60 bg-red-50 dark:bg-red-950/50 p-3.5">
+                        <Text className="text-sm font-kumbh text-red-700 dark:text-red-300">
                             {error}
                         </Text>
                     </View>
                 ) : null}
 
                 {activeFilterCount ? (
-                    <View className="mb-4 flex-row items-center justify-between rounded-2xl border border-[#4C5FAB]/20 bg-[#EEF2FF] px-3.5 py-2.5">
-                        <Text className="text-xs font-kumbhBold text-[#4C5FAB]">
+                    <View className="mb-4 flex-row items-center justify-between rounded-2xl border border-[#4C5FAB]/20 dark:border-[#93A8FF]/35 bg-[#EEF2FF] dark:bg-[#1E2949] px-3.5 py-2.5">
+                        <Text className="text-xs font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                             {activeFilterCount} filter
                             {activeFilterCount > 1 ? "s" : ""} active
                         </Text>
                         <Pressable
                             onPress={clearFilters}
-                            className="flex-row items-center gap-1 rounded-full bg-white px-3 py-1.5"
+                            className="flex-row items-center gap-1 rounded-full bg-white dark:bg-[#151D30] px-3 py-1.5"
                         >
                             <X size={13} color="#4C5FAB" />
-                            <Text className="text-xs font-kumbhBold text-[#4C5FAB]">
+                            <Text className="text-xs font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                 Clear
                             </Text>
                         </Pressable>
@@ -340,14 +342,14 @@ export default function RecruitmentCandidatesAggregateScreen() {
                     contentContainerStyle={{ paddingBottom: 32 }}
                     ListEmptyComponent={
                         !loading ? (
-                            <View className="items-center rounded-[24px] border border-gray-100 bg-white px-6 py-10">
-                                <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF]">
+                            <View className="items-center rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] px-6 py-10">
+                                <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]">
                                     <Users size={22} color="#4C5FAB" />
                                 </View>
-                                <Text className="text-base font-kumbhBold text-[#111827]">
+                                <Text className="text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                                     No candidates found
                                 </Text>
-                                <Text className="mt-1 text-center text-sm font-kumbh text-[#6B7280]">
+                                <Text className="mt-1 text-center text-sm font-kumbh text-[#6B7280] dark:text-slate-400">
                                     Try adjusting your search or filter criteria.
                                 </Text>
                             </View>
@@ -404,6 +406,7 @@ function CampaignPickerModal({
     onClose: () => void;
     onSelect: (campaignId: string) => void;
 }) {
+    const { colors } = useAppTheme();
     return (
         <BottomSheetModal
             visible={visible}
@@ -412,18 +415,18 @@ function CampaignPickerModal({
         >
             <View className="mb-4 flex-row items-center justify-between">
                 <View>
-                    <Text className="text-xl font-kumbhBold text-[#111827]">
+                    <Text className="text-xl font-kumbhBold text-[#111827] dark:text-slate-50">
                         Select Campaign
                     </Text>
-                    <Text className="mt-1 text-xs font-kumbh text-[#6B7280]">
+                    <Text className="mt-1 text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                         Choose a campaign to add a candidate
                     </Text>
                 </View>
                 <Pressable
                     onPress={onClose}
-                    className="h-9 w-9 items-center justify-center rounded-full bg-[#F5F7FB]"
+                    className="h-9 w-9 items-center justify-center rounded-full bg-[#F5F7FB] dark:bg-[#1D263B]"
                 >
-                    <X size={17} color="#374151" />
+                    <X size={17} color={colors.textSecondary} />
                 </Pressable>
             </View>
 
@@ -435,26 +438,26 @@ function CampaignPickerModal({
                     renderItem={({ item }) => (
                         <Pressable
                             onPress={() => onSelect(item.id)}
-                            className="mb-2.5 rounded-2xl border border-gray-100 bg-[#F5F7FB] px-4 py-3.5 active:opacity-90"
+                            className="mb-2.5 rounded-2xl border border-gray-100 dark:border-[#243049] bg-[#F5F7FB] dark:bg-[#1D263B] px-4 py-3.5 active:opacity-90"
                         >
                             <View className="flex-row items-center justify-between">
                                 <View className="flex-1 pr-3">
                                     <Text
-                                        className="text-sm font-kumbhBold text-[#111827]"
+                                        className="text-sm font-kumbhBold text-[#111827] dark:text-slate-50"
                                         numberOfLines={1}
                                     >
                                         {item.title}
                                     </Text>
                                     <Text
-                                        className="mt-0.5 text-xs font-kumbh text-[#6B7280]"
+                                        className="mt-0.5 text-xs font-kumbh text-[#6B7280] dark:text-slate-400"
                                         numberOfLines={1}
                                     >
                                         {item.company}
                                     </Text>
                                 </View>
                                 <View className="flex-row items-center gap-2">
-                                    <View className="rounded-full bg-[#EEF2FF] px-2.5 py-1">
-                                        <Text className="text-[11px] font-kumbhBold text-[#4C5FAB]">
+                                    <View className="rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-2.5 py-1">
+                                        <Text className="text-[11px] font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                             {item.status}
                                         </Text>
                                     </View>
@@ -465,7 +468,7 @@ function CampaignPickerModal({
                     )}
                 />
             ) : (
-                <Text className="py-4 text-sm font-kumbh text-[#6B7280]">
+                <Text className="py-4 text-sm font-kumbh text-[#6B7280] dark:text-slate-400">
                     No campaigns available.
                 </Text>
             )}
@@ -504,6 +507,7 @@ function CandidatesFilterModal({
     onCompanyChange: (value: string) => void;
     onRecruiterChange: (value: string) => void;
 }) {
+    const { colors } = useAppTheme();
     return (
         <BottomSheetModal
             visible={visible}
@@ -512,10 +516,10 @@ function CandidatesFilterModal({
         >
             <View className="mb-4 flex-row items-center justify-between">
                 <View>
-                    <Text className="text-xl font-kumbhBold text-[#111827]">
+                    <Text className="text-xl font-kumbhBold text-[#111827] dark:text-slate-50">
                         Filter Candidates
                     </Text>
-                    <Text className="mt-1 text-xs font-kumbh text-[#6B7280]">
+                    <Text className="mt-1 text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                         {activeCount
                             ? `${activeCount} active filter${activeCount > 1 ? "s" : ""}`
                             : "No filters applied"}
@@ -523,9 +527,9 @@ function CandidatesFilterModal({
                 </View>
                 <Pressable
                     onPress={onClose}
-                    className="h-9 w-9 items-center justify-center rounded-full bg-[#F5F7FB]"
+                    className="h-9 w-9 items-center justify-center rounded-full bg-[#F5F7FB] dark:bg-[#1D263B]"
                 >
-                    <X size={17} color="#374151" />
+                    <X size={17} color={colors.textSecondary} />
                 </Pressable>
             </View>
 
@@ -541,9 +545,9 @@ function CandidatesFilterModal({
             </Field>
 
             <Field label="Campaign">
-                <View className="h-12 justify-center rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4">
+                <View className="h-12 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4">
                     <CustomTextInput
-                        className="font-kumbh text-sm text-[#111827]"
+                        className="font-kumbh text-sm text-[#111827] dark:text-slate-50"
                         placeholder="Filter by campaign"
                         value={draftCampaignFilter}
                         onChangeText={onCampaignChange}
@@ -552,9 +556,9 @@ function CandidatesFilterModal({
             </Field>
 
             <Field label="Company">
-                <View className="h-12 justify-center rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4">
+                <View className="h-12 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4">
                     <CustomTextInput
-                        className="font-kumbh text-sm text-[#111827]"
+                        className="font-kumbh text-sm text-[#111827] dark:text-slate-50"
                         placeholder="Filter by company"
                         value={draftCompanyFilter}
                         onChangeText={onCompanyChange}
@@ -563,9 +567,9 @@ function CandidatesFilterModal({
             </Field>
 
             <Field label="Recruiter">
-                <View className="h-12 justify-center rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4">
+                <View className="h-12 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4">
                     <CustomTextInput
-                        className="font-kumbh text-sm text-[#111827]"
+                        className="font-kumbh text-sm text-[#111827] dark:text-slate-50"
                         placeholder="Filter by recruiter"
                         value={draftRecruiterFilter}
                         onChangeText={onRecruiterChange}
@@ -573,21 +577,21 @@ function CandidatesFilterModal({
                 </View>
             </Field>
 
-            <View className="mt-2 flex-row items-center justify-between border-t border-gray-100 pt-4">
+            <View className="mt-2 flex-row items-center justify-between border-t border-gray-100 dark:border-[#243049] pt-4">
                 <Pressable
                     onPress={onClear}
-                    className="h-12 items-center justify-center rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4"
+                    className="h-12 items-center justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4"
                 >
-                    <Text className="font-kumbhBold text-sm text-[#374151]">
+                    <Text className="font-kumbhBold text-sm text-[#374151] dark:text-slate-200">
                         Clear
                     </Text>
                 </Pressable>
                 <View className="flex-row gap-3">
                     <Pressable
                         onPress={onClose}
-                        className="h-12 items-center justify-center rounded-2xl border border-gray-200 bg-white px-4"
+                        className="h-12 items-center justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4"
                     >
-                        <Text className="font-kumbh text-sm text-[#374151]">
+                        <Text className="font-kumbh text-sm text-[#374151] dark:text-slate-200">
                             Cancel
                         </Text>
                     </Pressable>
@@ -616,7 +620,7 @@ function Field({
 }) {
     return (
         <View className="mb-3.5">
-            <Text className="mb-2 text-xs font-kumbhBold text-[#374151]">
+            <Text className="mb-2 text-xs font-kumbhBold text-[#374151] dark:text-slate-200">
                 {label}
             </Text>
             {children}
@@ -643,10 +647,10 @@ function PillGroup({
                     <Pressable
                         key={option}
                         onPress={() => onChange(option)}
-                        className={`rounded-full border px-3.5 py-2 ${active ? "border-[#4C5FAB] bg-[#4C5FAB]" : "border-gray-200 bg-[#F5F7FB]"}`}
+                        className={`rounded-full border px-3.5 py-2 ${active ? "border-[#4C5FAB] bg-[#4C5FAB]" : "border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B]"}`}
                     >
                         <Text
-                            className={`text-xs font-kumbhBold ${active ? "text-white" : "text-[#374151]"}`}
+                            className={`text-xs font-kumbhBold ${active ? "text-white" : "text-[#374151] dark:text-slate-200"}`}
                         >
                             {option}
                         </Text>
@@ -670,10 +674,10 @@ function PillGroup({
                 return (
                     <Pressable
                         onPress={() => onChange(item)}
-                        className={`rounded-full border px-3.5 py-2 ${active ? "border-[#4C5FAB] bg-[#4C5FAB]" : "border-gray-200 bg-[#F5F7FB]"}`}
+                        className={`rounded-full border px-3.5 py-2 ${active ? "border-[#4C5FAB] bg-[#4C5FAB]" : "border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B]"}`}
                     >
                         <Text
-                            className={`text-xs font-kumbhBold ${active ? "text-white" : "text-[#374151]"}`}
+                            className={`text-xs font-kumbhBold ${active ? "text-white" : "text-[#374151] dark:text-slate-200"}`}
                         >
                             {item}
                         </Text>

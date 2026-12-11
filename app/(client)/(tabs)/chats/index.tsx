@@ -44,19 +44,19 @@ export default function ClientChatEntryScreen() {
 
     if (channelsStatus === "loading" && !projectId) {
         return (
-            <View className="flex-1 items-center justify-center bg-[#F5F7FB]">
+            <View className="flex-1 items-center justify-center bg-[#F5F7FB] dark:bg-[#0B1120]">
                 <ActivityIndicator color="#4C5FAB" />
             </View>
         );
     }
 
     return (
-        <View className="flex-1 bg-[#F5F7FB] px-6 justify-center">
-            <View className="rounded-[28px] border border-gray-100 p-6 bg-white">
-                <Text className="text-xl text-[#111827] font-kumbhBold text-center">
+        <View className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120] px-6 justify-center">
+            <View className="rounded-[28px] border border-gray-100 dark:border-[#243049] p-6 bg-white dark:bg-[#151D30]">
+                <Text className="text-xl text-[#111827] dark:text-slate-50 font-kumbhBold text-center">
                     Project Not Linked
                 </Text>
-                <Text className="mt-2 text-sm text-[#6B7280] font-kumbh text-center leading-5">
+                <Text className="mt-2 text-sm text-[#6B7280] dark:text-slate-400 font-kumbh text-center leading-5">
                     You have not linked your project yet. Add your project code
                     to access your project chat.
                 </Text>

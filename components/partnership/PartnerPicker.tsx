@@ -6,6 +6,7 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { Check, ChevronDown, Search, X } from "lucide-react-native";
 import React, { useEffect, useState } from "react";
 import { FlatList, Modal, Pressable, Text, View } from "react-native";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 interface PartnerPickerProps {
     value?: string;
@@ -20,6 +21,7 @@ export const PartnerPicker: React.FC<PartnerPickerProps> = ({
     placeholder = "Select a partner",
     disabled = false,
 }) => {
+    const { colors } = useAppTheme();
     const [isOpen, setIsOpen] = useState(false);
     const [searchText, setSearchText] = useState("");
 
@@ -50,13 +52,13 @@ export const PartnerPicker: React.FC<PartnerPickerProps> = ({
             <Pressable
                 onPress={() => setIsOpen(true)}
                 disabled={disabled}
-                className={`h-14 flex-row items-center justify-between rounded-2xl border border-gray-200 px-4 ${
-                    disabled ? "bg-gray-100" : "bg-white"
+                className={`h-14 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] px-4 ${
+                    disabled ? "bg-gray-100 dark:bg-[#1D263B]" : "bg-white dark:bg-[#151D30]"
                 }`}
             >
                 <Text
                     className={`font-kumbh text-[15px] flex-1 ${
-                        selectedPartner ? "text-[#111827]" : "text-[#9CA3AF]"
+                        selectedPartner ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"
                     }`}
                     numberOfLines={1}
                 >
@@ -72,23 +74,23 @@ export const PartnerPicker: React.FC<PartnerPickerProps> = ({
                 onRequestClose={() => setIsOpen(false)}
             >
                 <View className="flex-1 bg-black/40 justify-end">
-                    <View className="max-h-[82%] bg-white rounded-t-[28px] pt-3 pb-6">
-                        <View className="w-10 h-1 rounded-full bg-gray-200 self-center mb-3" />
-                        <View className="flex-row items-center justify-between px-5 pb-3.5 border-b border-gray-100">
-                            <Text className="text-[18px] font-kumbhBold text-[#111827]">
+                    <View className="max-h-[82%] bg-white dark:bg-[#151D30] rounded-t-[28px] pt-3 pb-6">
+                        <View className="w-10 h-1 rounded-full bg-gray-200 dark:bg-[#27344E] self-center mb-3" />
+                        <View className="flex-row items-center justify-between px-5 pb-3.5 border-b border-gray-100 dark:border-[#243049]">
+                            <Text className="text-[18px] font-kumbhBold text-[#111827] dark:text-slate-50">
                                 Select Partner
                             </Text>
                             <Pressable
                                 onPress={() => setIsOpen(false)}
-                                className="h-9 w-9 rounded-full bg-gray-100 items-center justify-center"
+                                className="h-9 w-9 rounded-full bg-gray-100 dark:bg-[#1D263B] items-center justify-center"
                             >
-                                <X size={17} color="#374151" />
+                                <X size={17} color={colors.textSecondary} />
                             </Pressable>
                         </View>
 
-                        <View className="px-5 py-3 border-b border-gray-100">
-                            <View className="h-12 flex-row items-center rounded-2xl border border-gray-200 bg-[#F9FAFB] px-3.5">
-                                <Search size={16} color="#6B7280" />
+                        <View className="px-5 py-3 border-b border-gray-100 dark:border-[#243049]">
+                            <View className="h-12 flex-row items-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-3.5">
+                                <Search size={16} color={colors.iconMuted} />
                                 <CustomTextInput
                                     value={searchText}
                                     onChangeText={setSearchText}
@@ -107,14 +109,14 @@ export const PartnerPicker: React.FC<PartnerPickerProps> = ({
                                 return (
                                     <Pressable
                                         onPress={() => handleSelectPartner(item)}
-                                        className="px-5 py-3.5 border-b border-gray-100 flex-row items-center justify-between"
+                                        className="px-5 py-3.5 border-b border-gray-100 dark:border-[#243049] flex-row items-center justify-between"
                                     >
                                         <View className="flex-1 pr-3">
-                                            <Text className="text-[#111827] font-kumbhBold text-[15px]">
+                                            <Text className="text-[#111827] dark:text-slate-50 font-kumbhBold text-[15px]">
                                                 {item.name}
                                             </Text>
                                             {item.company ? (
-                                                <Text className="text-[#6B7280] font-kumbh text-[12px] mt-0.5">
+                                                <Text className="text-[#6B7280] dark:text-slate-400 font-kumbh text-[12px] mt-0.5">
                                                     {item.company}
                                                 </Text>
                                             ) : null}
@@ -127,7 +129,7 @@ export const PartnerPicker: React.FC<PartnerPickerProps> = ({
                             }}
                             ListEmptyComponent={
                                 <View className="px-5 py-10 items-center">
-                                    <Text className="text-[#6B7280] font-kumbh text-center">
+                                    <Text className="text-[#6B7280] dark:text-slate-400 font-kumbh text-center">
                                         {loading
                                             ? "Loading partners..."
                                             : "No partners found"}

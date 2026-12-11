@@ -6,7 +6,7 @@ type Props = { active: StatusKey; onChange: (k: StatusKey) => void };
 
 export default function StatusTabs({ active, onChange }: Props) {
     return (
-        <View className="mt-2 bg-white border-b border-gray-100">
+        <View className="mt-2 bg-white dark:bg-[#151D30] border-b border-gray-100 dark:border-[#243049]">
             <View className="flex-row items-center px-2">
                 {TAB_ORDER.map((key) => {
                     const isActive = key === active;

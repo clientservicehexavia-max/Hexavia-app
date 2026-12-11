@@ -198,7 +198,7 @@ export default function ReceivableForm() {
 
     return (
         <SafeAreaView
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
@@ -227,11 +227,11 @@ export default function ReceivableForm() {
                     {/* Amount + Date */}
                     <View className="flex-row gap-3 mb-4">
                         <View className="flex-1">
-                            <Text className="mb-2 text-sm text-[#374151] font-kumbhBold">
+                            <Text className="mb-2 text-sm text-[#374151] dark:text-slate-200 font-kumbhBold">
                                 Amount
                             </Text>
-                            <View className="h-14 flex-row items-center rounded-2xl border border-gray-200 bg-white px-4">
-                                <Text className="font-kumbhBold text-[15px] text-[#6B7280] mr-1.5">
+                            <View className="h-14 flex-row items-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
+                                <Text className="font-kumbhBold text-[15px] text-[#6B7280] dark:text-slate-400 mr-1.5">
                                     ₦
                                 </Text>
                                 <CustomTextInput
@@ -245,19 +245,19 @@ export default function ReceivableForm() {
                         </View>
 
                         <View className="flex-1">
-                            <Text className="mb-2 text-sm text-[#374151] font-kumbhBold">
+                            <Text className="mb-2 text-sm text-[#374151] dark:text-slate-200 font-kumbhBold">
                                 Date
                             </Text>
                             <Pressable
                                 onPress={openPicker}
-                                className="h-14 rounded-2xl border border-gray-200 bg-white px-4 flex-row items-center justify-between"
+                                className="h-14 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4 flex-row items-center justify-between"
                             >
                                 <Text
                                     className={clsx(
                                         "font-kumbh text-[15px]",
                                         date
-                                            ? "text-[#111827]"
-                                            : "text-[#9CA3AF]",
+                                            ? "text-[#111827] dark:text-slate-50"
+                                            : "text-[#9CA3AF] dark:text-slate-400",
                                     )}
                                 >
                                     {date || "DD/MM/YYYY"}
@@ -268,10 +268,10 @@ export default function ReceivableForm() {
                     </View>
 
                     <View className="mb-4">
-                        <Text className="mb-2 text-sm text-[#374151] font-kumbhBold">
+                        <Text className="mb-2 text-sm text-[#374151] dark:text-slate-200 font-kumbhBold">
                             Client Name
                         </Text>
-                        <View className="h-14 justify-center rounded-2xl border border-gray-200 bg-white px-4">
+                        <View className="h-14 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                             <CustomTextInput
                                 value={clientName}
                                 onChangeText={setClientName}
@@ -281,10 +281,10 @@ export default function ReceivableForm() {
                     </View>
 
                     <View className="mb-4">
-                        <Text className="mb-2 text-sm text-[#374151] font-kumbhBold">
+                        <Text className="mb-2 text-sm text-[#374151] dark:text-slate-200 font-kumbhBold">
                             Company Name
                         </Text>
-                        <View className="h-14 justify-center rounded-2xl border border-gray-200 bg-white px-4">
+                        <View className="h-14 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                             <CustomTextInput
                                 value={companyName}
                                 onChangeText={setCompanyName}
@@ -294,7 +294,7 @@ export default function ReceivableForm() {
                     </View>
 
                     <View className="mb-4">
-                        <Text className="mb-2 text-sm text-[#374151] font-kumbhBold">
+                        <Text className="mb-2 text-sm text-[#374151] dark:text-slate-200 font-kumbhBold">
                             Source
                         </Text>
                         <View className="flex-row flex-wrap gap-2">
@@ -312,7 +312,7 @@ export default function ReceivableForm() {
                                             "px-4 py-2 rounded-full border",
                                             active
                                                 ? "bg-[#4C5FAB] border-[#4C5FAB]"
-                                                : "bg-white border-gray-200",
+                                                : "bg-white dark:bg-[#151D30] border-gray-200 dark:border-[#27344E]",
                                         )}
                                     >
                                         <Text
@@ -320,7 +320,7 @@ export default function ReceivableForm() {
                                                 "font-kumbhBold text-[13px]",
                                                 active
                                                     ? "text-white"
-                                                    : "text-[#374151]",
+                                                    : "text-[#374151] dark:text-slate-200",
                                             )}
                                         >
                                             {item}
@@ -334,7 +334,7 @@ export default function ReceivableForm() {
                     {source === "BWE" ? (
                         <View className="flex-row gap-3 mb-4">
                             <View className="flex-1">
-                                <Text className="mb-2 text-sm text-[#374151] font-kumbhBold">
+                                <Text className="mb-2 text-sm text-[#374151] dark:text-slate-200 font-kumbhBold">
                                     Table Type
                                 </Text>
                                 <View className="flex-row gap-2">
@@ -355,7 +355,7 @@ export default function ReceivableForm() {
                                                     "flex-1 h-12 rounded-2xl border items-center justify-center",
                                                     active
                                                         ? "bg-[#4C5FAB] border-[#4C5FAB]"
-                                                        : "bg-white border-gray-200",
+                                                        : "bg-white dark:bg-[#151D30] border-gray-200 dark:border-[#27344E]",
                                                 )}
                                             >
                                                 <Text
@@ -363,7 +363,7 @@ export default function ReceivableForm() {
                                                         "font-kumbhBold text-[13px] capitalize",
                                                         active
                                                             ? "text-white"
-                                                            : "text-[#374151]",
+                                                            : "text-[#374151] dark:text-slate-200",
                                                     )}
                                                 >
                                                     {item}
@@ -375,7 +375,7 @@ export default function ReceivableForm() {
                             </View>
 
                             <View className="flex-1">
-                                <Text className="mb-2 text-sm text-[#374151] font-kumbhBold">
+                                <Text className="mb-2 text-sm text-[#374151] dark:text-slate-200 font-kumbhBold">
                                     Attendance
                                 </Text>
                                 <View className="flex-row gap-2">
@@ -396,7 +396,7 @@ export default function ReceivableForm() {
                                                     "flex-1 h-12 rounded-2xl border items-center justify-center",
                                                     active
                                                         ? "bg-[#4C5FAB] border-[#4C5FAB]"
-                                                        : "bg-white border-gray-200",
+                                                        : "bg-white dark:bg-[#151D30] border-gray-200 dark:border-[#27344E]",
                                                 )}
                                             >
                                                 <Text
@@ -404,7 +404,7 @@ export default function ReceivableForm() {
                                                         "font-kumbhBold text-[13px] capitalize",
                                                         active
                                                             ? "text-white"
-                                                            : "text-[#374151]",
+                                                            : "text-[#374151] dark:text-slate-200",
                                                     )}
                                                 >
                                                     {item}
@@ -419,11 +419,11 @@ export default function ReceivableForm() {
 
                     {source === "Inner Circle" ? (
                         <View className="mb-4">
-                            <Text className="mb-2 text-sm text-[#374151] font-kumbhBold">
+                            <Text className="mb-2 text-sm text-[#374151] dark:text-slate-200 font-kumbhBold">
                                 Attendance
                             </Text>
-                            <View className="h-14 justify-center rounded-2xl border border-gray-200 bg-white px-4">
-                                <Text className="font-kumbh text-[15px] text-[#111827] capitalize">
+                            <View className="h-14 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
+                                <Text className="font-kumbh text-[15px] text-[#111827] dark:text-slate-50 capitalize">
                                     virtual
                                 </Text>
                             </View>
@@ -431,10 +431,10 @@ export default function ReceivableForm() {
                     ) : null}
 
                     <View className="mb-6">
-                        <Text className="mb-2 text-sm text-[#374151] font-kumbhBold">
+                        <Text className="mb-2 text-sm text-[#374151] dark:text-slate-200 font-kumbhBold">
                             Notes
                         </Text>
-                        <View className="rounded-2xl border border-gray-200 bg-white px-4 py-3.5">
+                        <View className="rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4 py-3.5">
                             <CustomTextInput
                                 value={desc}
                                 onChangeText={setDesc}

@@ -17,6 +17,7 @@ import { useToast } from "react-native-toast-notifications";
 import { Eye, EyeOff, Lock, ArrowLeft } from "lucide-react-native";
 import CustomTextInput from "@/components/ui/CustomInput";
 import HexButton from "@/components/ui/HexButton";
+import { useAppTheme } from "@/hooks/useAppTheme";
 import { useAppDispatch } from "@/store/hooks";
 import { resetPassword } from "@/redux/auth/auth.thunks";
 
@@ -35,6 +36,7 @@ const schema = yup.object({
 
 export default function ResetPasswordScreen() {
   const router = useRouter();
+  const { isDark, colors } = useAppTheme();
   const toast = useToast();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -76,9 +78,9 @@ export default function ResetPasswordScreen() {
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
       <SafeAreaView
         edges={["top", "left", "right", "bottom"]}
-        className="flex-1 bg-[#F5F7FB]"
+        className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
       >
-        <StatusBar style="dark" />
+        <StatusBar style={isDark ? "light" : "dark"} />
 
         <KeyboardAwareScrollView
           enableOnAndroid
@@ -92,22 +94,22 @@ export default function ResetPasswordScreen() {
           <View className="mb-7">
             <Pressable
               onPress={() => router.back()}
-              className="mb-4 h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white"
+              className="mb-4 h-10 w-10 items-center justify-center rounded-full border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
               hitSlop={8}
             >
-              <ArrowLeft size={20} color="#111827" />
+              <ArrowLeft size={20} color={colors.text} />
             </Pressable>
-            <Text className="font-kumbhBold text-3xl text-[#111827]">
+            <Text className="font-kumbhBold text-3xl text-[#111827] dark:text-slate-50">
               Reset Password
             </Text>
-            <Text className="mt-2 font-kumbh text-[15px] text-gray-500">
+            <Text className="mt-2 font-kumbh text-[15px] text-gray-500 dark:text-slate-400">
               Set your new password to continue.
             </Text>
           </View>
 
           {/* Password */}
           <View>
-            <Text className="mb-2 font-kumbhBold text-sm text-[#374151]">
+            <Text className="mb-2 font-kumbhBold text-sm text-[#374151] dark:text-slate-200">
               New Password
             </Text>
             <Controller
@@ -117,14 +119,16 @@ export default function ResetPasswordScreen() {
                 const isFocused = focusedField === "password";
                 return (
                   <View
-                    className={`h-14 w-full flex-row items-center rounded-2xl border bg-white px-4 ${
-                      isFocused ? "border-primary" : "border-gray-200"
+                    className={`h-14 w-full flex-row items-center rounded-2xl border bg-white dark:bg-[#151D30] px-4 ${
+                      isFocused
+                        ? "border-primary dark:border-[#93A8FF]"
+                        : "border-gray-200 dark:border-[#27344E]"
                     }`}
                   >
                     <View className="mr-3">
                       <Lock
                         size={18}
-                        color={isFocused ? "#4C5FAB" : "#6B7280"}
+                        color={isFocused ? colors.primary : colors.iconMuted}
                       />
                     </View>
                     <CustomTextInput
@@ -146,9 +150,9 @@ export default function ResetPasswordScreen() {
                       hitSlop={8}
                     >
                       {showPassword ? (
-                        <EyeOff size={20} color="#6B7280" />
+                        <EyeOff size={20} color={colors.iconMuted} />
                       ) : (
-                        <Eye size={20} color="#6B7280" />
+                        <Eye size={20} color={colors.iconMuted} />
                       )}
                     </Pressable>
                   </View>
@@ -156,7 +160,7 @@ export default function ResetPasswordScreen() {
               }}
             />
             {errors.password && (
-              <Text className="mt-1.5 font-kumbh text-xs text-red-500">
+              <Text className="mt-1.5 font-kumbh text-xs text-red-500 dark:text-red-400">
                 {errors.password.message}
               </Text>
             )}
@@ -164,7 +168,7 @@ export default function ResetPasswordScreen() {
 
           {/* Confirm Password */}
           <View className="mt-4">
-            <Text className="mb-2 font-kumbhBold text-sm text-[#374151]">
+            <Text className="mb-2 font-kumbhBold text-sm text-[#374151] dark:text-slate-200">
               Confirm New Password
             </Text>
             <Controller
@@ -174,14 +178,16 @@ export default function ResetPasswordScreen() {
                 const isFocused = focusedField === "confirmPassword";
                 return (
                   <View
-                    className={`h-14 w-full flex-row items-center rounded-2xl border bg-white px-4 ${
-                      isFocused ? "border-primary" : "border-gray-200"
+                    className={`h-14 w-full flex-row items-center rounded-2xl border bg-white dark:bg-[#151D30] px-4 ${
+                      isFocused
+                        ? "border-primary dark:border-[#93A8FF]"
+                        : "border-gray-200 dark:border-[#27344E]"
                     }`}
                   >
                     <View className="mr-3">
                       <Lock
                         size={18}
-                        color={isFocused ? "#4C5FAB" : "#6B7280"}
+                        color={isFocused ? colors.primary : colors.iconMuted}
                       />
                     </View>
                     <CustomTextInput
@@ -203,9 +209,9 @@ export default function ResetPasswordScreen() {
                       hitSlop={8}
                     >
                       {showConfirmPassword ? (
-                        <EyeOff size={20} color="#6B7280" />
+                        <EyeOff size={20} color={colors.iconMuted} />
                       ) : (
-                        <Eye size={20} color="#6B7280" />
+                        <Eye size={20} color={colors.iconMuted} />
                       )}
                     </Pressable>
                   </View>
@@ -213,7 +219,7 @@ export default function ResetPasswordScreen() {
               }}
             />
             {errors.confirmPassword && (
-              <Text className="mt-1.5 font-kumbh text-xs text-red-500">
+              <Text className="mt-1.5 font-kumbh text-xs text-red-500 dark:text-red-400">
                 {errors.confirmPassword.message}
               </Text>
             )}

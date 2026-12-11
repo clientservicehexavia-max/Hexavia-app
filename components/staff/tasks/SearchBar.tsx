@@ -2,6 +2,7 @@ import { CustomTextInput } from "@/components/ui/CustomInput";
 import { Search, SlidersHorizontal, X } from "lucide-react-native";
 import React, { useState } from "react";
 import { Pressable, View } from "react-native";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 type Props = {
     value: string;
@@ -14,17 +15,18 @@ export default function SearchBar({
     onChangeText,
     onFilterPress,
 }: Props) {
+    const { colors } = useAppTheme();
     const [focused, setFocused] = useState(false);
 
     return (
         <View className="px-4 pt-2 pb-1">
             <View
-                className={`h-14 w-full flex-row items-center rounded-2xl border bg-white px-4 ${
-                    focused ? "border-primary" : "border-gray-200"
+                className={`h-14 w-full flex-row items-center rounded-2xl border bg-white dark:bg-[#151D30] px-4 ${
+                    focused ? "border-primary dark:border-[#93A8FF]" : "border-gray-200 dark:border-[#27344E]"
                 }`}
             >
                 <View className="mr-3">
-                    <Search size={18} color={focused ? "#4C5FAB" : "#6B7280"} />
+                    <Search size={18} color={focused ? colors.primary : colors.iconMuted} />
                 </View>
                 <CustomTextInput
                     value={value}
@@ -39,18 +41,18 @@ export default function SearchBar({
                     <Pressable
                         onPress={() => onChangeText("")}
                         hitSlop={8}
-                        className="ml-2 h-7 w-7 rounded-full bg-[#F3F4F6] items-center justify-center"
+                        className="ml-2 h-7 w-7 rounded-full bg-[#F3F4F6] dark:bg-[#1D263B] items-center justify-center"
                     >
-                        <X size={14} color="#6B7280" />
+                        <X size={14} color={colors.iconMuted} />
                     </Pressable>
                 ) : null}
                 {onFilterPress ? (
                     <Pressable
                         onPress={onFilterPress}
-                        className="ml-2 h-8 w-8 rounded-full items-center justify-center bg-[#F3F4F6]"
+                        className="ml-2 h-8 w-8 rounded-full items-center justify-center bg-[#F3F4F6] dark:bg-[#1D263B]"
                         android_ripple={{ color: "#D1D5DB", borderless: true }}
                     >
-                        <SlidersHorizontal size={16} color="#4B5563" />
+                        <SlidersHorizontal size={16} color={colors.textSecondary} />
                     </Pressable>
                 ) : null}
             </View>

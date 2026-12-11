@@ -126,14 +126,14 @@ function FormattedText({ text }: { text: string }) {
 
                 const lineStyle =
                     headingLevel === 1
-                        ? "font-kumbhBold text-sm text-black"
+                        ? "font-kumbhBold text-sm text-black dark:text-slate-50"
                         : headingLevel === 2
-                          ? "font-kumbhBold text-base text-black"
+                          ? "font-kumbhBold text-base text-black dark:text-slate-50"
                           : headingLevel === 3
-                            ? "font-kumbhBold text-lg text-black"
+                            ? "font-kumbhBold text-lg text-black dark:text-slate-50"
                             : headingLevel === 4
-                              ? "font-kumbhBold text-xl text-black"
-                              : "font-kumbh leading-6 text-gray-800";
+                              ? "font-kumbhBold text-xl text-black dark:text-slate-50"
+                              : "font-kumbh leading-6 text-gray-800 dark:text-slate-100";
 
                 return (
                     <View
@@ -141,10 +141,10 @@ function FormattedText({ text }: { text: string }) {
                         className={lineIndex > 0 ? "mt-1" : undefined}
                     >
                         {isRule ? (
-                            <View className=" h-px w-full bg-gray-200" />
+                            <View className=" h-px w-full bg-gray-200 dark:bg-[#27344E]" />
                         ) : isBullet ? (
                             <View className="flex-row items-start">
-                                <Text className="mr-2 font-kumbh leading-6 text-gray-800">
+                                <Text className="mr-2 font-kumbh leading-6 text-gray-800 dark:text-slate-100">
                                     •
                                 </Text>
                                 <Text className={lineStyle}>
@@ -369,7 +369,7 @@ export default function ReportViewerScreen() {
 
     return (
         <SafeAreaView
-            className="flex-1 bg-white"
+            className="flex-1 bg-white dark:bg-[#0B1120]"
             edges={isIOS ? ["left", "right"] : ["top", "left", "right"]}
         >
             <PlatformAdaptiveHeader
@@ -399,12 +399,12 @@ export default function ReportViewerScreen() {
                     </View>
                 )}
             />
-            <View className="flex-row items-center justify-between border-b border-gray-200 px-5 py-4">
+            <View className="flex-row items-center justify-between border-b border-gray-200 dark:border-[#27344E] px-5 py-4">
                 <View className="flex-1 pr-3">
-                    <Text className="font-kumbhBold text-lg text-black">
+                    <Text className="font-kumbhBold text-lg text-black dark:text-slate-50">
                         {reportTitle}
                     </Text>
-                    <Text className="mt-1 font-kumbh text-xs text-gray-500">
+                    <Text className="mt-1 font-kumbh text-xs text-gray-500 dark:text-slate-400">
                         Text preview
                     </Text>
                 </View>
@@ -415,29 +415,29 @@ export default function ReportViewerScreen() {
                 contentContainerClassName="pb-10"
             >
                 {loading && (
-                    <View className="mt-10 items-center justify-center rounded-3xl border border-gray-200 bg-gray-50 py-16">
+                    <View className="mt-10 items-center justify-center rounded-3xl border border-gray-200 dark:border-[#27344E] bg-gray-50 dark:bg-[#1D263B] py-16">
                         <ActivityIndicator size="large" />
-                        <Text className="mt-3 font-kumbh text-gray-500">
+                        <Text className="mt-3 font-kumbh text-gray-500 dark:text-slate-400">
                             Loading report text...
                         </Text>
                     </View>
                 )}
 
                 {!loading && error ? (
-                    <View className="mt-10 rounded-3xl border border-red-200 bg-red-50 p-4">
-                        <Text className="font-kumbhBold text-red-700">
+                    <View className="mt-10 rounded-3xl border border-red-200 dark:border-red-800/70 bg-red-50 dark:bg-red-950/50 p-4">
+                        <Text className="font-kumbhBold text-red-700 dark:text-red-300">
                             Unable to load report
                         </Text>
-                        <Text className="mt-2 font-kumbh text-red-600">
+                        <Text className="mt-2 font-kumbh text-red-600 dark:text-red-300">
                             {error}
                         </Text>
                     </View>
                 ) : (
-                    <View className="bg-white p-3">
-                        <Text className="font-kumbhBold text-xl text-black">
+                    <View className="bg-white dark:bg-[#151D30] p-3">
+                        <Text className="font-kumbhBold text-xl text-black dark:text-slate-50">
                             {channel?.name ?? reportTitle}
                         </Text>
-                        <Text className="mt-2 font-kumbh text-gray-500">
+                        <Text className="mt-2 font-kumbh text-gray-500 dark:text-slate-400">
                             Generated summary text
                         </Text>
 
@@ -447,7 +447,7 @@ export default function ReportViewerScreen() {
 
                         {channelId &&
                             (isSaved ? (
-                                <Text className="mt-4 text-center font-kumbh text-emerald-600">
+                                <Text className="mt-4 text-center font-kumbh text-emerald-600 dark:text-emerald-400">
                                     Saved report
                                 </Text>
                             ) : null)}

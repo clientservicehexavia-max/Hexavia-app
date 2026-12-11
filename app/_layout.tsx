@@ -10,6 +10,13 @@ import { Provider } from "react-redux";
 import { attachStore } from "@/api/axios";
 import AppUpdatePrompt from "@/components/common/AppUpdatePrompt";
 import { TasksProvider } from "@/features/staff/tasksStore";
+import { ThemeProvider, useAppTheme } from "@/hooks/useAppTheme";
+import {
+  DarkTheme,
+  DefaultTheme,
+  ThemeProvider as NavigationThemeProvider,
+} from "@react-navigation/native";
+import { StatusBar } from "expo-status-bar";
 import Toast from "react-native-toast-message";
 import "../global.css";
 
@@ -78,7 +85,7 @@ export default function RootLayout() {
   if (!fontsLoaded) return null;
 
   return (
-    <>
+    <ThemeProvider>
       <Provider store={store}>
         <PersistGate loading={null} persistor={persistor}>
           <TasksProvider>
@@ -92,11 +99,12 @@ export default function RootLayout() {
         topOffset={TOAST_TOP_OFFSET}
         visibilityTime={4000}
       />
-    </>
+    </ThemeProvider>
   );
 }
 
 function AppFrame() {
+  const { isDark, colors } = useAppTheme();
   const role = useAppSelector((s: RootState) => s.auth.user?.role);
   const phase = useAppSelector((s: RootState) => s.auth.phase);
   const rootNavigationState = useRootNavigationState();
@@ -200,16 +208,34 @@ function AppFrame() {
     return () => sub.remove();
   }, [role, phase, isNavigationReady]);
 
+  const navTheme = React.useMemo(
+    () => ({
+      ...(isDark ? DarkTheme : DefaultTheme),
+      colors: {
+        ...(isDark ? DarkTheme.colors : DefaultTheme.colors),
+        primary: colors.primaryText,
+        background: colors.canvas,
+        card: colors.card,
+        text: colors.text,
+        border: colors.border,
+      },
+    }),
+    [isDark, colors],
+  );
+
   return (
-    <View style={{ flex: 1 }}>
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: "#F3F4F6" }, // tailwind background
-          animation: "ios_from_right",
-        }}
-      />
-      <AppUpdatePrompt />
-    </View>
+    <NavigationThemeProvider value={navTheme}>
+      <StatusBar style={isDark ? "light" : "dark"} />
+      <View style={{ flex: 1, backgroundColor: colors.canvas }}>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.canvas },
+            animation: "ios_from_right",
+          }}
+        />
+        <AppUpdatePrompt />
+      </View>
+    </NavigationThemeProvider>
   );
 }

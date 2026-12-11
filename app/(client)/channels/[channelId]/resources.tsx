@@ -37,20 +37,20 @@ export default function ClientProjectFiles() {
     const resources = channel?.resources || [];
     return (
         <SafeAreaView
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
             edges={["top", "left", "right"]}
         >
             <ScrollView
                 className="px-5"
                 contentContainerStyle={{ paddingBottom: 32 }}
             >
-                <Pressable onPress={() => router.back()} className="mt-4 self-start px-3 py-1.5 rounded-full bg-white border border-gray-100">
-                    <Text className="text-primary font-kumbhBold text-sm">
+                <Pressable onPress={() => router.back()} className="mt-4 self-start px-3 py-1.5 rounded-full bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049]">
+                    <Text className="text-primary dark:text-[#93A8FF] font-kumbhBold text-sm">
                         ← Project
                     </Text>
                 </Pressable>
                 <View className="mt-5 flex-row items-center justify-between">
-                    <Text className="text-2xl text-[#111827] font-kumbhBold">
+                    <Text className="text-2xl text-[#111827] dark:text-slate-50 font-kumbhBold">
                         Files
                     </Text>
                     <Pressable
@@ -62,7 +62,7 @@ export default function ClientProjectFiles() {
                         </Text>
                     </Pressable>
                 </View>
-                <Text className="mt-1.5 text-[#6B7280] font-kumbh text-sm">
+                <Text className="mt-1.5 text-[#6B7280] dark:text-slate-400 font-kumbh text-sm">
                     Shared project files and deliverables.
                 </Text>
                 {resources.length ? (
@@ -73,24 +73,24 @@ export default function ClientProjectFiles() {
                                 resource.resourceUpload &&
                                 Linking.openURL(resource.resourceUpload)
                             }
-                            className="mt-3.5 rounded-[24px] bg-white border border-gray-100 p-4"
+                            className="mt-3.5 rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-4"
                         >
-                            <Text className="text-[#111827] font-kumbhBold text-[15px]">
+                            <Text className="text-[#111827] dark:text-slate-50 font-kumbhBold text-[15px]">
                                 {resource.name}
                             </Text>
                             {!!resource.description && (
-                                <Text className="mt-1 text-[#6B7280] font-kumbh text-sm">
+                                <Text className="mt-1 text-[#6B7280] dark:text-slate-400 font-kumbh text-sm">
                                     {resource.description}
                                 </Text>
                             )}
-                            <Text className="mt-3 text-xs text-primary font-kumbhBold">
+                            <Text className="mt-3 text-xs text-primary dark:text-[#93A8FF] font-kumbhBold">
                                 Open file →
                             </Text>
                         </Pressable>
                     ))
                 ) : (
-                    <View className="mt-5 rounded-[24px] bg-white border border-gray-100 p-6 items-center">
-                        <Text className="text-[#6B7280] font-kumbh">
+                    <View className="mt-5 rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-6 items-center">
+                        <Text className="text-[#6B7280] dark:text-slate-400 font-kumbh">
                             No client-visible files yet.
                         </Text>
                     </View>

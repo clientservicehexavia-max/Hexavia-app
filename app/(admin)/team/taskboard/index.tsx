@@ -1,4 +1,5 @@
 import PlatformAdaptiveHeader from "@/components/common/PlatformAdaptiveHeader";
+import { useAppTheme } from "@/hooks/useAppTheme";
 import { selectAdminUsers } from "@/redux/admin/admin.slice";
 import { selectAllChannels } from "@/redux/channels/channels.selectors";
 import {
@@ -109,6 +110,7 @@ function byCreatedAtDescThenId(
 }
 
 export default function TaskBoard() {
+    const { isDark, colors } = useAppTheme();
     const { staffId } = useLocalSearchParams<{ staffId?: string }>();
     const { width: screenWidth } = useWindowDimensions();
     const dispatch = useAppDispatch();
@@ -349,7 +351,7 @@ export default function TaskBoard() {
     const columnWidth = Math.round(screenWidth * 0.85);
 
     return (
-        <SafeAreaView className="flex-1 bg-white" edges={["left", "right"]}>
+        <SafeAreaView className="flex-1 bg-white dark:bg-[#0B1120]" edges={["left", "right"]}>
             <PlatformAdaptiveHeader
                 title="Task Board"
                 headerRight={({ tintColor }) => (
@@ -363,12 +365,12 @@ export default function TaskBoard() {
                         {refreshing ? (
                             <ActivityIndicator
                                 size="small"
-                                color={tintColor ?? "#111827"}
+                                color={tintColor ?? colors.text}
                             />
                         ) : (
                             <RefreshCw
                                 size={22}
-                                color={tintColor ?? "#111827"}
+                                color={tintColor ?? colors.text}
                             />
                         )}
                     </Pressable>
@@ -421,7 +423,7 @@ export default function TaskBoard() {
                 onPress={() => setShowCreate(true)}
                 className="absolute right-5 bottom-6 rounded-full"
                 style={{
-                    backgroundColor: "#111827",
+                    backgroundColor: isDark ? "#4C5FAB" : "#111827",
                     paddingHorizontal: 20,
                     paddingVertical: 13,
                     shadowColor: "#000",
@@ -466,7 +468,8 @@ function Column({
     onOpen: (t: ApiTask & { ui: Task }) => void;
     width: number;
 }) {
-    const tone = getColumnTone(title);
+    const { isDark, colors } = useAppTheme();
+    const tone = getColumnTone(title, isDark);
 
     return (
         <View
@@ -509,24 +512,24 @@ function Column({
                     onPress={() => onOpen(t)}
                     className="mb-3 rounded-xl border"
                     style={{
-                        backgroundColor: "#FFFFFF",
-                        borderColor: "#E9EDF5",
+                        backgroundColor: colors.card,
+                        borderColor: colors.border,
                         padding: 12,
                     }}
                 >
                     {t.channelCode ? (
                         <View
                             className="self-start rounded-full px-2.5 py-1 mb-2"
-                            style={{ backgroundColor: "#EEF2FF" }}
+                            style={{ backgroundColor: colors.primaryTint }}
                         >
-                            <Text className="font-kumbh text-[10px] text-[#3730A3]">
+                            <Text className="font-kumbh text-[10px] text-[#3730A3] dark:text-[#93A8FF]">
                                 {t.channelCode}
                             </Text>
                         </View>
                     ) : null}
 
                     <Text
-                        className="font-kumbh text-[#111827]"
+                        className="font-kumbh text-[#111827] dark:text-slate-50"
                         numberOfLines={1}
                     >
                         {t.name || "(Untitled Task)"}
@@ -534,7 +537,7 @@ function Column({
 
                     {t.description ? (
                         <Text
-                            className="mt-1 text-xs text-gray-600 font-kumbh"
+                            className="mt-1 text-xs text-gray-600 dark:text-slate-300 font-kumbh"
                             numberOfLines={2}
                         >
                             {t.description}
@@ -543,7 +546,7 @@ function Column({
 
                     <Text
                         className="mt-1 text-[11px] font-kumbh"
-                        style={{ color: "#6B7280" }}
+                        style={{ color: colors.textMuted }}
                     >
                         {formatCreatedAt(t.ui.createdAt)}
                     </Text>
@@ -551,8 +554,8 @@ function Column({
             ))}
 
             {items.length === 0 && (
-                <View className="rounded-2xl border border-dashed border-[#D6DCEB] bg-white/70 p-3">
-                    <Text className="text-gray-500 font-kumbh">No tasks</Text>
+                <View className="rounded-2xl border border-dashed border-[#D6DCEB] dark:border-[#27344E] bg-white/70 dark:bg-[#151D30]/70 p-3">
+                    <Text className="text-gray-500 dark:text-slate-400 font-kumbh">No tasks</Text>
                 </View>
             )}
         </View>
@@ -560,68 +563,109 @@ function Column({
 }
 
 function StatPill({ label, value }: { label: string; value: number }) {
+    const { colors } = useAppTheme();
     return (
         <View
             className="rounded-full px-3 py-1.5"
-            style={{ backgroundColor: "#EEF2FF" }}
+            style={{ backgroundColor: colors.primaryTint }}
         >
-            <Text className="font-kumbh text-[11px] text-[#334155]">
+            <Text className="font-kumbh text-[11px] text-[#334155] dark:text-slate-200">
                 {label}: <Text className="font-kumbhBold">{value}</Text>
             </Text>
         </View>
     );
 }
 
-function getColumnTone(title: string) {
+function getColumnTone(title: string, isDark: boolean) {
     const key = title.toLowerCase();
 
     if (key.includes("not started")) {
-        return {
-            laneBg: "#F9FAFB",
-            laneBorder: "#E5E7EB",
-            titleColor: "#6B7280",
-            countBg: "#E5E7EB",
-            countText: "#4B5563",
-        };
+        return isDark
+            ? {
+                  laneBg: "#111829",
+                  laneBorder: "#243049",
+                  titleColor: "#94A3B8",
+                  countBg: "#1D263B",
+                  countText: "#CBD5E1",
+              }
+            : {
+                  laneBg: "#F9FAFB",
+                  laneBorder: "#E5E7EB",
+                  titleColor: "#6B7280",
+                  countBg: "#E5E7EB",
+                  countText: "#4B5563",
+              };
     }
 
     if (key.includes("in progress")) {
-        return {
-            laneBg: "#FFFBEB",
-            laneBorder: "#FDE68A",
-            titleColor: "#D97706",
-            countBg: "#FEF3C7",
-            countText: "#B45309",
-        };
+        return isDark
+            ? {
+                  laneBg: "#1A1610",
+                  laneBorder: "#453211",
+                  titleColor: "#FBBF24",
+                  countBg: "#451A03",
+                  countText: "#FDE68A",
+              }
+            : {
+                  laneBg: "#FFFBEB",
+                  laneBorder: "#FDE68A",
+                  titleColor: "#D97706",
+                  countBg: "#FEF3C7",
+                  countText: "#B45309",
+              };
     }
 
     if (key.includes("completed")) {
-        return {
-            laneBg: "#ECFDF5",
-            laneBorder: "#BBF7D0",
-            titleColor: "#047857",
-            countBg: "#D1FAE5",
-            countText: "#047857",
-        };
+        return isDark
+            ? {
+                  laneBg: "#0D1E1A",
+                  laneBorder: "#144336",
+                  titleColor: "#34D399",
+                  countBg: "#064E3B",
+                  countText: "#A7F3D0",
+              }
+            : {
+                  laneBg: "#ECFDF5",
+                  laneBorder: "#BBF7D0",
+                  titleColor: "#047857",
+                  countBg: "#D1FAE5",
+                  countText: "#047857",
+              };
     }
 
     if (key.includes("canceled") || key.includes("cancelled")) {
-        return {
-            laneBg: "#FEF2F2",
-            laneBorder: "#FECACA",
-            titleColor: "#DC2626",
-            countBg: "#FEE2E2",
-            countText: "#DC2626",
-        };
+        return isDark
+            ? {
+                  laneBg: "#1F1215",
+                  laneBorder: "#531C23",
+                  titleColor: "#F87171",
+                  countBg: "#450A0A",
+                  countText: "#FECACA",
+              }
+            : {
+                  laneBg: "#FEF2F2",
+                  laneBorder: "#FECACA",
+                  titleColor: "#DC2626",
+                  countBg: "#FEE2E2",
+                  countText: "#DC2626",
+              };
     }
 
-    return {
-        laneBg: "#FDFDFF",
-        laneBorder: "#E8EBF3",
-        titleColor: "#111827",
-        countBg: "#EEF2FF",
-        countText: "#3730A3",
-    };
+    return isDark
+        ? {
+              laneBg: "#111829",
+              laneBorder: "#243049",
+              titleColor: "#F8FAFC",
+              countBg: "#1E2949",
+              countText: "#93A8FF",
+          }
+        : {
+              laneBg: "#FDFDFF",
+              laneBorder: "#E8EBF3",
+              titleColor: "#111827",
+              countBg: "#EEF2FF",
+              countText: "#3730A3",
+          };
 }
 
 function formatCreatedAt(ms?: number) {

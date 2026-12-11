@@ -19,13 +19,13 @@ export default function SectionCard({
     return (
         <Wrapper
             className={clsx(
-                "my-2 rounded-[24px] border border-gray-100 bg-white p-4",
+                "my-2 rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4",
                 className,
             )}
             onPress={onPress as any}
         >
             {!noTitle && title ? (
-                <Text className="mb-2 font-kumbhBold text-base text-[#111827]">
+                <Text className="mb-2 font-kumbhBold text-base text-[#111827] dark:text-slate-50">
                     {title}
                 </Text>
             ) : null}

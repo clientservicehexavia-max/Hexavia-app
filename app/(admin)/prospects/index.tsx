@@ -3,9 +3,6 @@ import { CustomTextInput } from "@/components/ui/CustomInput";
 import {
     ChevronRight,
     Filter as FilterIcon,
-    Mail,
-    MessageCircle,
-    Phone,
     Plus,
     Search,
     Users,
@@ -29,6 +26,9 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import HeaderOverflowMenu, {
+    type HeaderMenuItem,
+} from "@/components/common/HeaderOverflowMenu";
 import PlatformAdaptiveHeader from "@/components/common/PlatformAdaptiveHeader";
 import {
     selectAllClients,
@@ -39,9 +39,9 @@ import { setClientFilters } from "@/redux/client/client.slice";
 import { fetchAllClients } from "@/redux/client/client.thunks";
 import type { Client, ClientFilters } from "@/redux/client/client.types";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { dialPhone, openEmail, openWhatsApp } from "@/utils/contact";
 import { clsx } from "clsx";
 import { useRouter } from "expo-router";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 const SORTBY_OPTS = ["createdAt", "updatedAt", "payableAmount"] as const;
 const SOURCE_OPTS = [
@@ -83,6 +83,7 @@ function getClientDate(c: any): Date | null {
 }
 
 export default function ProspectsIndex() {
+    const { colors } = useAppTheme();
     const router = useRouter();
     const isIOS = Platform.OS === "ios";
 
@@ -318,6 +319,30 @@ export default function ProspectsIndex() {
 
     const hasAppliedFilters = appliedFilterCount > 0;
 
+    const prospectMenuItems: HeaderMenuItem[] = [
+        {
+            key: "filter-prospects",
+            title: hasAppliedFilters
+                ? `Filter Prospects (${appliedFilterCount})`
+                : "Filter Prospects",
+            sfSymbol: "line.3.horizontal.decrease.circle",
+            icon: (
+                <FilterIcon
+                    size={17}
+                    color={hasAppliedFilters ? colors.primary : colors.text}
+                />
+            ),
+            onPress: () => setShowFilters(true),
+        },
+        {
+            key: "add-prospect",
+            title: "Add Prospect",
+            sfSymbol: "plus",
+            icon: <Plus size={17} color={colors.primary} />,
+            onPress: () => router.push("/(admin)/prospects/create"),
+        },
+    ];
+
     const clearFilters = useCallback(() => {
         const cleared: ClientFilters = {
             page: 1,
@@ -341,55 +366,25 @@ export default function ProspectsIndex() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             {/* Header */}
             <PlatformAdaptiveHeader
                 title="Prospects"
                 backgroundColor="#F5F7FB"
                 headerRight={({ tintColor }) => (
-                    <View className="flex-row items-center gap-2 ios:mr-3">
-                        <Pressable
-                            onPress={() => setShowFilters(true)}
-                            className={clsx(
-                                "w-10 h-10 rounded-full items-center justify-center border",
-                                hasAppliedFilters
-                                    ? "bg-[#EEF2FF] border-primary/30"
-                                    : "bg-white border-gray-200",
-                            )}
-                        >
-                            <FilterIcon
-                                size={18}
-                                color={
-                                    hasAppliedFilters
-                                        ? "#4C5FAB"
-                                        : (tintColor ?? "#111827")
-                                }
-                            />
-                            {hasAppliedFilters ? (
-                                <View className="absolute -right-0.5 -top-0.5 min-w-4 h-4 rounded-full bg-primary px-1 items-center justify-center">
-                                    <Text className="text-[9px] leading-3 font-kumbhBold text-white">
-                                        {appliedFilterCount}
-                                    </Text>
-                                </View>
-                            ) : null}
-                        </Pressable>
-                        <Pressable
-                            onPress={() =>
-                                router.push("/(admin)/prospects/create")
-                            }
-                            className="w-10 h-10 bg-primary rounded-full items-center justify-center"
-                        >
-                            <Plus size={20} color="#FFFFFF" />
-                        </Pressable>
-                    </View>
+                    <HeaderOverflowMenu
+                        items={prospectMenuItems}
+                        tintColor={tintColor}
+                        wrapperClassName="ios:mr-1"
+                    />
                 )}
             />
 
             {loading && clients.length === 0 && !refreshing ? (
                 <View className="flex-1 items-center justify-center">
                     <ActivityIndicator color="#4C5FAB" />
-                    <Text className="mt-2 text-[#6B7280] font-kumbh">
+                    <Text className="mt-2 text-[#6B7280] dark:text-slate-400 font-kumbh">
                         Loading prospects…
                     </Text>
                 </View>
@@ -415,9 +410,9 @@ export default function ProspectsIndex() {
                         ListHeaderComponent={
                             <View className="mb-3">
                                 {/* Search */}
-                                <View className="h-14 w-full flex-row items-center rounded-2xl border border-gray-200 bg-white px-4">
+                                <View className="h-14 w-full flex-row items-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                                     <View className="mr-3">
-                                        <Search size={18} color="#6B7280" />
+                                        <Search size={18} color={colors.iconMuted} />
                                     </View>
                                     <CustomTextInput
                                         value={query}
@@ -430,26 +425,26 @@ export default function ProspectsIndex() {
                                         <Pressable
                                             onPress={() => setQuery("")}
                                             hitSlop={8}
-                                            className="ml-2 h-7 w-7 rounded-full bg-[#F3F4F6] items-center justify-center"
+                                            className="ml-2 h-7 w-7 rounded-full bg-[#F3F4F6] dark:bg-[#1D263B] items-center justify-center"
                                         >
-                                            <X size={14} color="#6B7280" />
+                                            <X size={14} color={colors.iconMuted} />
                                         </Pressable>
                                     ) : null}
                                 </View>
 
                                 {hasAppliedFilters ? (
-                                    <View className="mt-3 flex-row items-center justify-between rounded-2xl border border-primary/20 bg-[#EEF2FF] px-3.5 py-2">
-                                        <Text className="text-xs font-kumbhBold text-primary">
+                                    <View className="mt-3 flex-row items-center justify-between rounded-2xl border border-primary/20 dark:border-[#93A8FF]/35 bg-[#EEF2FF] dark:bg-[#1E2949] px-3.5 py-2">
+                                        <Text className="text-xs font-kumbhBold text-primary dark:text-[#93A8FF]">
                                             {appliedFilterCount} filter
                                             {appliedFilterCount > 1 ? "s" : ""}{" "}
                                             active
                                         </Text>
                                         <Pressable
                                             onPress={clearFilters}
-                                            className="flex-row items-center gap-1 rounded-full bg-white px-3 py-1"
+                                            className="flex-row items-center gap-1 rounded-full bg-white dark:bg-[#151D30] px-3 py-1"
                                         >
                                             <X size={12} color="#4C5FAB" />
-                                            <Text className="text-xs font-kumbhBold text-primary">
+                                            <Text className="text-xs font-kumbhBold text-primary dark:text-[#93A8FF]">
                                                 Clear
                                             </Text>
                                         </Pressable>
@@ -457,9 +452,9 @@ export default function ProspectsIndex() {
                                 ) : null}
                             </View>
                         }
-                        ItemSeparatorComponent={() => <View className="h-3" />}
+                        ItemSeparatorComponent={() => <View className="h-2.5" />}
                         renderItem={({ item }) => (
-                            <View className="bg-white border border-gray-100 rounded-[24px] p-4">
+                            <View className="bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] rounded-[22px] p-3.5">
                                 <ClientRow
                                     item={item}
                                     onPress={(id) =>
@@ -472,14 +467,14 @@ export default function ProspectsIndex() {
                             </View>
                         )}
                         ListEmptyComponent={
-                            <View className="mt-2 rounded-[24px] bg-white border border-gray-100 px-5 py-12 items-center">
-                                <View className="h-12 w-12 rounded-2xl bg-[#EEF2FF] items-center justify-center mb-3">
+                            <View className="mt-2 rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-5 py-12 items-center">
+                                <View className="h-12 w-12 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mb-3">
                                     <Users size={22} color="#4C5FAB" />
                                 </View>
-                                <Text className="text-center text-[#111827] font-kumbhBold text-base">
+                                <Text className="text-center text-[#111827] dark:text-slate-50 font-kumbhBold text-base">
                                     No prospects found
                                 </Text>
-                                <Text className="mt-1 text-center text-[#6B7280] font-kumbh text-sm">
+                                <Text className="mt-1 text-center text-[#6B7280] dark:text-slate-400 font-kumbh text-sm">
                                     Try adjusting your search or timeframe.
                                 </Text>
                             </View>
@@ -487,29 +482,29 @@ export default function ProspectsIndex() {
                     />
 
                     {totalPages > 1 && !query.trim() && (
-                        <View className="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-100 px-5 py-3">
+                        <View className="absolute bottom-0 left-0 right-0 bg-white dark:bg-[#151D30] border-t border-gray-100 dark:border-[#243049] px-5 py-3">
                             <View className="flex-row items-center justify-between">
                                 <Pressable
                                     disabled={!canPrev}
                                     onPress={() => gotoPage(currentPage - 1)}
                                     className={`px-4 py-2 rounded-2xl border ${
                                         canPrev
-                                            ? "bg-white border-gray-200"
-                                            : "bg-gray-50 border-gray-100"
+                                            ? "bg-white dark:bg-[#151D30] border-gray-200 dark:border-[#27344E]"
+                                            : "bg-gray-50 dark:bg-[#1D263B] border-gray-100 dark:border-[#243049]"
                                     }`}
                                 >
                                     <Text
                                         className={`font-kumbhBold text-sm ${
                                             canPrev
-                                                ? "text-[#111827]"
-                                                : "text-gray-400"
+                                                ? "text-[#111827] dark:text-slate-50"
+                                                : "text-gray-400 dark:text-slate-400"
                                         }`}
                                     >
                                         Prev
                                     </Text>
                                 </Pressable>
 
-                                <Text className="font-kumbhBold text-xs text-[#6B7280]">
+                                <Text className="font-kumbhBold text-xs text-[#6B7280] dark:text-slate-400">
                                     Page {currentPage} / {totalPages} •{" "}
                                     {totalClients} prospects
                                 </Text>
@@ -519,15 +514,15 @@ export default function ProspectsIndex() {
                                     onPress={() => gotoPage(currentPage + 1)}
                                     className={`px-4 py-2 rounded-2xl border ${
                                         canNext
-                                            ? "bg-white border-gray-200"
-                                            : "bg-gray-50 border-gray-100"
+                                            ? "bg-white dark:bg-[#151D30] border-gray-200 dark:border-[#27344E]"
+                                            : "bg-gray-50 dark:bg-[#1D263B] border-gray-100 dark:border-[#243049]"
                                     }`}
                                 >
                                     <Text
                                         className={`font-kumbhBold text-sm ${
                                             canNext
-                                                ? "text-[#111827]"
-                                                : "text-gray-400"
+                                                ? "text-[#111827] dark:text-slate-50"
+                                                : "text-gray-400 dark:text-slate-400"
                                         }`}
                                     >
                                         Next
@@ -578,6 +573,7 @@ function ClientRow({
     item: Client;
     onPress: (id: string) => void;
 }) {
+    const { colors } = useAppTheme();
     const name = item.name || "Unknown";
     const updatedAt =
         (item as any).updatedAt ??
@@ -585,143 +581,92 @@ function ClientRow({
         (item as any).createdAt ??
         (item as any).created_at;
     const badgeText = item.status ? capitalize(item.status) : "—";
-    const badgeStyle =
+    const badgeTone =
         item.status === "closed" ||
         item.status === "completed" ||
         item.status === "past"
-            ? "bg-[#EEF2FF] text-primary"
+            ? {
+                  bg: "bg-[#EEF2FF] dark:bg-[#1E2949]",
+                  text: "text-primary dark:text-[#93A8FF]",
+              }
             : item.status === "pending"
-              ? "bg-amber-50 text-amber-700"
+              ? {
+                    bg: "bg-amber-50 dark:bg-amber-950/50",
+                    text: "text-amber-700 dark:text-amber-300",
+                }
               : item.status === "active" || item.status === "current"
-                ? "bg-emerald-50 text-emerald-700"
-                : "bg-gray-100 text-gray-700";
+                ? {
+                      bg: "bg-emerald-50 dark:bg-emerald-950/50",
+                      text: "text-emerald-700 dark:text-emerald-300",
+                  }
+                : {
+                      bg: "bg-gray-100 dark:bg-[#1D263B]",
+                      text: "text-gray-700 dark:text-slate-200",
+                  };
 
     const initials = getInitials(name);
-    const contactLine = item.email || item.phoneNumber || "No contact info";
+    const subtitle =
+        item.projectName || item.email || item.phoneNumber || "No project name";
 
     return (
-        <Pressable onPress={() => onPress(item._id)}>
-            {/* Top summary header */}
+        <Pressable
+            onPress={() => onPress(item._id)}
+            className="active:opacity-80"
+        >
             <View className="flex-row items-center">
-                <View className="h-11 w-11 rounded-full bg-[#EEF2FF] items-center justify-center mr-3">
-                    <Text className="font-kumbhBold text-[14px] text-primary">
+                <View className="h-10 w-10 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mr-3">
+                    <Text className="font-kumbhBold text-[13px] text-primary dark:text-[#93A8FF]">
                         {initials}
                     </Text>
                 </View>
+
                 <View className="flex-1 mr-2">
                     <Text
-                        className="font-kumbhBold text-[16px] text-[#111827]"
+                        className="font-kumbhBold text-[15px] text-[#111827] dark:text-slate-50"
                         numberOfLines={1}
                     >
                         {name}
                     </Text>
                     <Text
-                        className="font-kumbh text-[13px] text-[#6B7280] mt-0.5"
+                        className="font-kumbh text-[12px] text-[#6B7280] dark:text-slate-400 mt-0.5"
                         numberOfLines={1}
                     >
-                        {item.projectName ?? "No project name"}
+                        {subtitle}
                     </Text>
                 </View>
-                <View className={`px-2.5 py-1 rounded-full ${badgeStyle}`}>
-                    <Text className="text-[11px] font-kumbhBold">
+
+                <View className={`px-2.5 py-1 rounded-full ${badgeTone.bg}`}>
+                    <Text
+                        className={`text-[11px] font-kumbhBold ${badgeTone.text}`}
+                    >
                         {badgeText}
                     </Text>
                 </View>
             </View>
 
-            {/* Key info strip */}
-            <View className="mt-3 rounded-2xl bg-[#F5F7FB] px-3.5 py-2.5 flex-row items-center justify-between gap-2">
-                <View className="flex-1">
-                    <Text className="font-kumbh text-[11px] text-[#6B7280]">
-                        Receivable
-                    </Text>
+            <View className="mt-3 pt-2.5 border-t border-gray-100 dark:border-[#243049] flex-row items-center justify-between">
+                <View className="flex-1 flex-row items-center mr-2">
                     <Text
-                        className="font-kumbhBold text-[14px] text-[#111827] mt-0.5"
+                        className="font-kumbhBold text-[13px] text-[#111827] dark:text-slate-100"
                         numberOfLines={1}
                     >
                         {formatMoney(item.payableAmount)}
                     </Text>
+                    {item.industry ? (
+                        <Text
+                            className="ml-2 font-kumbh text-[12px] text-[#6B7280] dark:text-slate-400"
+                            numberOfLines={1}
+                        >
+                            • {item.industry}
+                        </Text>
+                    ) : null}
                 </View>
-                <View className="flex-1 items-center">
-                    <Text className="font-kumbh text-[11px] text-[#6B7280]">
-                        Industry
-                    </Text>
-                    <Text
-                        className="font-kumbhBold text-[13px] text-primary mt-0.5"
-                        numberOfLines={1}
-                    >
-                        {item.industry ?? "—"}
-                    </Text>
-                </View>
-                <View className="flex-1 items-end">
-                    <Text className="font-kumbh text-[11px] text-[#6B7280]">
-                        Engagement
-                    </Text>
-                    <Text
-                        className="font-kumbhBold text-[13px] text-[#111827] mt-0.5"
-                        numberOfLines={1}
-                    >
-                        {item.engagement ?? "—"}
-                    </Text>
-                </View>
-            </View>
 
-            {/* Compact contact & meta footer */}
-            <View className="mt-3 pt-2.5 border-t border-gray-100 flex-row items-center justify-between">
-                <View className="flex-1 mr-2">
-                    <Text
-                        className="font-kumbh text-[12px] text-[#374151]"
-                        numberOfLines={1}
-                    >
-                        {contactLine}
-                    </Text>
-                    <Text
-                        className="font-kumbh text-[11px] text-[#9CA3AF] mt-0.5"
-                        numberOfLines={1}
-                    >
-                        {item.source ? `${item.source} • ` : ""}
+                <View className="flex-row items-center gap-1">
+                    <Text className="font-kumbh text-[11px] text-[#9CA3AF] dark:text-slate-400">
                         {formatShortDate(updatedAt)}
                     </Text>
-                </View>
-
-                <View className="flex-row items-center gap-1.5">
-                    {item.email ? (
-                        <Pressable
-                            onPress={(event: any) => {
-                                event?.stopPropagation?.();
-                                openEmail(item.email);
-                            }}
-                            className="w-8 h-8 rounded-full border border-gray-200 bg-[#F9FAFB] items-center justify-center"
-                            accessibilityLabel="Email prospect"
-                        >
-                            <Mail size={14} color="#4C5FAB" />
-                        </Pressable>
-                    ) : null}
-                    {item.phoneNumber ? (
-                        <>
-                            <Pressable
-                                onPress={(event: any) => {
-                                    event?.stopPropagation?.();
-                                    dialPhone(item.phoneNumber);
-                                }}
-                                className="w-8 h-8 rounded-full border border-gray-200 bg-[#F9FAFB] items-center justify-center"
-                                accessibilityLabel="Call prospect"
-                            >
-                                <Phone size={14} color="#4C5FAB" />
-                            </Pressable>
-                            <Pressable
-                                onPress={(event: any) => {
-                                    event?.stopPropagation?.();
-                                    openWhatsApp(item.phoneNumber);
-                                }}
-                                className="w-8 h-8 rounded-full border border-gray-200 bg-[#F9FAFB] items-center justify-center"
-                                accessibilityLabel="Message on WhatsApp"
-                            >
-                                <MessageCircle size={14} color="#10B981" />
-                            </Pressable>
-                        </>
-                    ) : null}
-                    <ChevronRight size={16} color="#9CA3AF" />
+                    <ChevronRight size={15} color={colors.iconMuted} />
                 </View>
             </View>
         </Pressable>
@@ -745,11 +690,12 @@ function Row({
     actions?: RowAction[];
     right?: React.ReactNode;
 }) {
+    const { colors } = useAppTheme();
     return (
         <View className="flex-row items-center py-2">
             {/* Fixed label column */}
             <Text
-                className="w-28 text-base text-gray-700 font-kumbh"
+                className="w-28 text-base text-gray-700 dark:text-slate-200 font-kumbh"
                 numberOfLines={1}
             >
                 {label}
@@ -761,7 +707,7 @@ function Row({
                     right
                 ) : (
                     <Text
-                        className="flex-1 min-w-0 text-base text-text font-kumbhBold text-right"
+                        className="flex-1 min-w-0 text-base text-text dark:text-slate-50 font-kumbhBold text-right"
                         numberOfLines={1}
                         ellipsizeMode="tail"
                     >
@@ -778,10 +724,10 @@ function Row({
                                     event?.stopPropagation?.();
                                     action.onPress();
                                 }}
-                                className="w-9 h-9 rounded-full border border-gray-200 bg-white items-center justify-center ml-2"
+                                className="w-9 h-9 rounded-full border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] items-center justify-center ml-2"
                                 accessibilityLabel={action.label}
                             >
-                                <action.icon size={16} color="#111827" />
+                                <action.icon size={16} color={colors.text} />
                             </Pressable>
                         ))}
                     </View>
@@ -816,6 +762,7 @@ function FilterModal({
     onApply: () => void;
     onClear: () => void;
 }) {
+    const { colors } = useAppTheme();
     const activeCount = [
         form.industry,
         form.engagement,
@@ -835,10 +782,10 @@ function FilterModal({
         >
             <View className="mb-4 flex-row items-center justify-between">
                 <View>
-                    <Text className="text-xl font-kumbhBold text-gray-900">
+                    <Text className="text-xl font-kumbhBold text-gray-900 dark:text-slate-50">
                         Filter Prospects
                     </Text>
-                    <Text className="mt-1 text-xs font-kumbh text-gray-500">
+                    <Text className="mt-1 text-xs font-kumbh text-gray-500 dark:text-slate-400">
                         {activeCount
                             ? `${activeCount} active filter${activeCount > 1 ? "s" : ""}`
                             : "No filters applied"}
@@ -846,10 +793,10 @@ function FilterModal({
                 </View>
                 <Pressable
                     onPress={onClose}
-                    className="h-9 w-9 items-center justify-center rounded-full bg-gray-100"
+                    className="h-9 w-9 items-center justify-center rounded-full bg-gray-100 dark:bg-[#1D263B]"
                     accessibilityLabel="Close filters"
                 >
-                    <X size={17} color="#374151" />
+                    <X size={17} color={colors.textSecondary} />
                 </Pressable>
             </View>
 
@@ -923,21 +870,21 @@ function FilterModal({
             </Field>
 
             {/* Actions */}
-            <View className="flex-row items-center justify-between border-t border-gray-100 pt-4 mt-2">
+            <View className="flex-row items-center justify-between border-t border-gray-100 dark:border-[#243049] pt-4 mt-2">
                 <Pressable
                     onPress={onClear}
-                    className="h-12 px-4 rounded-2xl border border-gray-200 bg-white items-center justify-center"
+                    className="h-12 px-4 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] items-center justify-center"
                 >
-                    <Text className="font-kumbhBold text-sm text-[#374151]">
+                    <Text className="font-kumbhBold text-sm text-[#374151] dark:text-slate-200">
                         Clear
                     </Text>
                 </Pressable>
                 <View className="flex-row gap-2.5">
                     <Pressable
                         onPress={onClose}
-                        className="h-12 px-4 rounded-2xl border border-gray-200 bg-white items-center justify-center"
+                        className="h-12 px-4 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] items-center justify-center"
                     >
-                        <Text className="font-kumbhBold text-sm text-[#374151]">
+                        <Text className="font-kumbhBold text-sm text-[#374151] dark:text-slate-200">
                             Cancel
                         </Text>
                     </Pressable>
@@ -966,7 +913,7 @@ function Field({
 }) {
     return (
         <View className="mb-3">
-            <Text className="text-[13px] font-kumbhBold text-gray-700 mb-1.5">
+            <Text className="text-[13px] font-kumbhBold text-gray-700 dark:text-slate-200 mb-1.5">
                 {label}
             </Text>
             {children}
@@ -995,12 +942,12 @@ function PillGroup({
                         onPress={() => onChange(opt)}
                         className={`px-3.5 py-2 rounded-full border ${
                             active
-                                ? "bg-primary/10 border-primary/50"
-                                : "bg-white border-gray-200"
+                                ? "bg-primary/10 dark:bg-[#4C5FAB]/25 border-primary/50 dark:border-[#93A8FF]/60"
+                                : "bg-white dark:bg-[#151D30] border-gray-200 dark:border-[#27344E]"
                         }`}
                     >
                         <Text
-                            className={`text-xs font-kumbh ${active ? "text-primary font-kumbhBold" : "text-gray-700"}`}
+                            className={`text-xs font-kumbh ${active ? "text-primary dark:text-[#93A8FF] font-kumbhBold" : "text-gray-700 dark:text-slate-200"}`}
                         >
                             {filterLabel(opt)}
                         </Text>
@@ -1026,12 +973,12 @@ function PillGroup({
                         onPress={() => onChange(item)}
                         className={`px-3.5 py-2 rounded-full border ${
                             active
-                                ? "bg-primary/10 border-primary/50"
-                                : "bg-white border-gray-200"
+                                ? "bg-primary/10 dark:bg-[#4C5FAB]/25 border-primary/50 dark:border-[#93A8FF]/60"
+                                : "bg-white dark:bg-[#151D30] border-gray-200 dark:border-[#27344E]"
                         }`}
                     >
                         <Text
-                            className={`text-xs font-kumbh ${active ? "text-primary font-kumbhBold" : "text-gray-700"}`}
+                            className={`text-xs font-kumbh ${active ? "text-primary dark:text-[#93A8FF] font-kumbhBold" : "text-gray-700 dark:text-slate-200"}`}
                         >
                             {filterLabel(item)}
                         </Text>
@@ -1113,14 +1060,14 @@ function RangeTabs({
                         className={clsx(
                             "flex-1 py-2 rounded-full border items-center justify-center",
                             active
-                                ? "bg-[#EEF2FF] border-primary/40"
-                                : "bg-white border-gray-200",
+                                ? "bg-[#EEF2FF] dark:bg-[#1E2949] border-primary/40 dark:border-[#93A8FF]/50"
+                                : "bg-white dark:bg-[#151D30] border-gray-200 dark:border-[#27344E]",
                         )}
                     >
                         <Text
                             className={clsx(
                                 "font-kumbhBold text-xs",
-                                active ? "text-primary" : "text-[#6B7280]",
+                                active ? "text-primary dark:text-[#93A8FF]" : "text-[#6B7280] dark:text-slate-400",
                             )}
                         >
                             {opt}

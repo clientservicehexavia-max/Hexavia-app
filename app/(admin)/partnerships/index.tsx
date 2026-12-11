@@ -42,6 +42,7 @@ import {
     View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 const STAGES: Deal["stage"][] = [
     "Introduced",
@@ -92,13 +93,13 @@ const getCommissionSnapshot = (deal: Deal) => {
 };
 
 const stageTone: Record<Deal["stage"], string> = {
-    Introduced: "border-blue-100 bg-blue-50",
-    "Meeting Booked": "border-indigo-100 bg-indigo-50",
-    "Proposal Sent": "border-violet-100 bg-violet-50",
-    Negotiation: "border-amber-100 bg-amber-50",
-    "Closed Won": "border-emerald-100 bg-emerald-50",
-    "Closed Lost": "border-rose-100 bg-rose-50",
-    "On Hold": "border-slate-200 bg-slate-50",
+    Introduced: "border-blue-100 dark:border-blue-900/60 bg-blue-50 dark:bg-blue-950/60",
+    "Meeting Booked": "border-indigo-100 dark:border-[#334375] bg-indigo-50 dark:bg-[#1E2949]",
+    "Proposal Sent": "border-violet-100 dark:border-violet-900/60 bg-violet-50 dark:bg-violet-950/50",
+    Negotiation: "border-amber-100 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/50",
+    "Closed Won": "border-emerald-100 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/50",
+    "Closed Lost": "border-rose-100 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/50",
+    "On Hold": "border-slate-200 dark:border-[#27344E] bg-slate-50 dark:bg-[#1D263B]",
 };
 
 function Section({
@@ -113,7 +114,7 @@ function Section({
     return (
         <View className="mb-6">
             <View className="flex-row items-center justify-between mb-3 px-0.5">
-                <Text className="text-[12px] font-kumbhBold uppercase tracking-wider text-[#6B7280]">
+                <Text className="text-[12px] font-kumbhBold uppercase tracking-wider text-[#6B7280] dark:text-slate-400">
                     {title}
                 </Text>
                 {action}
@@ -149,11 +150,11 @@ function SummaryCard({
         <Pressable
             onPress={onPress}
             disabled={!onPress}
-            className="w-[48%] rounded-[22px] bg-white border border-gray-100 p-4 active:opacity-85"
+            className="w-[48%] rounded-[22px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-4 active:opacity-85"
         >
             <View className="flex-row items-center justify-between">
                 <Text
-                    className="text-[12px] font-kumbh text-[#6B7280] flex-1 pr-2"
+                    className="text-[12px] font-kumbh text-[#6B7280] dark:text-slate-400 flex-1 pr-2"
                     numberOfLines={1}
                 >
                     {label}
@@ -161,13 +162,13 @@ function SummaryCard({
                 <View className={`h-2.5 w-2.5 rounded-full ${dotClass}`} />
             </View>
             <Text
-                className="mt-2.5 text-[20px] font-kumbhBold text-[#111827]"
+                className="mt-2.5 text-[20px] font-kumbhBold text-[#111827] dark:text-slate-50"
                 numberOfLines={1}
             >
                 {value}
             </Text>
             {sub ? (
-                <Text className="mt-1 text-xs font-kumbh text-[#6B7280]">
+                <Text className="mt-1 text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                     {sub}
                 </Text>
             ) : null}
@@ -177,8 +178,8 @@ function SummaryCard({
 
 function EmptyState({ label }: { label: string }) {
     return (
-        <View className="rounded-[24px] bg-white border border-gray-100 px-5 py-7">
-            <Text className="text-center text-[13px] font-kumbh text-[#6B7280]">
+        <View className="rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-5 py-7">
+            <Text className="text-center text-[13px] font-kumbh text-[#6B7280] dark:text-slate-400">
                 {label}
             </Text>
         </View>
@@ -197,13 +198,13 @@ function ActionButton({
     return (
         <Pressable
             onPress={onPress}
-            className="w-[48%] h-12 rounded-2xl bg-white border border-gray-200 px-3 items-center justify-center flex-row active:opacity-85"
+            className="w-[48%] h-12 rounded-2xl bg-white dark:bg-[#151D30] border border-gray-200 dark:border-[#27344E] px-3 items-center justify-center flex-row active:opacity-85"
         >
-            <View className="h-7 w-7 rounded-xl bg-[#EEF2FF] items-center justify-center">
+            <View className="h-7 w-7 rounded-xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center">
                 {icon}
             </View>
             <Text
-                className="ml-2 text-[13px] font-kumbhBold text-[#111827]"
+                className="ml-2 text-[13px] font-kumbhBold text-[#111827] dark:text-slate-50"
                 numberOfLines={1}
             >
                 {label}
@@ -213,6 +214,7 @@ function ActionButton({
 }
 
 export default function PartnershipDashboard() {
+    const { colors } = useAppTheme();
     const router = useRouter();
     const dispatch = useAppDispatch();
     const isIOS = Platform.OS === "ios";
@@ -408,7 +410,7 @@ export default function PartnershipDashboard() {
 
     return (
         <SafeAreaView
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
@@ -435,8 +437,8 @@ export default function PartnershipDashboard() {
                     showsVerticalScrollIndicator={false}
                 >
                     {dealError || partnerError ? (
-                        <View className="mb-4 rounded-2xl border border-red-100 bg-red-50 px-4 py-3">
-                            <Text className="text-sm font-kumbh text-red-700">
+                        <View className="mb-4 rounded-2xl border border-red-100 dark:border-red-900/60 bg-red-50 dark:bg-red-950/50 px-4 py-3">
+                            <Text className="text-sm font-kumbh text-red-700 dark:text-red-300">
                                 {dealError || partnerError}
                             </Text>
                         </View>
@@ -447,18 +449,18 @@ export default function PartnershipDashboard() {
                             onPress={() =>
                                 router.push("/(admin)/partnerships/partners")
                             }
-                            className="flex-1 rounded-[24px] bg-white border border-gray-100 p-4 active:opacity-85"
+                            className="flex-1 rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-4 active:opacity-85"
                         >
                             <View className="flex-row items-center justify-between">
-                                <View className="h-10 w-10 rounded-2xl bg-[#EEF2FF] items-center justify-center">
+                                <View className="h-10 w-10 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center">
                                     <Users size={19} color="#4C5FAB" />
                                 </View>
                                 <ChevronRight size={17} color="#9CA3AF" />
                             </View>
-                            <Text className="mt-4 text-[18px] font-kumbhBold text-[#111827]">
+                            <Text className="mt-4 text-[18px] font-kumbhBold text-[#111827] dark:text-slate-50">
                                 Partners
                             </Text>
-                            <Text className="mt-0.5 text-[12px] font-kumbh text-[#6B7280]">
+                            <Text className="mt-0.5 text-[12px] font-kumbh text-[#6B7280] dark:text-slate-400">
                                 {partnerCount} registered
                             </Text>
                         </Pressable>
@@ -467,18 +469,18 @@ export default function PartnershipDashboard() {
                             onPress={() =>
                                 router.push("/(admin)/partnerships/deals")
                             }
-                            className="flex-1 rounded-[24px] bg-white border border-gray-100 p-4 active:opacity-85"
+                            className="flex-1 rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-4 active:opacity-85"
                         >
                             <View className="flex-row items-center justify-between">
-                                <View className="h-10 w-10 rounded-2xl bg-[#EEF2FF] items-center justify-center">
+                                <View className="h-10 w-10 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center">
                                     <FolderKanban size={19} color="#4C5FAB" />
                                 </View>
                                 <ChevronRight size={17} color="#9CA3AF" />
                             </View>
-                            <Text className="mt-4 text-[18px] font-kumbhBold text-[#111827]">
+                            <Text className="mt-4 text-[18px] font-kumbhBold text-[#111827] dark:text-slate-50">
                                 Deals
                             </Text>
-                            <Text className="mt-0.5 text-[12px] font-kumbh text-[#6B7280]">
+                            <Text className="mt-0.5 text-[12px] font-kumbh text-[#6B7280] dark:text-slate-400">
                                 {deals.length} tracked
                             </Text>
                         </Pressable>
@@ -597,12 +599,12 @@ export default function PartnershipDashboard() {
                                         className={`w-32 rounded-[22px] border p-3.5 ${stageTone[item.stage]}`}
                                     >
                                         <Text
-                                            className="text-xs font-kumbh text-[#4B5563]"
+                                            className="text-xs font-kumbh text-[#4B5563] dark:text-slate-300"
                                             numberOfLines={2}
                                         >
                                             {item.stage}
                                         </Text>
-                                        <Text className="mt-2.5 text-2xl font-kumbhBold text-[#111827]">
+                                        <Text className="mt-2.5 text-2xl font-kumbhBold text-[#111827] dark:text-slate-50">
                                             {item.count}
                                         </Text>
                                     </View>
@@ -619,7 +621,7 @@ export default function PartnershipDashboard() {
                                     router.push("/(admin)/partnerships/deals")
                                 }
                             >
-                                <Text className="text-[13px] font-kumbhBold text-[#4C5FAB]">
+                                <Text className="text-[13px] font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                     View all
                                 </Text>
                             </Pressable>
@@ -638,31 +640,31 @@ export default function PartnershipDashboard() {
                                                 `/(admin)/partnerships/deals/${deal._id}`,
                                             )
                                         }
-                                        className="mb-2.5 rounded-[22px] bg-white border border-gray-100 p-4 active:opacity-85"
+                                        className="mb-2.5 rounded-[22px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-4 active:opacity-85"
                                     >
                                         <View className="flex-row items-start justify-between gap-2">
                                             <View className="flex-1">
                                                 <Text
-                                                    className="text-[15px] font-kumbhBold text-[#111827]"
+                                                    className="text-[15px] font-kumbhBold text-[#111827] dark:text-slate-50"
                                                     numberOfLines={1}
                                                 >
                                                     {deal.title}
                                                 </Text>
                                                 <Text
-                                                    className="mt-0.5 text-[13px] font-kumbh text-[#6B7280]"
+                                                    className="mt-0.5 text-[13px] font-kumbh text-[#6B7280] dark:text-slate-400"
                                                     numberOfLines={1}
                                                 >
                                                     {partner?.name ||
                                                         "Unknown partner"}
                                                 </Text>
                                             </View>
-                                            <View className="rounded-full bg-[#EEF2FF] px-2.5 py-1">
-                                                <Text className="text-[11px] font-kumbhBold text-[#4C5FAB]">
+                                            <View className="rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-2.5 py-1">
+                                                <Text className="text-[11px] font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                                     {deal.stage}
                                                 </Text>
                                             </View>
                                         </View>
-                                        <Text className="mt-2.5 text-[12px] font-kumbh text-[#9CA3AF]">
+                                        <Text className="mt-2.5 text-[12px] font-kumbh text-[#9CA3AF] dark:text-slate-400">
                                             Owner: {deal.assignedOwner || "—"} •
                                             Updated{" "}
                                             {formatDate(deal.updatedAt)}
@@ -680,20 +682,20 @@ export default function PartnershipDashboard() {
                             dashboard.topPartners.map((item) => (
                                 <View
                                     key={item.partner._id}
-                                    className="mb-2.5 rounded-[22px] bg-white border border-gray-100 p-4"
+                                    className="mb-2.5 rounded-[22px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-4"
                                 >
                                     <View className="flex-row items-center justify-between">
                                         <Text
-                                            className="flex-1 pr-2 text-[15px] font-kumbhBold text-[#111827]"
+                                            className="flex-1 pr-2 text-[15px] font-kumbhBold text-[#111827] dark:text-slate-50"
                                             numberOfLines={1}
                                         >
                                             {item.partner.name}
                                         </Text>
-                                        <Text className="text-[14px] font-kumbhBold text-[#4C5FAB]">
+                                        <Text className="text-[14px] font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                             {formatAmount(item.revenue)}
                                         </Text>
                                     </View>
-                                    <Text className="mt-1 text-[12px] font-kumbh text-[#6B7280]">
+                                    <Text className="mt-1 text-[12px] font-kumbh text-[#6B7280] dark:text-slate-400">
                                         {item.totalDeals} deals •{" "}
                                         {item.closedWonDeals} closed won
                                     </Text>
@@ -718,31 +720,31 @@ export default function PartnershipDashboard() {
                                                 `/(admin)/partnerships/deals/${deal._id}`,
                                             )
                                         }
-                                        className="mb-2.5 rounded-[22px] border border-amber-200 bg-amber-50/70 p-4 active:opacity-85"
+                                        className="mb-2.5 rounded-[22px] border border-amber-200 dark:border-amber-800/70 bg-amber-50/70 p-4 active:opacity-85"
                                     >
                                         <View className="flex-row items-start justify-between gap-2">
                                             <View className="flex-1">
                                                 <Text
-                                                    className="text-[15px] font-kumbhBold text-[#111827]"
+                                                    className="text-[15px] font-kumbhBold text-[#111827] dark:text-slate-50"
                                                     numberOfLines={1}
                                                 >
                                                     {deal.title}
                                                 </Text>
                                                 <Text
-                                                    className="mt-0.5 text-[13px] font-kumbh text-[#6B7280]"
+                                                    className="mt-0.5 text-[13px] font-kumbh text-[#6B7280] dark:text-slate-400"
                                                     numberOfLines={1}
                                                 >
                                                     {partner?.name ||
                                                         "Unknown partner"}
                                                 </Text>
                                             </View>
-                                            <Text className="text-[14px] font-kumbhBold text-amber-800">
+                                            <Text className="text-[14px] font-kumbhBold text-amber-800 dark:text-amber-300">
                                                 {formatAmount(
                                                     commission.outstanding,
                                                 )}
                                             </Text>
                                         </View>
-                                        <Text className="mt-2 text-[12px] font-kumbh text-[#4B5563]">
+                                        <Text className="mt-2 text-[12px] font-kumbh text-[#4B5563] dark:text-slate-300">
                                             Payment:{" "}
                                             {financial?.paymentStatus ||
                                                 "Not Due"}{" "}
@@ -798,10 +800,10 @@ export default function PartnershipDashboard() {
                 onRequestClose={() => setReportPicker(null)}
             >
                 <View className="flex-1 justify-end bg-black/40">
-                    <View className="max-h-[78%] rounded-t-[28px] bg-white pt-3">
-                        <View className="w-10 h-1 rounded-full bg-gray-200 self-center mb-3" />
-                        <View className="flex-row items-center justify-between border-b border-gray-100 px-5 pb-3.5">
-                            <Text className="text-[18px] font-kumbhBold text-[#111827]">
+                    <View className="max-h-[78%] rounded-t-[28px] bg-white dark:bg-[#151D30] pt-3">
+                        <View className="w-10 h-1 rounded-full bg-gray-200 dark:bg-[#27344E] self-center mb-3" />
+                        <View className="flex-row items-center justify-between border-b border-gray-100 dark:border-[#243049] px-5 pb-3.5">
+                            <Text className="text-[18px] font-kumbhBold text-[#111827] dark:text-slate-50">
                                 {reportPicker === "deal"
                                     ? "Generate Deal Report"
                                     : "Generate Partner Report"}
@@ -809,9 +811,9 @@ export default function PartnershipDashboard() {
                             <Pressable
                                 onPress={() => setReportPicker(null)}
                                 disabled={generatingReport}
-                                className="h-9 w-9 items-center justify-center rounded-full bg-gray-100"
+                                className="h-9 w-9 items-center justify-center rounded-full bg-gray-100 dark:bg-[#1D263B]"
                             >
-                                <X size={17} color="#374151" />
+                                <X size={17} color={colors.textSecondary} />
                             </Pressable>
                         </View>
 
@@ -819,7 +821,7 @@ export default function PartnershipDashboard() {
                             contentContainerClassName="px-5 py-4 pb-8"
                             showsVerticalScrollIndicator={false}
                         >
-                            <Text className="mb-3 text-[13px] font-kumbh text-[#6B7280]">
+                            <Text className="mb-3 text-[13px] font-kumbh text-[#6B7280] dark:text-slate-400">
                                 {reportPicker === "deal"
                                     ? "Select one deal before generating the Deal Report."
                                     : "Select one partner before generating the Partner Report."}
@@ -839,31 +841,31 @@ export default function PartnershipDashboard() {
                                               onPress={() =>
                                                   handleGenerateDealReport(deal)
                                               }
-                                              className="mb-2.5 rounded-2xl border border-gray-100 bg-[#F9FAFB] p-3.5"
+                                              className="mb-2.5 rounded-2xl border border-gray-100 dark:border-[#243049] bg-[#F9FAFB] dark:bg-[#1D263B] p-3.5"
                                           >
                                               <View className="flex-row items-start justify-between gap-2">
                                                   <View className="flex-1">
                                                       <Text
-                                                          className="font-kumbhBold text-[#111827] text-[14px]"
+                                                          className="font-kumbhBold text-[#111827] dark:text-slate-50 text-[14px]"
                                                           numberOfLines={1}
                                                       >
                                                           {deal.title}
                                                       </Text>
                                                       <Text
-                                                          className="mt-0.5 text-[12px] font-kumbh text-[#6B7280]"
+                                                          className="mt-0.5 text-[12px] font-kumbh text-[#6B7280] dark:text-slate-400"
                                                           numberOfLines={1}
                                                       >
                                                           {partner?.name ||
                                                               "Unknown partner"}
                                                       </Text>
                                                   </View>
-                                                  <View className="rounded-full bg-[#EEF2FF] px-2.5 py-0.5">
-                                                      <Text className="text-[11px] font-kumbhBold text-[#4C5FAB]">
+                                                  <View className="rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-2.5 py-0.5">
+                                                      <Text className="text-[11px] font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                                           {deal.stage}
                                                       </Text>
                                                   </View>
                                               </View>
-                                              <Text className="mt-2 text-[11px] font-kumbh text-[#6B7280]">
+                                              <Text className="mt-2 text-[11px] font-kumbh text-[#6B7280] dark:text-slate-400">
                                                   Partner return:{" "}
                                                   {formatAmount(snapshot.due)} •
                                                   Outstanding:{" "}
@@ -888,22 +890,22 @@ export default function PartnershipDashboard() {
                                                       partner,
                                                   )
                                               }
-                                              className="mb-2.5 rounded-2xl border border-gray-100 bg-[#F9FAFB] p-3.5"
+                                              className="mb-2.5 rounded-2xl border border-gray-100 dark:border-[#243049] bg-[#F9FAFB] dark:bg-[#1D263B] p-3.5"
                                           >
                                               <Text
-                                                  className="font-kumbhBold text-[#111827] text-[14px]"
+                                                  className="font-kumbhBold text-[#111827] dark:text-slate-50 text-[14px]"
                                                   numberOfLines={1}
                                               >
                                                   {partner.name}
                                               </Text>
                                               <Text
-                                                  className="mt-0.5 text-[12px] font-kumbh text-[#6B7280]"
+                                                  className="mt-0.5 text-[12px] font-kumbh text-[#6B7280] dark:text-slate-400"
                                                   numberOfLines={1}
                                               >
                                                   {partner.company ||
                                                       "No company added"}
                                               </Text>
-                                              <Text className="mt-2 text-[11px] font-kumbh text-[#4C5FAB]">
+                                              <Text className="mt-2 text-[11px] font-kumbh text-[#4C5FAB] dark:text-[#93A8FF]">
                                                   {partnerDeals.length} linked{" "}
                                                   {partnerDeals.length === 1
                                                       ? "deal"
@@ -919,7 +921,7 @@ export default function PartnershipDashboard() {
                                         size="small"
                                         color="#4C5FAB"
                                     />
-                                    <Text className="mt-2 text-sm font-kumbh text-gray-500">
+                                    <Text className="mt-2 text-sm font-kumbh text-gray-500 dark:text-slate-400">
                                         Generating report...
                                     </Text>
                                 </View>

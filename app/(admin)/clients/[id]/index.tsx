@@ -4,10 +4,9 @@ import * as Print from "expo-print";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import * as Sharing from "expo-sharing";
 import {
-    Check,
     CalendarDays,
-    ChevronDown,
     ClipboardCheck,
+    FileText,
     Pencil,
     Plus,
     Share2,
@@ -33,12 +32,14 @@ import {
     TextInput,
     View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import * as XLSX from "xlsx";
 
 import { api } from "@/api/axios";
+import { useAppTheme } from "@/hooks/useAppTheme";
 import DatePickerModal from "@/components/admin/DatePickerModal";
-import OptionSheet from "@/components/common/OptionSheet";
+import FieldSelectMenu from "@/components/common/FieldSelectMenu";
+import HeaderOverflowMenu from "@/components/common/HeaderOverflowMenu";
 
 import { selectAdminUsers } from "@/redux/admin/admin.slice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
@@ -214,7 +215,7 @@ function escapeHtml(input?: string | number | null) {
 
 function FieldLabel({ children }: { children: React.ReactNode }) {
     return (
-        <Text className="font-kumbhBold text-[13px] text-[#374151] mb-2">
+        <Text className="font-kumbhBold text-[12px] text-[#374151] dark:text-slate-200 mb-1.5">
             {children}
         </Text>
     );
@@ -239,11 +240,11 @@ function Input({
 }) {
     return (
         <View
-            className={`rounded-2xl border border-gray-200 bg-white px-4 ${
-                multiline ? "py-3" : "h-14 justify-center"
+            className={`rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-3.5 ${
+                multiline ? "py-2.5" : "h-12 justify-center"
             }`}
             style={{
-                minHeight: multiline ? 88 : undefined,
+                minHeight: multiline ? 76 : undefined,
             }}
         >
             <CustomTextInput
@@ -255,65 +256,34 @@ function Input({
                 multiline={multiline}
                 keyboardType={keyboardType}
                 textAlignVertical={multiline ? "top" : "center"}
-                className={multiline ? "w-full min-h-[64px]" : "h-full w-full"}
+                className={multiline ? "w-full min-h-[54px]" : "h-full w-full"}
             />
+        </View>
+    );
+}
+
+function SectionCard({
+    title,
+    children,
+}: {
+    title: string;
+    children: React.ReactNode;
+}) {
+    return (
+        <View className="mt-3 rounded-[20px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-3.5">
+            <Text className="font-kumbhBold text-[11px] uppercase tracking-[1.2px] text-[#6B7280] dark:text-slate-400 mb-2.5">
+                {title}
+            </Text>
+            {children}
         </View>
     );
 }
 
 function TwoCol({ children }: { children: React.ReactNode }) {
     return (
-        <View className="flex-row" style={{ gap: 12 }}>
+        <View className="flex-row" style={{ gap: 10 }}>
             {children}
         </View>
-    );
-}
-
-function PillButton({
-    icon,
-    label,
-    onPress,
-    variant = "primary",
-    disabled = false,
-}: {
-    icon: React.ReactNode;
-    label: string;
-    onPress?: () => void;
-    variant?: "primary" | "outline";
-    disabled?: boolean;
-}) {
-    const isPrimary = variant === "primary";
-    return (
-        <Pressable
-            onPress={onPress}
-            disabled={disabled}
-            className="flex-row items-center justify-center rounded-2xl px-4 py-4"
-            style={{
-                backgroundColor: isPrimary ? PRIMARY : "transparent",
-                borderWidth: isPrimary ? 0 : 1,
-                borderColor: isPrimary ? "transparent" : PRIMARY,
-                gap: 10,
-                opacity: disabled ? 0.5 : 1,
-            }}
-            android_ripple={disabled ? undefined : { color: "#ffffff20" }}
-        >
-            <View
-                className="w-7 h-7 rounded-full items-center justify-center"
-                style={{
-                    backgroundColor: isPrimary
-                        ? "rgba(255,255,255,0.2)"
-                        : "transparent",
-                }}
-            >
-                {icon}
-            </View>
-            <Text
-                className="font-kumbh text-[13px]"
-                style={{ color: isPrimary ? "#fff" : PRIMARY }}
-            >
-                {label}
-            </Text>
-        </Pressable>
     );
 }
 
@@ -429,6 +399,8 @@ const extractPublicIdFromUrl = (url?: string) => {
 
 export default function ClientDetails() {
     const router = useRouter();
+    const { isDark, colors } = useAppTheme();
+    const insets = useSafeAreaInsets();
     const isIOS = Platform.OS === "ios";
 
     const { id } = useLocalSearchParams<{ id: string }>();
@@ -566,10 +538,6 @@ export default function ClientDetails() {
     );
     const [payableFocused, setPayableFocused] = useState(false);
     const [statusApi, setStatusApi] = useState<ApiStatus>(baseUser.statusApi);
-    const [statusOpen, setStatusOpen] = useState(false);
-    const [showIndustrySheet, setShowIndustrySheet] = useState(false);
-    const [showSourceSheet, setShowSourceSheet] = useState(false);
-    const [showStaffSizeSheet, setShowStaffSizeSheet] = useState(false);
     const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
     const [documentName, setDocumentName] = useState("");
     const [documentFile, setDocumentFile] = useState<{
@@ -593,6 +561,13 @@ export default function ClientDetails() {
         null,
     );
     const [showNoteModal, setShowNoteModal] = useState(false);
+    const closeNoteModal = useCallback(() => {
+        if (savingNote) return;
+        setShowNoteModal(false);
+        setEditingNoteIndex(null);
+        setNoteTitle("");
+        setNoteDescription("");
+    }, [savingNote]);
     const effectiveSource =
         source === "Others" ? sourceOther.trim() : source.trim();
     const effectiveIndustry =
@@ -1413,82 +1388,108 @@ export default function ClientDetails() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             {/* Header */}
             <PlatformAdaptiveHeader
                 title="Client Details"
                 backgroundColor="#F5F7FB"
-                headerRight={() =>
+                headerRight={({ tintColor }) =>
                     activeTab === "notes" ? (
-                        <View
-                            className="flex-row items-center ios:mr-3"
-                            style={{ gap: 8 }}
-                        >
-                            <Pressable
-                                onPress={handleExportNotes}
-                                disabled={exportingNotes}
-                                className="w-10 h-10 rounded-full bg-white border border-gray-200 items-center justify-center"
-                                style={{ opacity: exportingNotes ? 0.6 : 1 }}
-                            >
-                                {exportingNotes ? (
-                                    <ActivityIndicator
-                                        size="small"
-                                        color={PRIMARY}
-                                    />
-                                ) : (
-                                    <Share2 size={18} color="#111827" />
-                                )}
-                            </Pressable>
-                            <Pressable
-                                onPress={() => {
-                                    setEditingNoteIndex(null);
-                                    setNoteTitle("");
-                                    setNoteDescription("");
-                                    setShowNoteModal(true);
-                                }}
-                                className="w-10 h-10 bg-primary rounded-full items-center justify-center"
-                            >
-                                <Plus size={20} color="#FFFFFF" />
-                            </Pressable>
-                        </View>
-                    ) : (
                         <Pressable
-                            disabled={saveDisabled}
-                            onPress={onSave}
-                            className={`w-10 h-10 rounded-full items-center justify-center ios:mr-3 ${
-                                saveDisabled ? "bg-gray-200" : "bg-primary"
-                            }`}
+                            onPress={handleExportNotes}
+                            disabled={exportingNotes}
+                            hitSlop={8}
+                            accessibilityRole="button"
+                            accessibilityLabel="Share client notes"
+                            className="w-10 h-10 rounded-full bg-white dark:bg-[#151D30] border border-gray-200 dark:border-[#27344E] items-center justify-center ios:mr-3"
+                            style={{ opacity: exportingNotes ? 0.6 : 1 }}
                         >
-                            {mutationLoading ? (
+                            {exportingNotes ? (
                                 <ActivityIndicator
                                     size="small"
-                                    color="#FFFFFF"
+                                    color={PRIMARY}
                                 />
                             ) : (
-                                <Check
-                                    size={20}
-                                    color={saveDisabled ? "#9CA3AF" : "#FFFFFF"}
+                                <Share2
+                                    size={18}
+                                    color={tintColor ?? colors.text}
                                 />
                             )}
                         </Pressable>
+                    ) : (
+                        <HeaderOverflowMenu
+                            tintColor={tintColor}
+                            wrapperClassName="ios:mr-3"
+                            items={[
+                                {
+                                    key: "installments",
+                                    title: "Client Installment",
+                                    sfSymbol: "creditcard",
+                                    icon: (
+                                        <ClipboardCheck
+                                            size={18}
+                                            color={colors.primaryText}
+                                        />
+                                    ),
+                                    onPress: () =>
+                                        router.push({
+                                            pathname:
+                                                "/(admin)/clients/installments",
+                                            params: { clientId: id },
+                                        }),
+                                },
+                                {
+                                    key: "share-pdf",
+                                    title: isGeneratingPdf
+                                        ? "Generating PDF..."
+                                        : "Share Client PDF",
+                                    sfSymbol: "square.and.arrow.up",
+                                    icon: (
+                                        <Share2
+                                            size={18}
+                                            color={colors.text}
+                                        />
+                                    ),
+                                    onPress: () => {
+                                        if (!isGeneratingPdf) {
+                                            void handleShareClientPdf();
+                                        }
+                                    },
+                                },
+                                {
+                                    key: "delete",
+                                    title: mutationLoading
+                                        ? "Deleting..."
+                                        : "Delete Client",
+                                    sfSymbol: "trash",
+                                    destructive: true,
+                                    icon: <Trash2 size={18} color="#DC2626" />,
+                                    onPress: () => {
+                                        if (!mutationLoading) {
+                                            onDelete();
+                                        }
+                                    },
+                                },
+                            ]}
+                        />
                     )
                 }
             />
             {detailLoading && !clientFromStore ? (
                 <View className="flex-1 items-center justify-center">
                     <ActivityIndicator color={PRIMARY} />
-                    <Text className="mt-2 text-[#6B7280] font-kumbh">
+                    <Text className="mt-2 text-[#6B7280] dark:text-slate-400 font-kumbh">
                         Loading client…
                     </Text>
                 </View>
             ) : (
                 <>
-                    <View className="px-4 mt-2 mb-2">
-                        <View className="rounded-2xl p-1 flex-row bg-white border border-gray-200">
+                    <View className="px-3 mt-1.5 mb-1.5">
+                        <View className="rounded-2xl p-1 flex-row bg-white dark:bg-[#151D30] border border-gray-200 dark:border-[#27344E]">
                             <Pressable
                                 onPress={() => setActiveTab("details")}
-                                className={`flex-1 rounded-xl py-2.5 items-center ${
+                                className={`flex-1 rounded-xl py-2 items-center ${
                                     activeTab === "details" ? "bg-primary" : ""
                                 }`}
                             >
@@ -1496,7 +1497,7 @@ export default function ClientDetails() {
                                     className={`font-kumbhBold text-sm ${
                                         activeTab === "details"
                                             ? "text-white"
-                                            : "text-[#6B7280]"
+                                            : "text-[#6B7280] dark:text-slate-400"
                                     }`}
                                 >
                                     Details
@@ -1504,7 +1505,7 @@ export default function ClientDetails() {
                             </Pressable>
                             <Pressable
                                 onPress={() => setActiveTab("notes")}
-                                className={`flex-1 rounded-xl py-2.5 items-center ${
+                                className={`flex-1 rounded-xl py-2 items-center ${
                                     activeTab === "notes" ? "bg-primary" : ""
                                 }`}
                             >
@@ -1512,7 +1513,7 @@ export default function ClientDetails() {
                                     className={`font-kumbhBold text-sm ${
                                         activeTab === "notes"
                                             ? "text-white"
-                                            : "text-[#6B7280]"
+                                            : "text-[#6B7280] dark:text-slate-400"
                                     }`}
                                 >
                                     Notes
@@ -1524,425 +1525,470 @@ export default function ClientDetails() {
                     <KeyboardAvoidingWidget>
                         <ScrollView
                             contentContainerStyle={{
-                                paddingBottom: 24,
-                                paddingHorizontal: 14,
+                                paddingBottom:
+                                    activeTab === "notes" ? 96 : 24,
+                                paddingHorizontal: 12,
                             }}
+                            keyboardShouldPersistTaps="handled"
                         >
                             {activeTab === "details" ? (
-                                <View className="mt-3">
-                                    {/* Name */}
-                                    <FieldLabel>Name</FieldLabel>
-                                    <Input
-                                        value={name}
-                                        onChangeText={setName}
-                                    />
-
-                                    {/* Project Name */}
-                                    <View className="mt-4">
-                                        <FieldLabel>Project Name</FieldLabel>
-                                        <Input
-                                            value={projectName}
-                                            onChangeText={setProjectName}
-                                        />
-                                    </View>
-
-                                    {/* Email */}
-                                    <View className="mt-4">
-                                        <FieldLabel>Email</FieldLabel>
-                                        <Input
-                                            value={email}
-                                            onChangeText={setEmail}
-                                            placeholder="example@domain.com"
-                                        />
-                                    </View>
-
-                                    {/* Phone Number */}
-                                    <View className="mt-4">
-                                        <FieldLabel>Phone Number</FieldLabel>
-                                        <Input
-                                            value={phoneNumber}
-                                            onChangeText={setPhoneNumber}
-                                            placeholder="080..."
-                                            keyboardType="numeric"
-                                        />
-                                    </View>
-
-                                    {/* Date of Birth */}
-                                    <View className="mt-4">
-                                        <FieldLabel>Date of Birth</FieldLabel>
-                                        <Pressable
-                                            onPress={() => setShowBirthdayDatePicker(true)}
-                                            className="h-14 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-white px-4"
+                                <View className="mt-1">
+                                    {/* Summary Strip */}
+                                    <View className="rounded-[20px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-3 flex-row items-center justify-between">
+                                        <View className="flex-row items-center flex-1 mr-2.5">
+                                            <View className="h-10 w-10 rounded-xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mr-2.5">
+                                                <Text className="font-kumbhBold text-[14px] text-[#4C5FAB] dark:text-[#93A8FF]">
+                                                    {(name || "CL")
+                                                        .trim()
+                                                        .split(/\s+/)
+                                                        .slice(0, 2)
+                                                        .map((p) =>
+                                                            p[0]?.toUpperCase() ??
+                                                            "",
+                                                        )
+                                                        .join("") || "CL"}
+                                                </Text>
+                                            </View>
+                                            <View className="flex-1">
+                                                <Text
+                                                    className="font-kumbhBold text-[16px] text-[#111827] dark:text-slate-50"
+                                                    numberOfLines={1}
+                                                >
+                                                    {name.trim() ||
+                                                        "Unnamed Client"}
+                                                </Text>
+                                                <Text
+                                                    className="font-kumbh text-[12px] text-[#6B7280] dark:text-slate-400"
+                                                    numberOfLines={1}
+                                                >
+                                                    {projectName.trim() ||
+                                                        "No project assigned"}
+                                                </Text>
+                                            </View>
+                                        </View>
+                                        <View
+                                            className={`px-2.5 py-1 rounded-full ${
+                                                statusApi === "active"
+                                                    ? "bg-emerald-50 dark:bg-emerald-950/60"
+                                                    : statusApi === "closed"
+                                                      ? "bg-slate-100 dark:bg-[#1D263B]"
+                                                      : "bg-amber-50 dark:bg-amber-950/60"
+                                            }`}
                                         >
-                                            <Text className={`font-kumbh text-[15px] ${dateOfBirth ? "text-[#111827]" : "text-[#9CA3AF]"}`}>
-                                                {dateOfBirth || "Select date of birth"}
+                                            <Text
+                                                className={`font-kumbhBold text-[11px] ${
+                                                    statusApi === "active"
+                                                        ? "text-emerald-700 dark:text-emerald-300"
+                                                        : statusApi === "closed"
+                                                          ? "text-slate-600 dark:text-slate-300"
+                                                          : "text-amber-700 dark:text-amber-300"
+                                                }`}
+                                            >
+                                                {toUiLabel(statusApi)}
                                             </Text>
-                                            <CalendarDays size={18} color="#4C5FAB" />
-                                        </Pressable>
-                                        {dateOfBirth ? (
-                                            <Pressable onPress={() => setDateOfBirth("")} className="mt-2 self-start">
-                                                <Text className="font-kumbhBold text-xs text-[#4C5FAB]">Clear date</Text>
+                                        </View>
+                                    </View>
+
+                                    {/* Contact & Identity */}
+                                    <SectionCard title="Contact & Identity">
+                                        <FieldLabel>Name</FieldLabel>
+                                        <Input
+                                            value={name}
+                                            onChangeText={setName}
+                                        />
+
+                                        <View className="mt-3">
+                                            <FieldLabel>
+                                                Project Name
+                                            </FieldLabel>
+                                            <Input
+                                                value={projectName}
+                                                onChangeText={setProjectName}
+                                            />
+                                        </View>
+
+                                        <View className="mt-3">
+                                            <FieldLabel>Email</FieldLabel>
+                                            <Input
+                                                value={email}
+                                                onChangeText={setEmail}
+                                                placeholder="example@domain.com"
+                                            />
+                                        </View>
+
+                                        <View className="mt-3">
+                                            <FieldLabel>
+                                                Phone Number
+                                            </FieldLabel>
+                                            <Input
+                                                value={phoneNumber}
+                                                onChangeText={setPhoneNumber}
+                                                placeholder="080..."
+                                                keyboardType="numeric"
+                                            />
+                                        </View>
+
+                                        <View className="mt-3">
+                                            <FieldLabel>
+                                                Date of Birth
+                                            </FieldLabel>
+                                            <Pressable
+                                                onPress={() =>
+                                                    setShowBirthdayDatePicker(
+                                                        true,
+                                                    )
+                                                }
+                                                className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-3.5"
+                                            >
+                                                <Text
+                                                    className={`font-kumbh text-[14px] ${
+                                                        dateOfBirth
+                                                            ? "text-[#111827] dark:text-slate-50"
+                                                            : "text-[#9CA3AF] dark:text-slate-400"
+                                                    }`}
+                                                >
+                                                    {dateOfBirth ||
+                                                        "Select date of birth"}
+                                                </Text>
+                                                <CalendarDays
+                                                    size={18}
+                                                    color={colors.primaryText}
+                                                />
                                             </Pressable>
-                                        ) : null}
-                                    </View>
+                                            {dateOfBirth ? (
+                                                <Pressable
+                                                    onPress={() =>
+                                                        setDateOfBirth("")
+                                                    }
+                                                    className="mt-1.5 self-start"
+                                                >
+                                                    <Text className="font-kumbhBold text-xs text-[#4C5FAB] dark:text-[#93A8FF]">
+                                                        Clear date
+                                                    </Text>
+                                                </Pressable>
+                                            ) : null}
+                                        </View>
+                                    </SectionCard>
 
-                                    {/* Source */}
-                                    <View className="mt-4">
+                                    {/* Company & Pipeline */}
+                                    <SectionCard title="Company & Pipeline">
                                         <FieldLabel>Source</FieldLabel>
-                                        <Pressable
-                                            onPress={() =>
-                                                setShowSourceSheet(true)
-                                            }
-                                            className="h-14 rounded-2xl border border-gray-200 bg-white px-4 flex-row items-center justify-between"
-                                        >
-                                            <Text className={`font-kumbh text-[15px] capitalize flex-1 ${source ? "text-[#111827]" : "text-[#9CA3AF]"}`}>
-                                                {source || "Select Source"}
-                                            </Text>
-                                            <ChevronDown
-                                                size={18}
-                                                color="#4C5FAB"
-                                            />
-                                        </Pressable>
-                                    </View>
-                                    {source === "Others" ? (
-                                        <View className="mt-4">
-                                            <FieldLabel>
-                                                Other Source
-                                            </FieldLabel>
-                                            <Input
-                                                value={sourceOther}
-                                                onChangeText={setSourceOther}
-                                                placeholder="Enter Source"
-                                            />
-                                        </View>
-                                    ) : null}
-
-                                    {/* Industry | Staff Size */}
-                                    <View className="mt-4">
-                                        <TwoCol>
-                                            <View style={{ flex: 1 }}>
+                                        <FieldSelectMenu
+                                            title="Select Source"
+                                            value={source}
+                                            placeholder="Select Source"
+                                            options={SOURCE_OPTIONS}
+                                            onSelect={(value) => {
+                                                setSource(value as SourceType);
+                                                if (value !== "Others") {
+                                                    setSourceOther("");
+                                                }
+                                            }}
+                                        />
+                                        {source === "Others" ? (
+                                            <View className="mt-3">
                                                 <FieldLabel>
-                                                    Industry
+                                                    Other Source
                                                 </FieldLabel>
-                                                <Pressable
-                                                    onPress={() =>
-                                                        setShowIndustrySheet(
-                                                            true,
-                                                        )
+                                                <Input
+                                                    value={sourceOther}
+                                                    onChangeText={
+                                                        setSourceOther
                                                     }
-                                                    className="h-14 rounded-2xl border border-gray-200 bg-white px-4 flex-row items-center justify-between"
-                                                >
-                                                    <Text
-                                                        className={`font-kumbh text-[14px] flex-1 mr-1 ${industry ? "text-[#111827]" : "text-[#9CA3AF]"}`}
-                                                        numberOfLines={1}
-                                                    >
-                                                        {industry
-                                                            ? industry
-                                                            : "Select Industry"}
-                                                    </Text>
-                                                    <ChevronDown
-                                                        size={18}
-                                                        color="#4C5FAB"
-                                                    />
-                                                </Pressable>
+                                                    placeholder="Enter Source"
+                                                />
                                             </View>
-                                            <View style={{ flex: 1 }}>
-                                                <FieldLabel>
-                                                    Staff Size
-                                                </FieldLabel>
-                                                <Pressable
-                                                    onPress={() =>
-                                                        setShowStaffSizeSheet(
-                                                            true,
-                                                        )
-                                                    }
-                                                    className="h-14 rounded-2xl border border-gray-200 bg-white px-4 flex-row items-center justify-between"
-                                                >
-                                                    <Text
-                                                        className={`font-kumbh text-[14px] flex-1 mr-1 ${staffSize ? "text-[#111827]" : "text-[#9CA3AF]"}`}
-                                                        numberOfLines={1}
-                                                    >
-                                                        {staffSize
-                                                            ? (STAFF_SIZE_OPTIONS.find(
-                                                                  (opt) =>
-                                                                      opt.value ===
-                                                                      Number(
-                                                                          staffSize,
-                                                                      ),
-                                                              )?.label ??
-                                                              staffSize)
-                                                            : "Select Staff Size"}
-                                                    </Text>
-                                                    <ChevronDown
-                                                        size={18}
-                                                        color="#4C5FAB"
-                                                    />
-                                                </Pressable>
-                                            </View>
-                                        </TwoCol>
-                                    </View>
-                                    {industry === "Other" ? (
-                                        <View className="mt-4">
-                                            <FieldLabel>
-                                                Other Industry
-                                            </FieldLabel>
-                                            <Input
-                                                value={industryOther}
-                                                onChangeText={setIndustryOther}
-                                                placeholder="Enter industry"
-                                            />
-                                        </View>
-                                    ) : null}
+                                        ) : null}
 
-                                    {/* Description */}
-                                    <View className="mt-4">
+                                        <View className="mt-3">
+                                            <TwoCol>
+                                                <View style={{ flex: 1 }}>
+                                                    <FieldLabel>
+                                                        Industry
+                                                    </FieldLabel>
+                                                    <FieldSelectMenu
+                                                        title="Select Industry"
+                                                        value={industry}
+                                                        placeholder="Select Industry"
+                                                        options={
+                                                            INDUSTRY_OPTIONS
+                                                        }
+                                                        onSelect={(value) => {
+                                                            setIndustry(
+                                                                String(value),
+                                                            );
+                                                            if (
+                                                                value !==
+                                                                "Other"
+                                                            ) {
+                                                                setIndustryOther(
+                                                                    "",
+                                                                );
+                                                            }
+                                                        }}
+                                                    />
+                                                </View>
+                                                <View style={{ flex: 1 }}>
+                                                    <FieldLabel>
+                                                        Staff Size
+                                                    </FieldLabel>
+                                                    <FieldSelectMenu
+                                                        title="Select Staff Size"
+                                                        value={
+                                                            staffSize
+                                                                ? Number(
+                                                                      staffSize,
+                                                                  )
+                                                                : undefined
+                                                        }
+                                                        displayValue={
+                                                            staffSize
+                                                                ? (STAFF_SIZE_OPTIONS.find(
+                                                                      (opt) =>
+                                                                          opt.value ===
+                                                                          Number(
+                                                                              staffSize,
+                                                                          ),
+                                                                  )?.label ??
+                                                                  staffSize)
+                                                                : ""
+                                                        }
+                                                        placeholder="Select Staff Size"
+                                                        options={
+                                                            STAFF_SIZE_OPTIONS
+                                                        }
+                                                        onSelect={(value) =>
+                                                            setstaffSize(
+                                                                String(value),
+                                                            )
+                                                        }
+                                                    />
+                                                </View>
+                                            </TwoCol>
+                                        </View>
+                                        {industry === "Other" ? (
+                                            <View className="mt-3">
+                                                <FieldLabel>
+                                                    Other Industry
+                                                </FieldLabel>
+                                                <Input
+                                                    value={industryOther}
+                                                    onChangeText={
+                                                        setIndustryOther
+                                                    }
+                                                    placeholder="Enter industry"
+                                                />
+                                            </View>
+                                        ) : null}
+
+                                        <View className="mt-3">
+                                            <TwoCol>
+                                                <View style={{ flex: 1 }}>
+                                                    <FieldLabel>
+                                                        Payable Amount
+                                                    </FieldLabel>
+                                                    <Input
+                                                        value={
+                                                            payableFocused
+                                                                ? parseMoney(
+                                                                      payable,
+                                                                  )
+                                                                : formatGroupedMoneyInput(
+                                                                      payable,
+                                                                  )
+                                                        }
+                                                        onChangeText={(t) =>
+                                                            setPayable(
+                                                                sanitizeMoneyInput(
+                                                                    t,
+                                                                ),
+                                                            )
+                                                        }
+                                                        onFocus={() =>
+                                                            setPayableFocused(
+                                                                true,
+                                                            )
+                                                        }
+                                                        onBlur={() => {
+                                                            setPayable(
+                                                                moneyToInput(
+                                                                    parseMoney(
+                                                                        payable,
+                                                                    ),
+                                                                ),
+                                                            );
+                                                            setPayableFocused(
+                                                                false,
+                                                            );
+                                                        }}
+                                                        keyboardType={
+                                                            Platform.OS ===
+                                                            "ios"
+                                                                ? "decimal-pad"
+                                                                : "numeric"
+                                                        }
+                                                    />
+                                                </View>
+
+                                                <View style={{ flex: 1 }}>
+                                                    <FieldLabel>
+                                                        Status
+                                                    </FieldLabel>
+                                                    <FieldSelectMenu
+                                                        title="Select Status"
+                                                        value={statusApi}
+                                                        displayValue={toUiLabel(
+                                                            statusApi,
+                                                        )}
+                                                        placeholder="Select Status"
+                                                        options={STATUS_OPTIONS}
+                                                        onSelect={(value) =>
+                                                            setStatusApi(
+                                                                value as ApiStatus,
+                                                            )
+                                                        }
+                                                    />
+                                                </View>
+                                            </TwoCol>
+                                        </View>
+
+                                        <View className="mt-3">
+                                            <FieldLabel>Joined</FieldLabel>
+                                            <Pressable
+                                                onPress={() => {
+                                                    setJoinedPickerDate(
+                                                        parseDateOrNow(joined),
+                                                    );
+                                                    setShowJoinedDatePicker(
+                                                        true,
+                                                    );
+                                                }}
+                                                className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-3.5"
+                                            >
+                                                <Text className="font-kumbh text-[14px] text-[#111827] dark:text-slate-50">
+                                                    {formatDate(
+                                                        toIsoDateOrUndefined(
+                                                            joined,
+                                                        ),
+                                                    )}
+                                                </Text>
+                                                <CalendarDays
+                                                    size={18}
+                                                    color={colors.primaryText}
+                                                />
+                                            </Pressable>
+                                        </View>
+                                    </SectionCard>
+
+                                    {/* Strategy & Scope */}
+                                    <SectionCard title="Strategy & Scope">
                                         <FieldLabel>Description</FieldLabel>
                                         <Input
                                             value={description}
                                             onChangeText={setDescription}
                                             multiline
                                         />
-                                    </View>
 
-                                    {/* Problems Faced */}
-                                    <View className="mt-4">
-                                        <FieldLabel>Problems Faced</FieldLabel>
-                                        <Input
-                                            value={problems}
-                                            onChangeText={setProblems}
-                                            multiline
-                                        />
-                                    </View>
+                                        <View className="mt-3">
+                                            <FieldLabel>
+                                                Problems Faced
+                                            </FieldLabel>
+                                            <Input
+                                                value={problems}
+                                                onChangeText={setProblems}
+                                                multiline
+                                            />
+                                        </View>
 
-                                    {/* Strengths */}
-                                    <View className="mt-4">
-                                        <FieldLabel>Strengths</FieldLabel>
-                                        <Input
-                                            value={strength}
-                                            onChangeText={setStrength}
-                                            multiline
-                                        />
-                                    </View>
+                                        <View className="mt-3">
+                                            <FieldLabel>Strengths</FieldLabel>
+                                            <Input
+                                                value={strength}
+                                                onChangeText={setStrength}
+                                                multiline
+                                            />
+                                        </View>
 
-                                    {/* Weakness */}
-                                    <View className="mt-4">
-                                        <FieldLabel>Weakness</FieldLabel>
-                                        <Input
-                                            value={weakness}
-                                            onChangeText={setWeakness}
-                                            multiline
-                                        />
-                                    </View>
+                                        <View className="mt-3">
+                                            <FieldLabel>Weakness</FieldLabel>
+                                            <Input
+                                                value={weakness}
+                                                onChangeText={setWeakness}
+                                                multiline
+                                            />
+                                        </View>
 
-                                    {/* Opportunities */}
-                                    <View className="mt-4">
-                                        <FieldLabel>Opportunities</FieldLabel>
-                                        <Input
-                                            value={opportunities}
-                                            onChangeText={setOpportunities}
-                                            multiline
-                                        />
-                                    </View>
+                                        <View className="mt-3">
+                                            <FieldLabel>
+                                                Opportunities
+                                            </FieldLabel>
+                                            <Input
+                                                value={opportunities}
+                                                onChangeText={setOpportunities}
+                                                multiline
+                                            />
+                                        </View>
 
-                                    {/* Threats */}
-                                    <View className="mt-4">
-                                        <FieldLabel>Threats</FieldLabel>
-                                        <Input
-                                            value={threats}
-                                            onChangeText={setThreats}
-                                            multiline
-                                        />
-                                    </View>
+                                        <View className="mt-3">
+                                            <FieldLabel>Threats</FieldLabel>
+                                            <Input
+                                                value={threats}
+                                                onChangeText={setThreats}
+                                                multiline
+                                            />
+                                        </View>
 
-                                    {/* Engagement Offered */}
-                                    <View className="mt-4">
-                                        <FieldLabel>
-                                            Engagement Offered
-                                        </FieldLabel>
-                                        <Input
-                                            value={engagement}
-                                            onChangeText={setEngagement}
-                                        />
-                                    </View>
+                                        <View className="mt-3">
+                                            <FieldLabel>
+                                                Engagement Offered
+                                            </FieldLabel>
+                                            <Input
+                                                value={engagement}
+                                                onChangeText={setEngagement}
+                                            />
+                                        </View>
 
-                                    {/* Deliverables */}
-                                    <View className="mt-4">
-                                        <FieldLabel>Deliverables</FieldLabel>
-                                        <Input
-                                            value={deliverables}
-                                            onChangeText={setDeliverables}
-                                        />
-                                    </View>
-
-                                    {/* Payable Amount | Status */}
-                                    <View className="mt-4">
-                                        <TwoCol>
-                                            <View style={{ flex: 1 }}>
-                                                <FieldLabel>
-                                                    Payable Amount
-                                                </FieldLabel>
-                                                <Input
-                                                    value={
-                                                        payableFocused
-                                                            ? parseMoney(
-                                                                  payable,
-                                                              )
-                                                            : formatGroupedMoneyInput(
-                                                                  payable,
-                                                              )
-                                                    }
-                                                    onChangeText={(t) =>
-                                                        setPayable(
-                                                            sanitizeMoneyInput(
-                                                                t,
-                                                            ),
-                                                        )
-                                                    }
-                                                    onFocus={() =>
-                                                        setPayableFocused(true)
-                                                    }
-                                                    onBlur={() => {
-                                                        setPayable(
-                                                            moneyToInput(
-                                                                parseMoney(
-                                                                    payable,
-                                                                ),
-                                                            ),
-                                                        );
-                                                        setPayableFocused(
-                                                            false,
-                                                        );
-                                                    }}
-                                                    keyboardType={
-                                                        Platform.OS === "ios"
-                                                            ? "decimal-pad"
-                                                            : "numeric"
-                                                    }
-                                                />
-                                            </View>
-
-                                            <View style={{ flex: 1 }}>
-                                                <FieldLabel>Status</FieldLabel>
-                                                <Pressable
-                                                    onPress={() =>
-                                                        setStatusOpen(true)
-                                                    }
-                                                    className="h-14 rounded-2xl border border-gray-200 bg-white px-4 flex-row items-center justify-between"
-                                                >
-                                                    <Text className="font-kumbh text-[15px] text-[#111827]">
-                                                        {toUiLabel(statusApi)}
-                                                    </Text>
-                                                    <ChevronDown
-                                                        size={18}
-                                                        color="#4C5FAB"
-                                                    />
-                                                </Pressable>
-                                            </View>
-                                        </TwoCol>
-                                    </View>
-
-                                    {/* tiny footer note */}
-                                    {/* <View className="items-center mt-3">
-                  <Text className="text-[12px] text-[#6B7280] font-kumbh">
-                    Generate Invoice
-                  </Text>
-                </View> */}
-
-                                    {/* Joined (read-only) */}
-                                    <View className="mt-4">
-                                        <FieldLabel>Joined</FieldLabel>
-                                        <Pressable
-                                            onPress={() => {
-                                                setJoinedPickerDate(
-                                                    parseDateOrNow(joined),
-                                                );
-                                                setShowJoinedDatePicker(true);
-                                            }}
-                                            className="h-14 rounded-2xl border border-gray-200 bg-white px-4 justify-center"
-                                        >
-                                            <Text className="font-kumbh text-[15px] text-[#111827]">
-                                                {formatDate(
-                                                    toIsoDateOrUndefined(
-                                                        joined,
-                                                    ),
-                                                )}
-                                            </Text>
-                                        </Pressable>
-                                    </View>
+                                        <View className="mt-3">
+                                            <FieldLabel>
+                                                Deliverables
+                                            </FieldLabel>
+                                            <Input
+                                                value={deliverables}
+                                                onChangeText={setDeliverables}
+                                            />
+                                        </View>
+                                    </SectionCard>
 
                                     {/* Client Document */}
-                                    <View className="mt-5">
-                                        <FieldLabel>
-                                            Client Document (PDF)
-                                        </FieldLabel>
-                                        <View className="rounded-[24px] border border-gray-100 bg-white p-4">
-                                            <Text className="font-kumbh text-[#111827]">
+                                    <SectionCard title="Client Document (PDF)">
+                                        <View className="flex-row items-center gap-2.5 rounded-2xl bg-[#F9FAFB] dark:bg-[#1D263B] border border-gray-200/80 dark:border-[#27344E] px-3 py-2.5">
+                                            <View className="h-8 w-8 rounded-xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center">
+                                                <FileText
+                                                    size={16}
+                                                    color={colors.primaryText}
+                                                />
+                                            </View>
+                                            <Text
+                                                className="flex-1 font-kumbh text-[13px] text-[#111827] dark:text-slate-50"
+                                                numberOfLines={1}
+                                            >
                                                 {documentLabel}
                                             </Text>
-                                            <View
-                                                className="mt-3 flex-row"
-                                                style={{ gap: 10 }}
-                                            >
-                                                <Pressable
-                                                    onPress={handleSaveDocument}
-                                                    disabled={
-                                                        !documentLink &&
-                                                        !documentFile
-                                                    }
-                                                    className="flex-1 rounded-2xl px-3 py-3 items-center"
-                                                    style={{
-                                                        backgroundColor:
-                                                            PRIMARY,
-                                                        opacity:
-                                                            !documentLink &&
-                                                            !documentFile
-                                                                ? 0.5
-                                                                : 1,
-                                                    }}
-                                                >
-                                                    <Text className="font-kumbhBold text-white">
-                                                        Save PDF
-                                                    </Text>
-                                                </Pressable>
-                                                <Pressable
-                                                    onPress={
-                                                        handleAttachDocument
-                                                    }
-                                                    disabled={uploadingDocument}
-                                                    className="flex-1 rounded-2xl px-3 py-3 items-center border"
-                                                    style={{
-                                                        borderColor: PRIMARY,
-                                                        backgroundColor:
-                                                            "transparent",
-                                                        opacity:
-                                                            uploadingDocument
-                                                                ? 0.6
-                                                                : 1,
-                                                    }}
-                                                >
-                                                    <Text
-                                                        className="font-kumbhBold"
-                                                        style={{
-                                                            color: PRIMARY,
-                                                        }}
-                                                    >
-                                                        {documentFile
-                                                            ? "Replace"
-                                                            : "Upload"}
-                                                    </Text>
-                                                </Pressable>
-                                            </View>
+                                        </View>
+
+                                        <View
+                                            className="mt-2.5 flex-row"
+                                            style={{ gap: 8 }}
+                                        >
                                             <Pressable
-                                                onPress={handleDeleteDocument}
+                                                onPress={handleSaveDocument}
                                                 disabled={
                                                     !documentLink &&
                                                     !documentFile
                                                 }
-                                                className="mt-3 rounded-2xl px-3 py-3 items-center border"
+                                                className="flex-1 rounded-2xl px-3 py-2.5 items-center"
                                                 style={{
-                                                    borderColor: "#DC2626",
-                                                    backgroundColor:
-                                                        "transparent",
+                                                    backgroundColor: PRIMARY,
                                                     opacity:
                                                         !documentLink &&
                                                         !documentFile
@@ -1950,118 +1996,116 @@ export default function ClientDetails() {
                                                             : 1,
                                                 }}
                                             >
+                                                <Text className="font-kumbhBold text-[13px] text-white">
+                                                    Save PDF
+                                                </Text>
+                                            </Pressable>
+                                            <Pressable
+                                                onPress={handleAttachDocument}
+                                                disabled={uploadingDocument}
+                                                className="flex-1 rounded-2xl px-3 py-2.5 items-center border"
+                                                style={{
+                                                    borderColor: PRIMARY,
+                                                    backgroundColor:
+                                                        "transparent",
+                                                    opacity: uploadingDocument
+                                                        ? 0.6
+                                                        : 1,
+                                                }}
+                                            >
                                                 <Text
-                                                    className="font-kumbhBold"
-                                                    style={{ color: "#DC2626" }}
+                                                    className="font-kumbhBold text-[13px]"
+                                                    style={{
+                                                        color: colors.primaryText,
+                                                    }}
                                                 >
-                                                    Delete Document
+                                                    {documentFile
+                                                        ? "Replace"
+                                                        : "Upload"}
                                                 </Text>
                                             </Pressable>
                                         </View>
-                                    </View>
-
-                                    {/* Buttons row */}
-                                    <View
-                                        className="mt-6 flex-row"
-                                        style={{ gap: 12 }}
-                                    >
-                                        <View style={{ flex: 1 }}>
-                                            <PillButton
-                                                variant="primary"
-                                                icon={
-                                                    <ClipboardCheck
-                                                        size={16}
-                                                        color="#fff"
-                                                    />
-                                                }
-                                                label="Client Installment"
-                                                onPress={() => {
-                                                    router.push({
-                                                        pathname:
-                                                            "/(admin)/clients/installments",
-                                                        params: {
-                                                            clientId: id,
-                                                        },
-                                                    });
-                                                }}
-                                            />
-                                        </View>
-                                    </View>
-                                    <View className="mt-3">
-                                        <PillButton
-                                            variant="outline"
-                                            icon={
-                                                isGeneratingPdf ? (
-                                                    <ActivityIndicator
-                                                        size="small"
-                                                        color={PRIMARY}
-                                                    />
-                                                ) : (
-                                                    <Share2
-                                                        size={16}
-                                                        color={PRIMARY}
-                                                    />
-                                                )
-                                            }
-                                            label={
-                                                isGeneratingPdf
-                                                    ? "Generating..."
-                                                    : "Share Client PDF"
-                                            }
-                                            disabled={isGeneratingPdf}
-                                            onPress={handleShareClientPdf}
-                                        />
-                                    </View>
-
-                                    {/* Delete */}
-                                    <View className="mt-6">
                                         <Pressable
-                                            disabled={mutationLoading}
-                                            onPress={onDelete}
-                                            className="rounded-2xl py-4 items-center border"
+                                            onPress={handleDeleteDocument}
+                                            disabled={
+                                                !documentLink && !documentFile
+                                            }
+                                            className="mt-2 rounded-2xl px-3 py-2.5 items-center border"
                                             style={{
-                                                borderColor: mutationLoading
-                                                    ? "#FCA5A5"
-                                                    : "#DC2626",
-                                                backgroundColor: mutationLoading
-                                                    ? "#FEE2E2"
-                                                    : "#FEE2E2",
-                                                opacity: mutationLoading
-                                                    ? 0.7
-                                                    : 1,
+                                                borderColor: "#DC2626",
+                                                backgroundColor: "transparent",
+                                                opacity:
+                                                    !documentLink &&
+                                                    !documentFile
+                                                        ? 0.5
+                                                        : 1,
                                             }}
                                         >
                                             <Text
-                                                className="font-kumbhBold"
-                                                style={{ color: "#B91C1C" }}
+                                                className="font-kumbhBold text-[13px]"
+                                                style={{ color: "#DC2626" }}
                                             >
-                                                {mutationLoading
-                                                    ? "Processing..."
-                                                    : "Delete Client"}
+                                                Delete Document
                                             </Text>
                                         </Pressable>
-                                    </View>
+                                    </SectionCard>
+
+                                    {/* Bottom Save Button */}
+                                    <Pressable
+                                        disabled={saveDisabled}
+                                        onPress={onSave}
+                                        className={`mt-4 h-12 rounded-2xl items-center justify-center ${
+                                            saveDisabled
+                                                ? "bg-gray-200 dark:bg-[#1D263B]"
+                                                : "bg-primary"
+                                        }`}
+                                        style={{
+                                            opacity: mutationLoading ? 0.75 : 1,
+                                        }}
+                                    >
+                                        {mutationLoading ? (
+                                            <View className="flex-row items-center gap-2">
+                                                <ActivityIndicator
+                                                    size="small"
+                                                    color="#FFFFFF"
+                                                />
+                                                <Text className="font-kumbhBold text-[14px] text-white">
+                                                    Saving Changes...
+                                                </Text>
+                                            </View>
+                                        ) : (
+                                            <Text
+                                                className={`font-kumbhBold text-[14px] ${
+                                                    saveDisabled
+                                                        ? "text-[#9CA3AF] dark:text-slate-500"
+                                                        : "text-white"
+                                                }`}
+                                            >
+                                                Save Changes
+                                            </Text>
+                                        )}
+                                    </Pressable>
                                 </View>
                             ) : (
-                                <View className="mt-3">
+                                <View className="mt-2">
                                     <View>
                                         <View className="flex-row items-center justify-between mb-2">
-                                            <Text className="font-kumbhBold text-[#0F172A] text-base">
+                                            <Text className="font-kumbhBold text-[#0F172A] dark:text-slate-50 text-base">
                                                 Saved Notes
                                             </Text>
 
-                                            <Text className="font-kumbh text-[#64748B]">
+                                            <Text className="font-kumbh text-xs text-[#64748B] dark:text-slate-400">
                                                 {clientNotes.length} total
                                             </Text>
                                         </View>
 
-                                        <View style={{ gap: 10 }}>
+                                        <View style={{ gap: 8 }}>
                                             {clientNotes.length === 0 ? (
-                                                <View className="rounded-[24px] p-6 border border-gray-100 bg-white items-center">
-                                                    <Text className="font-kumbhBold text-[#111827] text-base">
+                                                <View className="rounded-[20px] p-5 border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] items-center">
+                                                    <Text className="font-kumbhBold text-[#111827] dark:text-slate-50 text-base">
                                                         No Notes Yet
                                                     </Text>
-                                                    <Text className="font-kumbh text-[#6B7280] mt-1 text-center">
+                                                    <Text className="font-kumbh text-sm text-[#6B7280] dark:text-slate-400 mt-1 text-center">
                                                         No notes added yet for
                                                         this client.
                                                     </Text>
@@ -2071,10 +2115,10 @@ export default function ClientDetails() {
                                                     (note, index) => (
                                                         <View
                                                             key={`${note.createdAt || "note"}-${index}`}
-                                                            className="rounded-[24px] p-4 border border-gray-100 bg-white"
+                                                            className="rounded-[20px] p-3.5 border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30]"
                                                         >
                                                             <View className="flex-row items-center justify-between">
-                                                                <Text className="font-kumbhBold text-[#111827] text-base flex-1 pr-3">
+                                                                <Text className="font-kumbhBold text-[#111827] dark:text-slate-50 text-base flex-1 pr-3">
                                                                     {note.title}
                                                                 </Text>
                                                                 <View
@@ -2093,14 +2137,20 @@ export default function ClientDetails() {
                                                                         className="w-9 h-9 rounded-full items-center justify-center"
                                                                         style={{
                                                                             backgroundColor:
-                                                                                "#EEF2FF",
+                                                                                isDark
+                                                                                    ? "#1E2949"
+                                                                                    : "#EEF2FF",
                                                                         }}
                                                                     >
                                                                         <Pencil
                                                                             size={
                                                                                 16
                                                                             }
-                                                                            color="#4338CA"
+                                                                            color={
+                                                                                isDark
+                                                                                    ? "#93A8FF"
+                                                                                    : "#4338CA"
+                                                                            }
                                                                         />
                                                                     </Pressable>
                                                                     <Pressable
@@ -2112,7 +2162,9 @@ export default function ClientDetails() {
                                                                         className="w-9 h-9 rounded-full items-center justify-center"
                                                                         style={{
                                                                             backgroundColor:
-                                                                                "#FEE2E2",
+                                                                                isDark
+                                                                                    ? "#450A0A"
+                                                                                    : "#FEE2E2",
                                                                         }}
                                                                     >
                                                                         <Trash2
@@ -2124,12 +2176,12 @@ export default function ClientDetails() {
                                                                     </Pressable>
                                                                 </View>
                                                             </View>
-                                                            <Text className="mt-2 font-kumbh text-gray-700">
+                                                            <Text className="mt-2 font-kumbh text-gray-700 dark:text-slate-200">
                                                                 {
                                                                     note.description
                                                                 }
                                                             </Text>
-                                                            <Text className="mt-3 font-kumbh text-xs text-gray-500">
+                                                            <Text className="mt-3 font-kumbh text-xs text-gray-500 dark:text-slate-400">
                                                                 {formatDate(
                                                                     note.createdAt,
                                                                 )}
@@ -2145,66 +2197,24 @@ export default function ClientDetails() {
                         </ScrollView>
                     </KeyboardAvoidingWidget>
 
-                    <OptionSheet
-                        visible={showStaffSizeSheet}
-                        onClose={() => setShowStaffSizeSheet(false)}
-                        onSelect={(value) => {
-                            setstaffSize(String(value));
-                            setShowStaffSizeSheet(false);
-                        }}
-                        title="Select Staff Size"
-                        options={STAFF_SIZE_OPTIONS}
-                        selectedValue={
-                            staffSize ? Number(staffSize) : undefined
-                        }
-                    />
-
-                    <OptionSheet
-                        visible={showIndustrySheet}
-                        onClose={() => setShowIndustrySheet(false)}
-                        onSelect={(value) => {
-                            setIndustry(value as string);
-                            if (value !== "Other") {
-                                setIndustryOther("");
-                            }
-                            setShowIndustrySheet(false);
-                        }}
-                        title="Select Industry"
-                        options={INDUSTRY_OPTIONS}
-                        selectedValue={industry}
-                    />
-
-                    <OptionSheet
-                        visible={showSourceSheet}
-                        onClose={() => setShowSourceSheet(false)}
-                        onSelect={(value) => {
-                            setSource(value as SourceType);
-                            if (value !== "Others") {
-                                setSourceOther("");
-                            }
-                            setShowSourceSheet(false);
-                        }}
-                        title="Select Source"
-                        options={
-                            SOURCE_OPTIONS as unknown as Array<{
-                                label: string;
-                                value: string;
-                            }>
-                        }
-                        selectedValue={source}
-                    />
-
-                    <OptionSheet
-                        visible={statusOpen}
-                        onClose={() => setStatusOpen(false)}
-                        onSelect={(value) => {
-                            setStatusApi(value as ApiStatus);
-                            setStatusOpen(false);
-                        }}
-                        title="Select Status"
-                        options={STATUS_OPTIONS}
-                        selectedValue={statusApi}
-                    />
+                    {activeTab === "notes" ? (
+                        <Pressable
+                            onPress={() => {
+                                setEditingNoteIndex(null);
+                                setNoteTitle("");
+                                setNoteDescription("");
+                                setShowNoteModal(true);
+                            }}
+                            accessibilityRole="button"
+                            accessibilityLabel="Add note"
+                            className="absolute right-5 h-14 w-14 rounded-full bg-primary items-center justify-center shadow-lg"
+                            style={{
+                                bottom: Math.max(insets.bottom, 16) + 8,
+                            }}
+                        >
+                            <Plus size={24} color="#FFFFFF" />
+                        </Pressable>
+                    ) : null}
 
                     <DatePickerModal
                         visible={showJoinedDatePicker}
@@ -2232,90 +2242,87 @@ export default function ClientDetails() {
                         visible={showNoteModal}
                         transparent
                         animationType="slide"
-                        onRequestClose={() => setShowNoteModal(false)}
+                        onRequestClose={closeNoteModal}
                     >
-                        <View className="flex-1 bg-black/40 justify-end">
-                            <KeyboardAvoidingView
-                                behavior={
-                                    Platform.OS === "ios"
-                                        ? "padding"
-                                        : undefined
-                                }
-                            >
-                                <View className="bg-[#F5F7FB] rounded-t-[28px] px-5 pt-4 pb-8">
-                                    <View className="items-center mb-4">
-                                        <View className="w-10 h-1 rounded-full bg-gray-300" />
-                                    </View>
-
-                                    <Text className="font-kumbhBold text-[#111827] text-lg">
-                                        {editingNoteIndex === null
-                                            ? "Add Note"
-                                            : "Edit Note"}
-                                    </Text>
-                                    <Text className="font-kumbh text-xs text-[#64748B] mt-1 mb-4">
-                                        Capture important context for this
-                                        client.
-                                    </Text>
-
-                                    <FieldLabel>Title</FieldLabel>
-                                    <Input
-                                        value={noteTitle}
-                                        onChangeText={setNoteTitle}
-                                        placeholder="Enter note title"
-                                    />
-
-                                    <View className="mt-4">
-                                        <FieldLabel>Description</FieldLabel>
-                                        <Input
-                                            value={noteDescription}
-                                            onChangeText={setNoteDescription}
-                                            placeholder="Enter note details"
-                                            multiline
-                                        />
-                                    </View>
-
-                                    <View
-                                        className="flex-row mt-5"
-                                        style={{ gap: 10 }}
-                                    >
-                                        <Pressable
-                                            onPress={() => {
-                                                setShowNoteModal(false);
-                                                setEditingNoteIndex(null);
-                                                setNoteTitle("");
-                                                setNoteDescription("");
-                                            }}
-                                            className="flex-1 rounded-2xl py-3.5 items-center border"
-                                            style={{
-                                                borderColor: "#CBD5E1",
-                                                backgroundColor: "#FFFFFF",
-                                            }}
-                                        >
-                                            <Text className="font-kumbhBold text-[#334155]">
-                                                Cancel
-                                            </Text>
-                                        </Pressable>
-                                        <Pressable
-                                            onPress={handleAddNote}
-                                            disabled={savingNote}
-                                            className="flex-1 rounded-2xl py-3.5 items-center"
-                                            style={{
-                                                backgroundColor: PRIMARY,
-                                                opacity: savingNote ? 0.7 : 1,
-                                            }}
-                                        >
-                                            <Text className="font-kumbhBold text-white">
-                                                {savingNote
-                                                    ? "Saving..."
-                                                    : editingNoteIndex === null
-                                                      ? "Add Note"
-                                                      : "Save Changes"}
-                                            </Text>
-                                        </Pressable>
-                                    </View>
+                        <KeyboardAvoidingView
+                            behavior={
+                                Platform.OS === "ios" ? "padding" : undefined
+                            }
+                            className="flex-1 justify-end"
+                        >
+                            <Pressable
+                                className="absolute inset-0 bg-black/40"
+                                onPress={closeNoteModal}
+                            />
+                            <View className="bg-[#F5F7FB] dark:bg-[#1D263B] rounded-t-[28px] px-4 pt-3 pb-6">
+                                <View className="items-center mb-3">
+                                    <View className="w-10 h-1 rounded-full bg-gray-300 dark:bg-[#334155]" />
                                 </View>
-                            </KeyboardAvoidingView>
-                        </View>
+
+                                <Text className="font-kumbhBold text-[#111827] dark:text-slate-50 text-lg">
+                                    {editingNoteIndex === null
+                                        ? "Add Note"
+                                        : "Edit Note"}
+                                </Text>
+                                <Text className="font-kumbh text-xs text-[#64748B] dark:text-slate-400 mt-0.5 mb-3">
+                                    Capture important context for this client.
+                                </Text>
+
+                                <FieldLabel>Title</FieldLabel>
+                                <Input
+                                    value={noteTitle}
+                                    onChangeText={setNoteTitle}
+                                    placeholder="Enter note title"
+                                />
+
+                                <View className="mt-3">
+                                    <FieldLabel>Description</FieldLabel>
+                                    <Input
+                                        value={noteDescription}
+                                        onChangeText={setNoteDescription}
+                                        placeholder="Enter note details"
+                                        multiline
+                                    />
+                                </View>
+
+                                <View
+                                    className="flex-row mt-4"
+                                    style={{ gap: 10 }}
+                                >
+                                    <Pressable
+                                        onPress={closeNoteModal}
+                                        disabled={savingNote}
+                                        className="flex-1 rounded-2xl py-3.5 items-center border"
+                                        style={{
+                                            borderColor: colors.border,
+                                            backgroundColor: colors.card,
+                                            opacity: savingNote ? 0.6 : 1,
+                                        }}
+                                    >
+                                        <Text className="font-kumbhBold text-[#334155] dark:text-slate-200">
+                                            Cancel
+                                        </Text>
+                                    </Pressable>
+                                    <Pressable
+                                        onPress={handleAddNote}
+                                        disabled={savingNote}
+                                        className="flex-1 rounded-2xl py-3.5 items-center"
+                                        style={{
+                                            backgroundColor: PRIMARY,
+                                            opacity: savingNote ? 0.7 : 1,
+                                        }}
+                                    >
+                                        <Text className="font-kumbhBold text-white">
+                                            {savingNote
+                                                ? "Saving..."
+                                                : editingNoteIndex === null
+                                                  ? "Add Note"
+                                                  : "Save Changes"}
+                                        </Text>
+                                    </Pressable>
+                                </View>
+                            </View>
+                        </KeyboardAvoidingView>
                     </Modal>
                 </>
             )}

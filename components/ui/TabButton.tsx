@@ -1,57 +1,55 @@
+import { useAppTheme } from "@/hooks/useAppTheme";
 import type { LucideIcon } from "lucide-react-native";
 import React from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 
 const PRIMARY = "#4C5FAB";
-const INACTIVE = "#9CA3AF";
 
 type TabButtonProps = {
-    focused: boolean;
-    label: string;
-    icon: LucideIcon;
-    width?: number;
+  focused: boolean;
+  label: string;
+  icon: LucideIcon;
+  width?: number;
 };
 
 export default function TabButton({
-    focused,
-    label,
-    icon: Icon,
-    width = 68,
+  focused,
+  label,
+  icon: Icon,
+  width = 56,
 }: TabButtonProps) {
-    return (
-        <View
-            style={{
-                width,
-                paddingVertical: 3,
-                alignItems: "center",
-                justifyContent: "center",
-            }}
-        >
-            <View
-                className={`h-8 items-center justify-center rounded-2xl px-3.5 ${
-                    focused ? "bg-[#EEF2FF]" : "bg-transparent"
-                }`}
-            >
-                <Icon
-                    size={20}
-                    color={focused ? PRIMARY : INACTIVE}
-                    strokeWidth={focused ? 2.25 : 1.8}
-                />
-            </View>
-            <Text
-                numberOfLines={1}
-                style={{
-                    marginTop: 2,
-                    fontSize: 11,
-                    fontFamily: focused
-                        ? "KumbhSans-Bold"
-                        : "KumbhSans-Regular",
-                    color: focused ? PRIMARY : INACTIVE,
-                }}
-            >
-                {label}
-            </Text>
-        </View>
-    );
-}
+  const { isDark } = useAppTheme();
+  const activeColor = isDark ? "#93A8FF" : PRIMARY;
+  const inactiveColor = isDark ? "#E2E8F0" : "#6B7280";
 
+  return (
+    <View
+      accessible
+      accessibilityLabel={label}
+      style={{
+        width,
+        height: 22,
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <Icon
+        size={22}
+        color={focused ? activeColor : inactiveColor}
+        strokeWidth={focused ? 2.2 : 1.75}
+      />
+      {focused ? (
+        <View
+          style={{
+            position: "absolute",
+            bottom: -10,
+            width: 5,
+            height: 5,
+            borderRadius: 999,
+            backgroundColor: activeColor,
+          }}
+        />
+      ) : null}
+    </View>
+  );
+}

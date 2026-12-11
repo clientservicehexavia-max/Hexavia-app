@@ -1,5 +1,6 @@
 // components/staff/channels/HorizontalChannelList.tsx
 import ChannelCard from "@/components/client/ChannelCard";
+import { useAppTheme } from "@/hooks/useAppTheme";
 import useChannelCardLayout from "@/hooks/useChannelCardLayout";
 import { RefreshCw } from "lucide-react-native";
 import React from "react";
@@ -26,6 +27,9 @@ export default function HorizontalChannelList({
   onRefreshPress?: () => void;
   onJoin?: (code: string) => void;
 }) {
+  const { isDark, colors } = useAppTheme();
+  const skeletonBg = isDark ? "#151D30" : "#F3F4F6";
+  const skeletonBlock = isDark ? "#243049" : "#E5E7EB";
   const { GAP, CARD_WIDTH } = useChannelCardLayout();
   const CARD_WIDTH_NARROW = Math.max(250, CARD_WIDTH - 40);
   const SNAP = CARD_WIDTH_NARROW + GAP;
@@ -54,7 +58,7 @@ export default function HorizontalChannelList({
             style={{
               fontFamily: "KumbhSans_500Medium",
               fontSize: 14,
-              color: "#6B7280",
+              color: colors.textMuted,
             }}
           >
             No channels yet
@@ -68,17 +72,17 @@ export default function HorizontalChannelList({
                 paddingVertical: 8,
                 borderRadius: 10,
                 borderWidth: 1,
-                borderColor: "#E5E7EB",
-                backgroundColor: "white",
+                borderColor: colors.border,
+                backgroundColor: colors.card,
                 flexDirection: "row",
                 alignItems: "center",
                 gap: 6,
               }}
             >
-              <RefreshCw size={16} color="#111827" />
+              <RefreshCw size={16} color={colors.text} />
               <Text
                 style={{
-                  color: "#111827",
+                  color: colors.text,
                   fontFamily: "KumbhSans_500Medium",
                   fontSize: 13,
                 }}
@@ -107,7 +111,7 @@ export default function HorizontalChannelList({
                 height: 200,
                 borderRadius: 16,
                 marginRight: GAP,
-                backgroundColor: "#F3F4F6",
+                backgroundColor: skeletonBg,
                 overflow: "hidden",
                 padding: 16,
               }}
@@ -117,7 +121,7 @@ export default function HorizontalChannelList({
                   width: 48,
                   height: 48,
                   borderRadius: 12,
-                  backgroundColor: "#E5E7EB",
+                  backgroundColor: skeletonBlock,
                   marginBottom: 12,
                 }}
               />
@@ -126,7 +130,7 @@ export default function HorizontalChannelList({
                   height: 14,
                   width: "70%",
                   borderRadius: 6,
-                  backgroundColor: "#E5E7EB",
+                  backgroundColor: skeletonBlock,
                   marginBottom: 8,
                 }}
               />
@@ -135,7 +139,7 @@ export default function HorizontalChannelList({
                   height: 12,
                   width: "50%",
                   borderRadius: 6,
-                  backgroundColor: "#E5E7EB",
+                  backgroundColor: skeletonBlock,
                   marginBottom: "auto",
                 }}
               />
@@ -143,7 +147,7 @@ export default function HorizontalChannelList({
                 style={{
                   height: 36,
                   borderRadius: 10,
-                  backgroundColor: "#E5E7EB",
+                  backgroundColor: skeletonBlock,
                   marginTop: 16,
                 }}
               />
@@ -162,10 +166,10 @@ export default function HorizontalChannelList({
         data={items}
         keyExtractor={(it) => it.id}
         renderItem={({ item }) => (
-          <ChannelCard 
-            item={item} 
-            width={CARD_WIDTH_NARROW} 
-            gap={GAP} 
+          <ChannelCard
+            item={item}
+            width={CARD_WIDTH_NARROW}
+            gap={GAP}
             isMember={item.isMember}
             onJoin={onJoin}
           />

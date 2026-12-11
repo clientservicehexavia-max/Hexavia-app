@@ -214,8 +214,8 @@ const AmountInput = ({
     const displayValue = formatWithCommas(rawValue);
 
     return (
-        <View className="h-12 rounded-2xl border border-gray-200 bg-[#F9FAFB] px-3.5 flex-row items-center">
-            <Text className="font-kumbhBold text-[#6B7280] text-sm mr-1.5">
+        <View className="h-12 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-3.5 flex-row items-center">
+            <Text className="font-kumbhBold text-[#6B7280] dark:text-slate-400 text-sm mr-1.5">
                 ₦
             </Text>
             <CustomTextInput
@@ -924,7 +924,7 @@ export default function ClientInstallments() {
         className?: string;
     }) => (
         <View className={clsx("mb-4", className)}>
-            <Text className="mb-2 text-[13px] text-gray-700 font-kumbh">
+            <Text className="mb-2 text-[13px] text-gray-700 dark:text-slate-200 font-kumbh">
                 {label}
             </Text>
             {children}
@@ -999,7 +999,7 @@ export default function ClientInstallments() {
                     ? ["left", "right", "bottom"]
                     : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             <PlatformAdaptiveHeader
                 title="Installment Payment"
@@ -1010,7 +1010,7 @@ export default function ClientInstallments() {
                         onPress={handleSave}
                         disabled={headerSaveDisabled}
                         className={`w-10 h-10 rounded-full items-center justify-center ios:mr-3 ${
-                            headerSaveDisabled ? "bg-gray-200" : "bg-primary"
+                            headerSaveDisabled ? "bg-gray-200 dark:bg-[#27344E]" : "bg-primary"
                         }`}
                     >
                         {adding || isSaving ? (
@@ -1116,10 +1116,10 @@ export default function ClientInstallments() {
                         return (
                             <View
                                 key={rowKey}
-                                className="mt-3 rounded-[24px] bg-white border border-gray-100 p-4"
+                                className="mt-3 rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-4"
                             >
                                 <View className="flex-row items-center justify-between">
-                                    <Text className="font-kumbhBold text-sm text-[#111827]">
+                                    <Text className="font-kumbhBold text-sm text-[#111827] dark:text-slate-50">
                                         Installment {idx + 1}
                                     </Text>
                                     <View className="flex-row items-center gap-2">
@@ -1128,15 +1128,15 @@ export default function ClientInstallments() {
                                             className={clsx(
                                                 "px-3 py-1 rounded-full border",
                                                 isPaid
-                                                    ? "bg-emerald-50 border-emerald-100"
-                                                    : "bg-amber-50 border-amber-100",
+                                                    ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-100 dark:border-emerald-900/60"
+                                                    : "bg-amber-50 dark:bg-amber-950/50 border-amber-100 dark:border-amber-900/60",
                                             )}
                                         >
                                             <Text
                                                 className={`text-[11px] font-kumbhBold ${
                                                     isPaid
-                                                        ? "text-emerald-700"
-                                                        : "text-amber-700"
+                                                        ? "text-emerald-700 dark:text-emerald-300"
+                                                        : "text-amber-700 dark:text-amber-300"
                                                 }`}
                                             >
                                                 {isPaid ? "Paid" : "Not Paid"}
@@ -1147,7 +1147,7 @@ export default function ClientInstallments() {
                                                 onPress={() =>
                                                     onPrintReceipt(row, idx)
                                                 }
-                                                className="w-9 h-9 rounded-full bg-[#EEF2FF] items-center justify-center"
+                                                className="w-9 h-9 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center"
                                             >
                                                 <Printer
                                                     size={16}
@@ -1163,7 +1163,7 @@ export default function ClientInstallments() {
                                     style={{ gap: 8 }}
                                 >
                                     <View style={{ flex: 1 }}>
-                                        <Text className="mb-1.5 text-xs text-[#6B7280] font-kumbhBold">
+                                        <Text className="mb-1.5 text-xs text-[#6B7280] dark:text-slate-400 font-kumbhBold">
                                             Receivable Amount
                                         </Text>
                                         <AmountInput
@@ -1176,7 +1176,7 @@ export default function ClientInstallments() {
                                     </View>
 
                                     <View>
-                                        <Text className="mb-1.5 text-xs text-[#6B7280] font-kumbhBold">
+                                        <Text className="mb-1.5 text-xs text-[#6B7280] dark:text-slate-400 font-kumbhBold">
                                             Date due
                                         </Text>
                                         <Pressable
@@ -1185,10 +1185,10 @@ export default function ClientInstallments() {
                                                 setDateIdx(idx);
                                                 setPickerDate(parseDueDate(row.due));
                                             }}
-                                            className="h-12 rounded-2xl border border-gray-200 bg-[#F9FAFB] px-3.5 justify-center"
+                                            className="h-12 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-3.5 justify-center"
                                             style={{ minWidth: 112 }}
                                         >
-                                            <Text className="font-kumbh text-[13px] text-[#111827] text-center">
+                                            <Text className="font-kumbh text-[13px] text-[#111827] dark:text-slate-50 text-center">
                                                 {row.due || "DD/MM/YYYY"}
                                             </Text>
                                         </Pressable>
@@ -1198,7 +1198,7 @@ export default function ClientInstallments() {
                                         onPress={() =>
                                             deleteRow(idx, row.paymentId)
                                         }
-                                        className="w-12 h-12 rounded-2xl bg-red-50 items-center justify-center"
+                                        className="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-950/50 items-center justify-center"
                                     >
                                         <Trash2 size={18} color="#B91C1C" />
                                     </Pressable>
@@ -1232,7 +1232,7 @@ export default function ClientInstallments() {
                                     "Generate Receipts",
                                 )
                             }
-                            className="flex-1 h-14 rounded-2xl bg-[#111827] items-center justify-center active:opacity-90"
+                            className="flex-1 h-14 rounded-2xl bg-[#111827] dark:bg-[#1E2949] items-center justify-center active:opacity-90"
                         >
                             <Text className="text-white font-kumbhBold text-center">
                                 Generate Receipts
@@ -1246,12 +1246,12 @@ export default function ClientInstallments() {
                             onPress={openReceivableEditor}
                             disabled={loadingClient}
                             className={clsx(
-                                "flex-1 h-12 rounded-2xl border border-[#4C5FAB] items-center justify-center flex-row active:opacity-90",
+                                "flex-1 h-12 rounded-2xl border border-[#4C5FAB] dark:border-[#93A8FF] items-center justify-center flex-row active:opacity-90",
                                 loadingClient && "opacity-60",
                             )}
                         >
                             <Edit2 size={18} color="#4C5FAB" />
-                            <Text className="ml-2 text-[#4C5FAB] font-kumbhBold text-center">
+                            <Text className="ml-2 text-[#4C5FAB] dark:text-[#93A8FF] font-kumbhBold text-center">
                                 Edit Receivable
                             </Text>
                         </Pressable>
@@ -1260,12 +1260,12 @@ export default function ClientInstallments() {
                             onPress={handleDeleteExternalReceivable}
                             disabled={loadingClient || isSaving}
                             className={clsx(
-                                "flex-1 h-12 rounded-2xl bg-red-50 items-center justify-center flex-row active:opacity-90",
+                                "flex-1 h-12 rounded-2xl bg-red-50 dark:bg-red-950/50 items-center justify-center flex-row active:opacity-90",
                                 (loadingClient || isSaving) && "opacity-60",
                             )}
                         >
                             <Trash2 size={18} color="#DC2626" />
-                            <Text className="ml-2 text-red-600 font-kumbhBold text-center">
+                            <Text className="ml-2 text-red-600 dark:text-red-300 font-kumbhBold text-center">
                                 Delete
                             </Text>
                         </Pressable>

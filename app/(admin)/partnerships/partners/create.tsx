@@ -219,7 +219,7 @@ export default function PartnerFormScreen() {
 
     return (
         <SafeAreaView
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
@@ -232,7 +232,7 @@ export default function PartnerFormScreen() {
                         onPress={handleSubmit}
                         disabled={submitting || loading}
                         className={`w-10 h-10 rounded-full items-center justify-center ios:mr-3 ${
-                            submitting || loading ? "bg-gray-200" : "bg-primary"
+                            submitting || loading ? "bg-gray-200 dark:bg-[#27344E]" : "bg-primary"
                         }`}
                     >
                         {submitting ? (
@@ -289,7 +289,7 @@ export default function PartnerFormScreen() {
                     </Field>
 
                     <Field label="Email">
-                        <View className="h-14 justify-center rounded-2xl border border-gray-200 bg-white px-4">
+                        <View className="h-14 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                             <CustomTextInput
                                 placeholder="Enter email address"
                                 value={form.contactEmail}
@@ -315,7 +315,7 @@ export default function PartnerFormScreen() {
                     </Field>
 
                     <Field label="Alternate Email (Optional)">
-                        <View className="h-14 justify-center rounded-2xl border border-gray-200 bg-white px-4">
+                        <View className="h-14 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                             <CustomTextInput
                                 placeholder="Enter alternate email address"
                                 value={form.alternateContactEmail}
@@ -352,13 +352,13 @@ export default function PartnerFormScreen() {
                         <Pressable
                             disabled={submitting}
                             onPress={() => setBirthdayPickerVisible(true)}
-                            className="h-14 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-white px-4"
+                            className="h-14 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4"
                         >
                             <Text
                                 className={`font-kumbh text-[15px] ${
                                     form.dateOfBirth
-                                        ? "text-[#111827]"
-                                        : "text-[#9CA3AF]"
+                                        ? "text-[#111827] dark:text-slate-50"
+                                        : "text-[#9CA3AF] dark:text-slate-400"
                                 }`}
                             >
                                 {form.dateOfBirth || "Select date of birth"}
@@ -372,7 +372,7 @@ export default function PartnerFormScreen() {
                                 }
                                 className="mt-2 self-start"
                             >
-                                <Text className="text-xs font-kumbhBold text-[#4C5FAB]">
+                                <Text className="text-xs font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                     Clear date
                                 </Text>
                             </Pressable>
@@ -410,14 +410,14 @@ export default function PartnerFormScreen() {
                                         className={`px-3.5 py-2 rounded-full border ${
                                             active
                                                 ? "border-[#4C5FAB] bg-[#4C5FAB]"
-                                                : "border-gray-200 bg-white"
+                                                : "border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                                         }`}
                                     >
                                         <Text
                                             className={`font-kumbhBold text-[13px] ${
                                                 active
                                                     ? "text-white"
-                                                    : "text-[#374151]"
+                                                    : "text-[#374151] dark:text-slate-200"
                                             }`}
                                         >
                                             {t.charAt(0).toUpperCase() +
@@ -442,14 +442,14 @@ export default function PartnerFormScreen() {
                                         className={`flex-1 h-12 rounded-2xl border items-center justify-center ${
                                             active
                                                 ? "border-[#4C5FAB] bg-[#4C5FAB]"
-                                                : "border-gray-200 bg-white"
+                                                : "border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                                         }`}
                                     >
                                         <Text
                                             className={`font-kumbhBold text-[13px] ${
                                                 active
                                                     ? "text-white"
-                                                    : "text-[#374151]"
+                                                    : "text-[#374151] dark:text-slate-200"
                                             }`}
                                         >
                                             {s.charAt(0).toUpperCase() +
@@ -463,7 +463,7 @@ export default function PartnerFormScreen() {
 
                     <Field label="Engagement Tags">
                         <View className="flex-row mb-2.5 gap-2">
-                            <View className="flex-1 h-12 justify-center rounded-2xl border border-gray-200 bg-white px-4">
+                            <View className="flex-1 h-12 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                                 <CustomTextInput
                                     placeholder="Add tags..."
                                     value={tagInput}
@@ -476,14 +476,14 @@ export default function PartnerFormScreen() {
                                 disabled={!tagInput.trim() || submitting}
                                 className={`h-12 px-5 rounded-2xl items-center justify-center ${
                                     !tagInput.trim() || submitting
-                                        ? "bg-gray-200"
+                                        ? "bg-gray-200 dark:bg-[#27344E]"
                                         : "bg-[#4C5FAB]"
                                 }`}
                             >
                                 <Text
                                     className={`font-kumbhBold text-lg ${
                                         !tagInput.trim() || submitting
-                                            ? "text-gray-400"
+                                            ? "text-gray-400 dark:text-slate-400"
                                             : "text-white"
                                     }`}
                                 >
@@ -495,15 +495,15 @@ export default function PartnerFormScreen() {
                             {(form.engagementTags || []).map((tag) => (
                                 <View
                                     key={tag}
-                                    className="bg-[#EEF2FF] rounded-full px-3 py-1.5 flex-row items-center gap-1.5"
+                                    className="bg-[#EEF2FF] dark:bg-[#1E2949] rounded-full px-3 py-1.5 flex-row items-center gap-1.5"
                                 >
-                                    <Text className="text-[#4C5FAB] text-xs font-kumbhBold">
+                                    <Text className="text-[#4C5FAB] dark:text-[#93A8FF] text-xs font-kumbhBold">
                                         {tag}
                                     </Text>
                                     <Pressable
                                         onPress={() => handleRemoveTag(tag)}
                                     >
-                                        <Text className="text-[#4C5FAB] font-kumbhBold">
+                                        <Text className="text-[#4C5FAB] dark:text-[#93A8FF] font-kumbhBold">
                                             ×
                                         </Text>
                                     </Pressable>

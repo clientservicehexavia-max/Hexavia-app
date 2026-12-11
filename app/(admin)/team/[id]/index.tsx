@@ -40,12 +40,17 @@ import {
 } from "@/redux/channels/channels.slice";
 import { fetchChannels } from "@/redux/channels/channels.thunks";
 
+import HeaderOverflowMenu, {
+  type HeaderMenuItem,
+} from "@/components/common/HeaderOverflowMenu";
 import PlatformAdaptiveHeader from "@/components/common/PlatformAdaptiveHeader";
 import { showError } from "@/components/ui/toast";
 import { dialPhone, openEmail, openWhatsApp } from "@/utils/contact";
 import { getRoleChangeTargets } from "@/utils/roles";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 export default function StaffDetails() {
+  const { isDark, colors } = useAppTheme();
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const dispatch = useAppDispatch();
@@ -154,15 +159,58 @@ export default function StaffDetails() {
   const avatarUri = getAvatarUri(user as Record<string, any>);
   const isSuspended = Boolean((user as any).isSuspended);
 
+  const accountMenuItems: HeaderMenuItem[] = [
+    {
+      key: "toggle-suspension",
+      title: isSuspended ? "Unsuspend User" : "Suspend User",
+      sfSymbol: isSuspended ? "person.fill.checkmark" : "person.fill.xmark",
+      icon: isSuspended ? (
+        <UserCheck size={17} color={isDark ? "#34D399" : "#047857"} />
+      ) : (
+        <UserX size={17} color={isDark ? "#FBBF24" : "#B45309"} />
+      ),
+      onPress: () => dispatch(toggleUserSuspension({ userId: user._id })),
+    },
+    {
+      key: "change-role",
+      title: "Change Role",
+      sfSymbol: "shield",
+      icon: <Shield size={17} color={colors.primary} />,
+      onPress: showRoleChangeSheet,
+    },
+    {
+      key: "edit-member",
+      title: "Edit Team Member",
+      sfSymbol: "pencil",
+      icon: <Pencil size={17} color={colors.text} />,
+      onPress: () =>
+        router.push({
+          pathname: "/(admin)/team/[id]/edit",
+          params: { id: user._id },
+        }),
+    },
+    {
+      key: "delete-user",
+      title: deletingUser ? "Deleting user..." : "Delete User",
+      sfSymbol: "trash",
+      destructive: true,
+      icon: <Trash2 size={17} color={isDark ? "#FCA5A5" : "#DC2626"} />,
+      onPress: onDeleteUser,
+    },
+  ];
+
   return (
     <SafeAreaView
       edges={isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]}
-      className="flex-1 bg-[#F5F7FB]"
+      className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
     >
       {/* Header */}
       <PlatformAdaptiveHeader
         title="Member Details"
         backgroundColor="#F5F7FB"
+        headerRight={({ tintColor }) => (
+          <HeaderOverflowMenu items={accountMenuItems} tintColor={tintColor} />
+        )}
       />
 
       <ScrollView
@@ -171,38 +219,38 @@ export default function StaffDetails() {
         showsVerticalScrollIndicator={false}
       >
         {/* Hero Profile Card */}
-        <View className="rounded-[28px] bg-white border border-gray-100 p-5">
+        <View className="rounded-[28px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-5">
           <View className="flex-row items-center">
             <MemberAvatar uri={avatarUri} name={name} />
             <View className="flex-1">
               <Text
-                className="text-[20px] font-kumbhBold text-[#111827]"
+                className="text-[20px] font-kumbhBold text-[#111827] dark:text-slate-50"
                 numberOfLines={1}
               >
                 {name}
               </Text>
               <Text
-                className="text-[13px] font-kumbh text-[#6B7280] mt-0.5"
+                className="text-[13px] font-kumbh text-[#6B7280] dark:text-slate-400 mt-0.5"
                 numberOfLines={1}
               >
                 {user.email ?? "—"}
               </Text>
               <View className="flex-row flex-wrap items-center gap-2 mt-2.5">
-                <View className="px-3 py-1 rounded-full bg-[#EEF2FF]">
-                  <Text className="font-kumbhBold text-[11px] text-primary">
+                <View className="px-3 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949]">
+                  <Text className="font-kumbhBold text-[11px] text-primary dark:text-[#93A8FF]">
                     {formatRole(user.role)}
                   </Text>
                 </View>
                 <View
                   className={`px-3 py-1 rounded-full border ${
                     isSuspended
-                      ? "bg-red-50 border-red-100"
-                      : "bg-emerald-50 border-emerald-100"
+                      ? "bg-red-50 dark:bg-red-950/50 border-red-100 dark:border-red-900/60"
+                      : "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-100 dark:border-emerald-900/60"
                   }`}
                 >
                   <Text
                     className={`font-kumbhBold text-[11px] ${
-                      isSuspended ? "text-red-700" : "text-emerald-700"
+                      isSuspended ? "text-red-700 dark:text-red-300" : "text-emerald-700 dark:text-emerald-300"
                     }`}
                   >
                     {isSuspended ? "Suspended" : "Active"}
@@ -213,14 +261,14 @@ export default function StaffDetails() {
           </View>
 
           {user.email || (user as any).phoneNumber ? (
-            <View className="flex-row flex-wrap gap-2 mt-4 pt-4 border-t border-gray-100">
+            <View className="flex-row flex-wrap gap-2 mt-4 pt-4 border-t border-gray-100 dark:border-[#243049]">
               {user.email ? (
                 <Pressable
                   onPress={() => openEmail(user.email)}
-                  className="flex-1 min-w-[96px] flex-row items-center justify-center gap-1.5 rounded-2xl bg-[#F5F7FB] py-2.5 px-3"
+                  className="flex-1 min-w-[96px] flex-row items-center justify-center gap-1.5 rounded-2xl bg-[#F5F7FB] dark:bg-[#1D263B] py-2.5 px-3"
                 >
-                  <Mail size={15} color="#4C5FAB" />
-                  <Text className="font-kumbhBold text-[12px] text-[#111827]">
+                  <Mail size={15} color={colors.primary} />
+                  <Text className="font-kumbhBold text-[12px] text-[#111827] dark:text-slate-50">
                     Email
                   </Text>
                 </Pressable>
@@ -229,19 +277,19 @@ export default function StaffDetails() {
                 <>
                   <Pressable
                     onPress={() => dialPhone((user as any).phoneNumber)}
-                    className="flex-1 min-w-[96px] flex-row items-center justify-center gap-1.5 rounded-2xl bg-[#F5F7FB] py-2.5 px-3"
+                    className="flex-1 min-w-[96px] flex-row items-center justify-center gap-1.5 rounded-2xl bg-[#F5F7FB] dark:bg-[#1D263B] py-2.5 px-3"
                   >
-                    <PhoneIcon size={15} color="#4C5FAB" />
-                    <Text className="font-kumbhBold text-[12px] text-[#111827]">
+                    <PhoneIcon size={15} color={colors.primary} />
+                    <Text className="font-kumbhBold text-[12px] text-[#111827] dark:text-slate-50">
                       Call
                     </Text>
                   </Pressable>
                   <Pressable
                     onPress={() => openWhatsApp((user as any).phoneNumber)}
-                    className="flex-1 min-w-[96px] flex-row items-center justify-center gap-1.5 rounded-2xl bg-[#F5F7FB] py-2.5 px-3"
+                    className="flex-1 min-w-[96px] flex-row items-center justify-center gap-1.5 rounded-2xl bg-[#F5F7FB] dark:bg-[#1D263B] py-2.5 px-3"
                   >
                     <MessageCircle size={15} color="#10B981" />
-                    <Text className="font-kumbhBold text-[12px] text-[#111827]">
+                    <Text className="font-kumbhBold text-[12px] text-[#111827] dark:text-slate-50">
                       WhatsApp
                     </Text>
                   </Pressable>
@@ -280,10 +328,10 @@ export default function StaffDetails() {
         </Pressable>
 
         {/* Member Information */}
-        <Text className="mt-6 mb-2 px-1 text-xs font-kumbhBold uppercase tracking-wider text-[#6B7280]">
+        <Text className="mt-6 mb-2 px-1 text-xs font-kumbhBold uppercase tracking-wider text-[#6B7280] dark:text-slate-400">
           Profile Information
         </Text>
-        <View className="rounded-[24px] bg-white border border-gray-100 px-4">
+        <View className="rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-4">
           <Row label="Full Name" value={name} withBorder />
           <Row
             label="Email"
@@ -334,85 +382,6 @@ export default function StaffDetails() {
             label="Status"
             value={isSuspended ? "Suspended" : "Active"}
           />
-        </View>
-
-        {/* Actions */}
-        <Text className="mt-6 mb-2 px-1 text-xs font-kumbhBold uppercase tracking-wider text-[#6B7280]">
-          Account Controls
-        </Text>
-        <View className="rounded-[24px] bg-white border border-gray-100 p-3.5 gap-2.5">
-          <Pressable
-            onPress={() => dispatch(toggleUserSuspension({ userId: user._id }))}
-            className={`flex-row items-center justify-between rounded-2xl px-4 py-3.5 border ${
-              isSuspended
-                ? "bg-emerald-50 border-emerald-100"
-                : "bg-amber-50 border-amber-100"
-            }`}
-          >
-            <View className="flex-row items-center gap-3">
-              {isSuspended ? (
-                <UserCheck size={18} color="#047857" />
-              ) : (
-                <UserX size={18} color="#B45309" />
-              )}
-              <Text
-                className={`text-[14px] font-kumbhBold ${
-                  isSuspended ? "text-emerald-800" : "text-amber-800"
-                }`}
-              >
-                {isSuspended ? "Unsuspend User" : "Suspend User"}
-              </Text>
-            </View>
-            <ChevronRight
-              size={16}
-              color={isSuspended ? "#047857" : "#B45309"}
-            />
-          </Pressable>
-
-          <Pressable
-            onPress={showRoleChangeSheet}
-            className="flex-row items-center justify-between bg-[#EEF2FF] rounded-2xl px-4 py-3.5"
-          >
-            <View className="flex-row items-center gap-3">
-              <Shield size={18} color="#4C5FAB" />
-              <Text className="text-[14px] font-kumbhBold text-primary">
-                Change Role
-              </Text>
-            </View>
-            <ChevronRight size={16} color="#4C5FAB" />
-          </Pressable>
-
-          <Pressable
-            onPress={() =>
-              router.push({
-                pathname: "/(admin)/team/[id]/edit",
-                params: { id: user._id },
-              })
-            }
-            className="flex-row items-center justify-between bg-[#F9FAFB] border border-gray-200 rounded-2xl px-4 py-3.5"
-          >
-            <View className="flex-row items-center gap-3">
-              <Pencil size={18} color="#111827" />
-              <Text className="text-[14px] font-kumbhBold text-[#111827]">
-                Edit Team Member
-              </Text>
-            </View>
-            <ChevronRight size={16} color="#6B7280" />
-          </Pressable>
-
-          <Pressable
-            onPress={onDeleteUser}
-            disabled={deletingUser}
-            className="flex-row items-center justify-between bg-red-50 border border-red-100 rounded-2xl px-4 py-3.5"
-          >
-            <View className="flex-row items-center gap-3">
-              <Trash2 size={18} color="#B91C1C" />
-              <Text className="text-[14px] font-kumbhBold text-[#B91C1C]">
-                {deletingUser ? "Deleting user..." : "Delete User"}
-              </Text>
-            </View>
-            <ChevronRight size={16} color="#B91C1C" />
-          </Pressable>
         </View>
       </ScrollView>
 
@@ -470,15 +439,15 @@ function MemberAvatar({ uri, name }: { uri?: string; name: string }) {
       <Image
         source={{ uri }}
         onError={() => setFailed(true)}
-        className="h-20 w-20 rounded-full mr-4 bg-[#EEF2FF]"
+        className="h-20 w-20 rounded-full mr-4 bg-[#EEF2FF] dark:bg-[#1E2949]"
         resizeMode="cover"
       />
     );
   }
 
   return (
-    <View className="h-20 w-20 rounded-full bg-[#EEF2FF] items-center justify-center mr-4">
-      <Text className="font-kumbhBold text-xl text-primary">
+    <View className="h-20 w-20 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mr-4">
+      <Text className="font-kumbhBold text-xl text-primary dark:text-[#93A8FF]">
         {getInitials(name)}
       </Text>
     </View>
@@ -499,11 +468,11 @@ function Row({
   return (
     <View
       className={`flex-row items-center py-3.5 ${
-        withBorder ? "border-b border-gray-100" : ""
+        withBorder ? "border-b border-gray-100 dark:border-[#243049]" : ""
       }`}
     >
       <Text
-        className="text-[13px] text-[#6B7280] font-kumbh w-28"
+        className="text-[13px] text-[#6B7280] dark:text-slate-400 font-kumbh w-28"
         numberOfLines={1}
       >
         {label}
@@ -511,7 +480,7 @@ function Row({
 
       <View className="flex-1 flex-row items-center justify-end min-w-0">
         <Text
-          className="text-[14px] text-[#111827] font-kumbhBold flex-1 text-right"
+          className="text-[14px] text-[#111827] dark:text-slate-50 font-kumbhBold flex-1 text-right"
           numberOfLines={1}
           ellipsizeMode="tail"
         >
@@ -524,7 +493,7 @@ function Row({
               <Pressable
                 key={`${label}-act-${idx}`}
                 onPress={action.onPress}
-                className="w-8 h-8 rounded-full border border-gray-200 bg-[#F9FAFB] items-center justify-center ml-1.5"
+                className="w-8 h-8 rounded-full border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] items-center justify-center ml-1.5"
                 accessibilityLabel={action.label}
                 hitSlop={8}
               >

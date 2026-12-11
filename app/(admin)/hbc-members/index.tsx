@@ -20,6 +20,7 @@ import {
     View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 const PER_PAGE = 20;
 
@@ -38,6 +39,7 @@ function rowMeta(member: HbcMember) {
 }
 
 export default function HbcMembersScreen() {
+    const { colors } = useAppTheme();
     const router = useRouter();
     const role = useAppSelector(
         (s: RootState) => s.auth.user?.role ?? s.user.user?.role,
@@ -154,7 +156,7 @@ export default function HbcMembersScreen() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             <PlatformAdaptiveHeader
                 title="HBC Members"
@@ -163,14 +165,14 @@ export default function HbcMembersScreen() {
 
             {!canAccess ? (
                 <View className="flex-1 items-center justify-center px-6">
-                    <View className="w-full items-center rounded-[24px] border border-gray-100 bg-white p-8">
-                        <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF]">
+                    <View className="w-full items-center rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-8">
+                        <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]">
                             <UsersRound size={22} color="#4C5FAB" />
                         </View>
-                        <Text className="text-center text-base font-kumbhBold text-[#111827]">
+                        <Text className="text-center text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                             Access Restricted
                         </Text>
-                        <Text className="mt-1 text-center text-sm font-kumbh text-[#6B7280]">
+                        <Text className="mt-1 text-center text-sm font-kumbh text-[#6B7280] dark:text-slate-400">
                             You do not have access to this section.
                         </Text>
                     </View>
@@ -178,23 +180,23 @@ export default function HbcMembersScreen() {
             ) : (
                 <>
                     <View className="px-4 pb-2 pt-3">
-                        <View className="h-14 flex-row items-center rounded-2xl border border-gray-200 bg-white px-4">
+                        <View className="h-14 flex-row items-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                             <Search size={18} color="#9CA3AF" />
                             <CustomTextInput
                                 value={query}
                                 onChangeText={setQuery}
                                 placeholder="Search members"
                                 placeholderTextColor="#9CA3AF"
-                                className="ml-2.5 flex-1 font-kumbh text-base text-[#111827]"
+                                className="ml-2.5 flex-1 font-kumbh text-base text-[#111827] dark:text-slate-50"
                                 returnKeyType="search"
                             />
                             {query.length > 0 ? (
                                 <Pressable
                                     onPress={() => setQuery("")}
-                                    className="h-6 w-6 items-center justify-center rounded-full bg-gray-100"
+                                    className="h-6 w-6 items-center justify-center rounded-full bg-gray-100 dark:bg-[#1D263B]"
                                     hitSlop={8}
                                 >
-                                    <X size={13} color="#6B7280" />
+                                    <X size={13} color={colors.iconMuted} />
                                 </Pressable>
                             ) : null}
                         </View>
@@ -203,7 +205,7 @@ export default function HbcMembersScreen() {
                     {loading && members.length === 0 ? (
                         <View className="flex-1 items-center justify-center">
                             <ActivityIndicator color="#4C5FAB" />
-                            <Text className="mt-3 text-sm font-kumbh text-[#6B7280]">
+                            <Text className="mt-3 text-sm font-kumbh text-[#6B7280] dark:text-slate-400">
                                 Loading HBC members...
                             </Text>
                         </View>
@@ -235,7 +237,7 @@ export default function HbcMembersScreen() {
                                             params: { id: item.id },
                                         })
                                     }
-                                    className="mb-3 flex-row items-center rounded-[24px] border border-gray-100 bg-white p-4 active:opacity-90"
+                                    className="mb-3 flex-row items-center rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4 active:opacity-90"
                                 >
                                     {item.avatarUrl ? (
                                         <Image
@@ -243,8 +245,8 @@ export default function HbcMembersScreen() {
                                             className="h-12 w-12 rounded-2xl"
                                         />
                                     ) : (
-                                        <View className="h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF]">
-                                            <Text className="text-sm font-kumbhBold text-[#4C5FAB]">
+                                        <View className="h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]">
+                                            <Text className="text-sm font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                                 {initialsFrom(item.displayName)}
                                             </Text>
                                         </View>
@@ -252,13 +254,13 @@ export default function HbcMembersScreen() {
 
                                     <View className="ml-3.5 flex-1 pr-2">
                                         <Text
-                                            className="text-[15px] font-kumbhBold text-[#111827]"
+                                            className="text-[15px] font-kumbhBold text-[#111827] dark:text-slate-50"
                                             numberOfLines={1}
                                         >
                                             {item.displayName}
                                         </Text>
                                         <Text
-                                            className="mt-0.5 text-xs font-kumbh text-[#6B7280]"
+                                            className="mt-0.5 text-xs font-kumbh text-[#6B7280] dark:text-slate-400"
                                             numberOfLines={2}
                                         >
                                             {rowMeta(item)}
@@ -269,16 +271,16 @@ export default function HbcMembersScreen() {
                                 </Pressable>
                             )}
                             ListEmptyComponent={
-                                <View className="items-center rounded-[24px] border border-gray-100 bg-white px-6 py-10">
-                                    <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF]">
+                                <View className="items-center rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] px-6 py-10">
+                                    <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]">
                                         <UsersRound size={22} color="#4C5FAB" />
                                     </View>
-                                    <Text className="text-base font-kumbhBold text-[#111827]">
+                                    <Text className="text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                                         {debouncedQuery.trim()
                                             ? "No matching members"
                                             : "No HBC members yet"}
                                     </Text>
-                                    <Text className="mt-1 text-center text-sm font-kumbh text-[#6B7280]">
+                                    <Text className="mt-1 text-center text-sm font-kumbh text-[#6B7280] dark:text-slate-400">
                                         {debouncedQuery.trim()
                                             ? "Try a different name, company, or location."
                                             : "Members will appear here once available."}

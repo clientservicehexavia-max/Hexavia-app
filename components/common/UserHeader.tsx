@@ -1,197 +1,185 @@
-import AvatarPlaceholder from "@/components/staff/AvatarPlaceHolder";
+import { useAppTheme } from "@/hooks/useAppTheme";
 import { selectUser } from "@/redux/user/user.slice";
 import { fetchProfile } from "@/redux/user/user.thunks";
 import type { RootState } from "@/store";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
-import { Bell } from "lucide-react-native";
+import { BarChart3, ClipboardList } from "lucide-react-native";
 import React, { useEffect } from "react";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 type Variant = "admin" | "staff" | "client";
 
 function firstNameOf(fullname?: string | null) {
-    if (!fullname) return "User";
-    return fullname.trim().split(/\s+/)[0];
-}
-function prettyRole(role?: string | null) {
-    if (!role) return "Project Member";
-    return role.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  if (!fullname) return "User";
+  return fullname.trim().split(/\s+/)[0];
 }
 
 function timeGreeting() {
-    const hour = new Date().getHours();
-    if (hour < 12) return "Good morning";
-    if (hour < 18) return "Good afternoon";
-    return "Good evening";
-}
-
-function prettyVariant(variant: Variant) {
-    if (variant === "admin") return "Admin";
-    if (variant === "staff") return "Staff";
-    return "Client";
+  const hour = new Date().getHours();
+  if (hour < 12) return "Good morning";
+  if (hour < 18) return "Good afternoon";
+  return "Good evening";
 }
 
 type BaseProps = {
-    /** Optional explicit title line above greeting (rarely needed) */
-    title?: string;
-    /** Small badge/pill under greeting (e.g., "Admin", "Finance Team") */
-    subtitleBadge?: string;
-    /** Icon to render on the right (e.g., <Bell .../>) */
-    rightIcon?: React.ReactNode;
-    /** Called when right icon is pressed */
-    onRightPress?: () => void;
-    /** Override avatar press route; otherwise we infer from variant */
-    onAvatarPress?: () => void;
-    /** Add extra content on the right (beside rightIcon), e.g. a filter button */
-    rightExtra?: React.ReactNode;
-    /** Layout className overrides if needed */
-    containerClassName?: string;
+  /** Optional explicit title line above greeting */
+  title?: string;
+  /** Small badge/pill label (e.g., "Admin", "Clientservice") */
+  subtitleBadge?: string;
+  /** Hide the default right action icon button */
+  hideRightIcon?: boolean;
+  /** Icon to render on the right */
+  rightIcon?: React.ReactNode;
+  /** Called when right icon is pressed */
+  onRightPress?: () => void;
+  /** Called when avatar is pressed (defaults to role profile screen) */
+  onAvatarPress?: () => void;
+  /** Add extra content on the right (beside rightIcon), e.g. a filter button */
+  rightExtra?: React.ReactNode;
+  /** Layout className overrides if needed */
+  containerClassName?: string;
 };
 
 type VariantProps = BaseProps & {
-    variant: Variant;
+  variant: Variant;
 };
 
-function routesFor(variant: Variant) {
-    switch (variant) {
-        case "staff":
-            return {
-                profile: "/(staff)/(tabs)/profile",
-                notifications: "/(staff)/notifications",
-            };
-        case "client":
-            return {
-                profile: "/(client)/(tabs)/profile",
-                notifications: "/(client)/notifications",
-            };
-        default:
-            return {
-                profile: "/(admin)/(tabs)/profile",
-                notifications: "/(admin)/notifications",
-            };
-    }
-}
-
 function UserHeaderCore({
-    variant,
-    title,
-    subtitleBadge,
-    rightIcon,
-    onRightPress,
-    onAvatarPress,
-    rightExtra,
-    containerClassName,
+  variant,
+  title,
+  subtitleBadge,
+  rightIcon,
+  onRightPress,
+  rightExtra,
+  hideRightIcon = false,
+  containerClassName,
 }: VariantProps) {
-    const dispatch = useAppDispatch();
-    const router = useRouter();
-    const user = useAppSelector(selectUser);
-    const { phase } = useAppSelector((s: RootState) => s.auth);
+  const dispatch = useAppDispatch();
+  const router = useRouter();
+  const user = useAppSelector(selectUser);
+  const { phase } = useAppSelector((s: RootState) => s.auth);
+  const { colors } = useAppTheme();
 
-    useEffect(() => {
-        // Safe to dispatch on mount to keep profile fresh (cached server-side / reducer)
-        dispatch(fetchProfile());
-    }, [dispatch]);
+  useEffect(() => {
+    // Safe to dispatch on mount to keep profile fresh (cached server-side / reducer)
+    dispatch(fetchProfile());
+  }, [dispatch]);
 
-    const loadingProfile = phase === "loading" || !user;
+  const loadingProfile = phase === "loading" || !user;
 
-    if (loadingProfile) {
-        return (
-            <View className={`pt-5 pb-3 ${containerClassName ?? ""}`}>
-                <View className="flex-row items-center px-1">
-                    <View className="mr-3 h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
-                        <ActivityIndicator size="small" color="#4C5FAB" />
-                    </View>
-                    <Text className="font-kumbh text-sm text-gray-500">
-                        Loading profile...
-                    </Text>
-                </View>
-            </View>
-        );
-    }
-
-    const greetingName = firstNameOf(user?.fullname);
-    const computedRoleText = prettyRole(user?.role || undefined);
-    const variantText = prettyVariant(variant);
-
-    const { profile, notifications } = routesFor(variant);
-
-    const handleAvatarPress = () => {
-        if (onAvatarPress) return onAvatarPress();
-        router.push(profile as any);
-    };
-
-    const handleRightPress = () => {
-        if (onRightPress) return onRightPress();
-        router.push(notifications as any);
-    };
-
+  if (loadingProfile) {
     return (
-        <View className={`pt-0 pb-3 ${containerClassName ?? ""}`}>
-            <View className="flex-row items-center justify-between">
-                <Pressable onPress={handleAvatarPress}>
-                    <View className="rounded-2xl">
-                        <AvatarPlaceholder avatar={user?.profilePicture} />
-                    </View>
-                </Pressable>
-
-                <View className="flex-row items-center gap-2">
-                    {rightExtra}
-                    <Pressable
-                        onPress={handleRightPress}
-                        className="h-12 w-12 items-center justify-center rounded-2xl border border-primary/20 bg-white"
-                    >
-                        {rightIcon ?? (
-                            <Ionicons
-                                name="notifications-outline"
-                                size={18}
-                                color="#4C5FAB"
-                            />
-                        )}
-                    </Pressable>
-                </View>
-            </View>
-
-            <View className="mt-3">
-                {title ? (
-                    <Text className="mb-1 font-kumbhBold text-[10px] uppercase tracking-[2px] text-gray-500">
-                        {title}
-                    </Text>
-                ) : null}
-
-                <Text className="font-kumbhBold text-[20px] leading-7 text-[#111827]">
-                    {greetingName ? `Hi, ${greetingName}!` : "Hi there!"}
-                </Text>
-                <Text className="mt-0.5 font-kumbh text-xs text-gray-500 uppercase">
-                    {timeGreeting()}
-                </Text>
-
-                {/* {subtitleBadge || computedRoleText ? (
-                    <View className="mt-2 flex-row items-center">
-                        <View className="self-start rounded-full bg-primary px-3 py-1">
-                            <Text className="font-kumbhBold text-[11px] text-white">
-                                {subtitleBadge ?? computedRoleText}
-                            </Text>
-                        </View>
-                    </View>
-                ) : null} */}
-            </View>
-
-            <View className="mt-1 h-px bg-gray-100" />
+      <View className={`pt-2 pb-4 ${containerClassName ?? ""}`}>
+        <View className="flex-row items-center justify-between px-0.5 py-1">
+          <View className="flex-1 mr-3 gap-2">
+            <View className="h-5 w-40 rounded-full bg-gray-200/80 dark:bg-[#1D263B]" />
+            <View className="h-3 w-28 rounded-full bg-gray-200/80 dark:bg-[#1D263B]" />
+          </View>
+          {!hideRightIcon ? (
+            <View className="h-11 w-11 rounded-2xl bg-white dark:bg-[#151D30] border border-gray-200/80 dark:border-[#243049]" />
+          ) : null}
         </View>
+      </View>
     );
+  }
+
+  const greetingName = firstNameOf(user?.fullname);
+  const todayLabel = new Date().toLocaleDateString(undefined, {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  });
+
+  const handleRightPress = () => {
+    if (onRightPress) return onRightPress();
+    if (variant === "admin") {
+      router.push("/(admin)/report" as any);
+    } else if (variant === "staff") {
+      router.push("/(staff)/(tabs)/tasks" as any);
+    } else {
+      router.push("/(client)/(tabs)/tasks" as any);
+    }
+  };
+
+  const defaultRightIcon =
+    variant === "admin" ? (
+      <BarChart3 size={19} color={colors.primary} />
+    ) : (
+      <ClipboardList size={19} color={colors.primary} />
+    );
+
+  const rightAccessibilityLabel =
+    variant === "admin" ? "Open reports" : "Open tasks";
+
+  return (
+    <View className={`pt-2 pb-4 ${containerClassName ?? ""}`}>
+      <View className="flex-row items-center justify-between px-0.5 py-1">
+        <View className="flex-1 mr-3">
+          <View className="flex-row items-center gap-2">
+            <Text
+              className="font-kumbhBold text-[20px] leading-6 text-[#111827] dark:text-slate-50"
+              numberOfLines={1}
+            >
+              {greetingName ? `Hi, ${greetingName}` : "Hi there"}
+            </Text>
+
+            {subtitleBadge ? (
+              <View className="rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] border border-[#E0E7FF] dark:border-[#334375] px-2.5 py-0.5">
+                <Text className="font-kumbhBold text-[10px] text-[#4C5FAB] dark:text-[#93A8FF]">
+                  {subtitleBadge}
+                </Text>
+              </View>
+            ) : null}
+          </View>
+
+          {title ? (
+            <Text
+              className="mt-0.5 font-kumbhBold text-[10px] uppercase tracking-[1.6px] text-[#6B7280] dark:text-slate-400"
+              numberOfLines={1}
+            >
+              {title}
+            </Text>
+          ) : (
+            <Text
+              className="mt-0.5 font-kumbh text-[12px] text-[#6B7280] dark:text-slate-400"
+              numberOfLines={1}
+            >
+              {timeGreeting()} • {todayLabel}
+            </Text>
+          )}
+        </View>
+
+        {rightExtra || !hideRightIcon ? (
+          <View className="flex-row items-center" style={{ gap: 8 }}>
+            {rightExtra}
+            {!hideRightIcon ? (
+              <Pressable
+                onPress={handleRightPress}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel={rightAccessibilityLabel}
+                className="h-11 w-11 items-center justify-center rounded-2xl bg-white dark:bg-[#151D30] border border-gray-200/80 dark:border-[#243049] active:opacity-80"
+              >
+                {rightIcon ?? defaultRightIcon}
+              </Pressable>
+            ) : null}
+          </View>
+        ) : null}
+      </View>
+    </View>
+  );
 }
 
 /** Public wrappers that keep your current API tidy */
 export function AdminHeader(props: Omit<VariantProps, "variant">) {
-    return <UserHeaderCore variant="admin" {...props} />;
+  return <UserHeaderCore variant="admin" {...props} />;
 }
 export function StaffHeader(props: Omit<VariantProps, "variant">) {
-    return <UserHeaderCore variant="staff" {...props} />;
+  return <UserHeaderCore variant="staff" hideRightIcon {...props} />;
 }
 export function ClientHeader(props: Omit<VariantProps, "variant">) {
-    return <UserHeaderCore variant="client" {...props} />;
+  return <UserHeaderCore variant="client" {...props} />;
 }
 
 export default UserHeaderCore;

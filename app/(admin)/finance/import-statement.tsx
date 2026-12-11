@@ -50,6 +50,7 @@ import type {
   StatementSummary,
   StatementTransaction,
 } from "@/redux/finance/finance.types";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 const NGN = (n: number) =>
   new Intl.NumberFormat("en-NG", {
@@ -103,6 +104,7 @@ type FilterTab = "all" | "receivables" | "expenses" | "duplicates" | "excluded";
 export type ImportScope = "both" | "expenses" | "receivables";
 
 export default function ImportStatementScreen() {
+  const { colors } = useAppTheme();
   const router = useRouter();
   const dispatch = useAppDispatch();
   const isIOS = Platform.OS === "ios";
@@ -448,7 +450,7 @@ export default function ImportStatementScreen() {
 
   return (
     <SafeAreaView
-      className="flex-1 bg-[#F5F7FB]"
+      className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
       edges={isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]}
     >
       <PlatformAdaptiveHeader
@@ -486,7 +488,7 @@ export default function ImportStatementScreen() {
                 <Pressable
                   onPress={() => setShowScopeMenu(true)}
                   hitSlop={8}
-                  className="h-9 w-9 rounded-full bg-white border border-gray-200 items-center justify-center"
+                  className="h-9 w-9 rounded-full bg-white dark:bg-[#151D30] border border-gray-200 dark:border-[#27344E] items-center justify-center"
                 >
                   {importScope === "both" ? (
                     <ArrowUpDown size={17} color="#4C5FAB" />
@@ -508,11 +510,11 @@ export default function ImportStatementScreen() {
           showsVerticalScrollIndicator={false}
         >
           {/* Header info */}
-          <View className="mb-4 rounded-[24px] bg-white border border-gray-100 p-4">
-            <Text className="text-[18px] font-kumbhBold text-[#111827] mb-1">
+          <View className="mb-4 rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-4">
+            <Text className="text-[18px] font-kumbhBold text-[#111827] dark:text-slate-50 mb-1">
               Upload Bank Statement
             </Text>
-            <Text className="text-[13px] font-kumbh text-[#6B7280] leading-5">
+            <Text className="text-[13px] font-kumbh text-[#6B7280] dark:text-slate-400 leading-5">
               Upload your official bank statement PDF. Credits are classified as
               Receivables, and debits as Expenses.
             </Text>
@@ -524,49 +526,49 @@ export default function ImportStatementScreen() {
             className={clsx(
               "rounded-[28px] border-2 border-dashed p-8 items-center justify-center mb-5",
               selectedFile
-                ? "border-[#4C5FAB] bg-[#EEF2FF]/60"
-                : "border-gray-200 bg-white",
+                ? "border-[#4C5FAB] dark:border-[#93A8FF] bg-[#EEF2FF]/60"
+                : "border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]",
             )}
           >
             <View
               className={clsx(
                 "w-16 h-16 rounded-2xl items-center justify-center mb-4",
-                selectedFile ? "bg-[#EEF2FF]" : "bg-[#F5F7FB]",
+                selectedFile ? "bg-[#EEF2FF] dark:bg-[#1E2949]" : "bg-[#F5F7FB] dark:bg-[#1D263B]",
               )}
             >
               {selectedFile ? (
                 <FileText size={30} color="#4C5FAB" />
               ) : (
-                <FileUp size={30} color="#6B7280" />
+                <FileUp size={30} color={colors.iconMuted} />
               )}
             </View>
 
             {selectedFile ? (
               <View className="items-center">
                 <Text
-                  className="text-base font-kumbhBold text-[#111827] text-center mb-1"
+                  className="text-base font-kumbhBold text-[#111827] dark:text-slate-50 text-center mb-1"
                   numberOfLines={1}
                 >
                   {selectedFile.name}
                 </Text>
-                <Text className="text-xs font-kumbh text-[#6B7280] mb-3">
+                <Text className="text-xs font-kumbh text-[#6B7280] dark:text-slate-400 mb-3">
                   {selectedFile.size
                     ? `${(selectedFile.size / (1024 * 1024)).toFixed(2)} MB • Ready`
                     : "Ready for processing"}
                 </Text>
-                <View className="flex-row items-center gap-1.5 bg-[#EEF2FF] px-3.5 py-1.5 rounded-full">
+                <View className="flex-row items-center gap-1.5 bg-[#EEF2FF] dark:bg-[#1E2949] px-3.5 py-1.5 rounded-full">
                   <Check size={14} color="#4C5FAB" />
-                  <Text className="text-xs font-kumbhBold text-[#4C5FAB]">
+                  <Text className="text-xs font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                     Tap to change file
                   </Text>
                 </View>
               </View>
             ) : (
               <View className="items-center">
-                <Text className="text-base font-kumbhBold text-[#111827] mb-1">
+                <Text className="text-base font-kumbhBold text-[#111827] dark:text-slate-50 mb-1">
                   Select Statement PDF
                 </Text>
-                <Text className="text-xs font-kumbh text-[#6B7280] text-center mb-4">
+                <Text className="text-xs font-kumbh text-[#6B7280] dark:text-slate-400 text-center mb-4">
                   Supports multi-page bank statements (up to 50MB)
                 </Text>
                 <View className="bg-[#4C5FAB] px-5 py-2.5 rounded-full flex-row items-center gap-2">
@@ -585,7 +587,7 @@ export default function ImportStatementScreen() {
             disabled={!selectedFile}
             className={clsx(
               "h-14 rounded-2xl items-center justify-center flex-row gap-2 mb-6",
-              selectedFile ? "bg-[#4C5FAB] active:opacity-90" : "bg-gray-200",
+              selectedFile ? "bg-[#4C5FAB] active:opacity-90" : "bg-gray-200 dark:bg-[#27344E]",
             )}
           >
             <FileSpreadsheet
@@ -595,7 +597,7 @@ export default function ImportStatementScreen() {
             <Text
               className={clsx(
                 "font-kumbhBold text-[15px]",
-                selectedFile ? "text-white" : "text-gray-400",
+                selectedFile ? "text-white" : "text-gray-400 dark:text-slate-400",
               )}
             >
               Process Bank Statement
@@ -607,33 +609,33 @@ export default function ImportStatementScreen() {
       {/* ───────── STEP 2: PROCESSING VIEW ───────── */}
       {step === "processing" && (
         <View className="flex-1 items-center justify-center px-6">
-          <View className="w-20 h-20 rounded-2xl bg-[#EEF2FF] items-center justify-center mb-6">
+          <View className="w-20 h-20 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mb-6">
             <ActivityIndicator size="large" color="#4C5FAB" />
           </View>
-          <Text className="text-xl font-kumbhBold text-[#111827] text-center mb-2">
+          <Text className="text-xl font-kumbhBold text-[#111827] dark:text-slate-50 text-center mb-2">
             Extracting Transactions…
           </Text>
-          <Text className="text-sm font-kumbh text-[#6B7280] text-center mb-8">
+          <Text className="text-sm font-kumbh text-[#6B7280] dark:text-slate-400 text-center mb-8">
             Reading PDF pages, categorizing credits into receivables, debits
             into expenses, and checking for duplicates.
           </Text>
 
-          <View className="w-full bg-white rounded-[28px] p-5 border border-gray-100">
-            <View className="flex-row items-center gap-3 py-2.5 border-b border-gray-100">
+          <View className="w-full bg-white dark:bg-[#151D30] rounded-[28px] p-5 border border-gray-100 dark:border-[#243049]">
+            <View className="flex-row items-center gap-3 py-2.5 border-b border-gray-100 dark:border-[#243049]">
               <CheckCircle2 size={18} color="#059669" />
-              <Text className="text-[13px] font-kumbh text-[#374151]">
+              <Text className="text-[13px] font-kumbh text-[#374151] dark:text-slate-200">
                 Validating document structure
               </Text>
             </View>
-            <View className="flex-row items-center gap-3 py-2.5 border-b border-gray-100">
+            <View className="flex-row items-center gap-3 py-2.5 border-b border-gray-100 dark:border-[#243049]">
               <ActivityIndicator size="small" color="#4C5FAB" />
-              <Text className="text-[13px] font-kumbhBold text-[#4C5FAB]">
+              <Text className="text-[13px] font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                 Parsing transaction table & narrations
               </Text>
             </View>
             <View className="flex-row items-center gap-3 py-2.5">
-              <View className="w-4 h-4 rounded-full border-2 border-gray-300" />
-              <Text className="text-[13px] font-kumbh text-[#9CA3AF]">
+              <View className="w-4 h-4 rounded-full border-2 border-gray-300 dark:border-[#334155]" />
+              <Text className="text-[13px] font-kumbh text-[#9CA3AF] dark:text-slate-400">
                 Checking against existing database records
               </Text>
             </View>
@@ -645,23 +647,23 @@ export default function ImportStatementScreen() {
       {step === "review" && (
         <View className="flex-1">
           {/* Statement Overview Header Card */}
-          <View className="px-4 pt-3 pb-3 bg-white border-b border-gray-100">
+          <View className="px-4 pt-3 pb-3 bg-white dark:bg-[#151D30] border-b border-gray-100 dark:border-[#243049]">
             {statementInfo && (
               <View className="flex-row items-center justify-between mb-2.5">
                 <View className="flex-1 pr-2">
-                  <Text className="text-[11px] font-kumbhBold text-[#4C5FAB] uppercase tracking-wider">
+                  <Text className="text-[11px] font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF] uppercase tracking-wider">
                     {statementInfo.bankName || "Moniepoint MFB"}
                   </Text>
                   <Text
-                    className="text-[15px] font-kumbhBold text-[#111827]"
+                    className="text-[15px] font-kumbhBold text-[#111827] dark:text-slate-50"
                     numberOfLines={1}
                   >
                     {statementInfo.accountName || "Hexavia Consulting Limited"}
                   </Text>
                 </View>
                 {statementInfo.accountNumber ? (
-                  <View className="bg-[#EEF2FF] px-3 py-1 rounded-full">
-                    <Text className="text-xs font-kumbhBold text-[#4C5FAB]">
+                  <View className="bg-[#EEF2FF] dark:bg-[#1E2949] px-3 py-1 rounded-full">
+                    <Text className="text-xs font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                       #{statementInfo.accountNumber}
                     </Text>
                   </View>
@@ -676,17 +678,17 @@ export default function ImportStatementScreen() {
               className="flex-row mt-1"
               contentContainerClassName="gap-2"
             >
-              <View className="bg-emerald-50 border border-emerald-100 px-3.5 py-2 rounded-2xl">
-                <Text className="text-[10px] font-kumbhBold text-emerald-700 uppercase">
+              <View className="bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-100 dark:border-emerald-900/60 px-3.5 py-2 rounded-2xl">
+                <Text className="text-[10px] font-kumbhBold text-emerald-700 dark:text-emerald-300 uppercase">
                   Receivables ({metrics.receivablesCount})
                 </Text>
-                <Text className="text-sm font-kumbhBold text-emerald-800">
+                <Text className="text-sm font-kumbhBold text-emerald-800 dark:text-emerald-300">
                   {NGN(metrics.totalRecAmount)}
                 </Text>
               </View>
 
-              <View className="bg-rose-50 border border-rose-100 px-3.5 py-2 rounded-2xl">
-                <Text className="text-[10px] font-kumbhBold text-rose-700 uppercase">
+              <View className="bg-rose-50 dark:bg-rose-950/50 border border-rose-100 dark:border-rose-900/60 px-3.5 py-2 rounded-2xl">
+                <Text className="text-[10px] font-kumbhBold text-rose-700 dark:text-rose-300 uppercase">
                   Expenses ({metrics.expensesCount})
                 </Text>
                 <Text className="text-sm font-kumbhBold text-rose-800">
@@ -695,21 +697,21 @@ export default function ImportStatementScreen() {
               </View>
 
               {metrics.duplicatesCount > 0 && (
-                <View className="bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-2xl">
-                  <Text className="text-[10px] font-kumbhBold text-amber-700 uppercase">
+                <View className="bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 px-3.5 py-2 rounded-2xl">
+                  <Text className="text-[10px] font-kumbhBold text-amber-700 dark:text-amber-300 uppercase">
                     Duplicates ({metrics.duplicatesCount})
                   </Text>
-                  <Text className="text-xs font-kumbh text-amber-800">
+                  <Text className="text-xs font-kumbh text-amber-800 dark:text-amber-300">
                     Flagged & Excluded
                   </Text>
                 </View>
               )}
 
-              <View className="bg-[#F5F7FB] border border-gray-200 px-3.5 py-2 rounded-2xl">
-                <Text className="text-[10px] font-kumbhBold text-[#6B7280] uppercase">
+              <View className="bg-[#F5F7FB] dark:bg-[#1D263B] border border-gray-200 dark:border-[#27344E] px-3.5 py-2 rounded-2xl">
+                <Text className="text-[10px] font-kumbhBold text-[#6B7280] dark:text-slate-400 uppercase">
                   Excluded ({metrics.excludedCount})
                 </Text>
-                <Text className="text-xs font-kumbh text-[#6B7280]">
+                <Text className="text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                   Will not import
                 </Text>
               </View>
@@ -717,7 +719,7 @@ export default function ImportStatementScreen() {
 
             {/* Search and Filter Row */}
             <View className="mt-3 flex-row items-center gap-2">
-              <View className="flex-1 h-11 bg-[#F5F7FB] rounded-2xl px-3.5 flex-row items-center border border-gray-200">
+              <View className="flex-1 h-11 bg-[#F5F7FB] dark:bg-[#1D263B] rounded-2xl px-3.5 flex-row items-center border border-gray-200 dark:border-[#27344E]">
                 <Search size={15} color="#9CA3AF" />
                 <CustomTextInput
                   placeholder="Search extracted transactions…"
@@ -735,9 +737,9 @@ export default function ImportStatementScreen() {
               {metrics.duplicatesCount > 0 && (
                 <Pressable
                   onPress={handleExcludeAllDuplicates}
-                  className="bg-amber-100 px-3 py-2.5 rounded-2xl border border-amber-200"
+                  className="bg-amber-100 dark:bg-amber-900/50 px-3 py-2.5 rounded-2xl border border-amber-200 dark:border-amber-800/70"
                 >
-                  <Text className="text-xs font-kumbhBold text-amber-800">
+                  <Text className="text-xs font-kumbhBold text-amber-800 dark:text-amber-300">
                     Skip Dupes
                   </Text>
                 </Pressable>
@@ -746,9 +748,9 @@ export default function ImportStatementScreen() {
               {metrics.excludedCount > 0 && (
                 <Pressable
                   onPress={handleIncludeAll}
-                  className="bg-[#F5F7FB] px-3 py-2.5 rounded-2xl border border-gray-200"
+                  className="bg-[#F5F7FB] dark:bg-[#1D263B] px-3 py-2.5 rounded-2xl border border-gray-200 dark:border-[#27344E]"
                 >
-                  <Text className="text-xs font-kumbhBold text-[#374151]">
+                  <Text className="text-xs font-kumbhBold text-[#374151] dark:text-slate-200">
                     Include All
                   </Text>
                 </Pressable>
@@ -787,13 +789,13 @@ export default function ImportStatementScreen() {
                       "px-3.5 py-1.5 rounded-full border",
                       active
                         ? "bg-[#4C5FAB] border-[#4C5FAB]"
-                        : "bg-[#F5F7FB] border-gray-200",
+                        : "bg-[#F5F7FB] dark:bg-[#1D263B] border-gray-200 dark:border-[#27344E]",
                     )}
                   >
                     <Text
                       className={clsx(
                         "text-xs font-kumbhBold",
-                        active ? "text-white" : "text-[#4B5563]",
+                        active ? "text-white" : "text-[#4B5563] dark:text-slate-300",
                       )}
                     >
                       {label}
@@ -811,9 +813,9 @@ export default function ImportStatementScreen() {
             contentContainerStyle={{ padding: 16, paddingBottom: 120 }}
             showsVerticalScrollIndicator={false}
             ListEmptyComponent={
-              <View className="mt-4 rounded-[28px] bg-white border border-gray-100 px-6 py-12 items-center">
+              <View className="mt-4 rounded-[28px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-6 py-12 items-center">
                 <FileText size={32} color="#9CA3AF" />
-                <Text className="mt-3 text-sm font-kumbhBold text-[#6B7280]">
+                <Text className="mt-3 text-sm font-kumbhBold text-[#6B7280] dark:text-slate-400">
                   No transactions match your filter
                 </Text>
               </View>
@@ -826,12 +828,12 @@ export default function ImportStatementScreen() {
               return (
                 <View
                   className={clsx(
-                    "bg-white rounded-[22px] p-4 mb-3 border",
+                    "bg-white dark:bg-[#151D30] rounded-[22px] p-4 mb-3 border",
                     item.excluded || isOutOfScope
-                      ? "border-gray-200 opacity-60 bg-gray-50"
+                      ? "border-gray-200 dark:border-[#27344E] opacity-60 bg-gray-50 dark:bg-[#1D263B]"
                       : item.isDuplicate
                         ? "border-amber-300 bg-amber-50/20"
-                        : "border-gray-100",
+                        : "border-gray-100 dark:border-[#243049]",
                   )}
                 >
                   {/* Top Row: Type Badge + Switcher + Exclude Checkbox */}
@@ -842,7 +844,7 @@ export default function ImportStatementScreen() {
                         onPress={() => handleToggleType(item.tempId)}
                         className={clsx(
                           "flex-row items-center gap-1 px-2.5 py-1 rounded-full",
-                          isRec ? "bg-emerald-100" : "bg-rose-100",
+                          isRec ? "bg-emerald-100 dark:bg-emerald-900/50" : "bg-rose-100 dark:bg-rose-900/50",
                         )}
                       >
                         {isRec ? (
@@ -853,20 +855,20 @@ export default function ImportStatementScreen() {
                         <Text
                           className={clsx(
                             "text-xs font-kumbhBold",
-                            isRec ? "text-emerald-800" : "text-rose-800",
+                            isRec ? "text-emerald-800 dark:text-emerald-300" : "text-rose-800",
                           )}
                         >
                           {isRec ? "Receivable" : "Expense"}
                         </Text>
-                        <Text className="text-[10px] text-gray-400 font-kumbh ml-0.5">
+                        <Text className="text-[10px] text-gray-400 dark:text-slate-400 font-kumbh ml-0.5">
                           (switch)
                         </Text>
                       </Pressable>
 
                       {/* Out of scope badge */}
                       {isOutOfScope && !item.excluded && (
-                        <View className="bg-gray-100 border border-gray-200 px-2 py-0.5 rounded-md">
-                          <Text className="text-[10px] font-kumbhBold text-gray-500">
+                        <View className="bg-gray-100 dark:bg-[#1D263B] border border-gray-200 dark:border-[#27344E] px-2 py-0.5 rounded-md">
+                          <Text className="text-[10px] font-kumbhBold text-gray-500 dark:text-slate-400">
                             Skipped by scope
                           </Text>
                         </View>
@@ -874,8 +876,8 @@ export default function ImportStatementScreen() {
 
                       {/* Source badge for receivables */}
                       {isRec && item.source && (
-                        <View className="bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-md">
-                          <Text className="text-[11px] font-kumbhBold text-indigo-700">
+                        <View className="bg-indigo-50 dark:bg-[#1E2949] border border-indigo-100 dark:border-[#334375] px-2 py-0.5 rounded-md">
+                          <Text className="text-[11px] font-kumbhBold text-indigo-700 dark:text-indigo-300">
                             {item.source}
                           </Text>
                         </View>
@@ -889,16 +891,16 @@ export default function ImportStatementScreen() {
                         className={clsx(
                           "px-2.5 py-1 rounded-lg border",
                           item.excluded
-                            ? "bg-gray-200 border-gray-300"
-                            : "bg-emerald-50 border-emerald-300",
+                            ? "bg-gray-200 dark:bg-[#27344E] border-gray-300 dark:border-[#334155]"
+                            : "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300",
                         )}
                       >
                         <Text
                           className={clsx(
                             "text-xs font-kumbhBold",
                             item.excluded
-                              ? "text-gray-600"
-                              : "text-emerald-700",
+                              ? "text-gray-600 dark:text-slate-300"
+                              : "text-emerald-700 dark:text-emerald-300",
                           )}
                         >
                           {item.excluded ? "+ Include" : "✓ Included"}
@@ -907,9 +909,9 @@ export default function ImportStatementScreen() {
 
                       <Pressable
                         onPress={() => handleDeleteTxn(item.tempId)}
-                        className="w-7 h-7 rounded-lg items-center justify-center bg-gray-100 active:bg-rose-100"
+                        className="w-7 h-7 rounded-lg items-center justify-center bg-gray-100 dark:bg-[#1D263B] active:bg-rose-100"
                       >
-                        <Trash2 size={13} color="#6B7280" />
+                        <Trash2 size={13} color={colors.iconMuted} />
                       </Pressable>
                     </View>
                   </View>
@@ -918,7 +920,7 @@ export default function ImportStatementScreen() {
                   {item.isDuplicate && (
                     <View className="bg-amber-100/70 border border-amber-300 rounded-xl px-2.5 py-1.5 flex-row items-center gap-1.5 mb-2">
                       <AlertTriangle size={13} color="#B45309" />
-                      <Text className="text-xs font-kumbhBold text-amber-900 flex-1">
+                      <Text className="text-xs font-kumbhBold text-amber-900 dark:text-amber-200 flex-1">
                         {item.duplicateReason || "Potential duplicate detected"}
                       </Text>
                     </View>
@@ -929,16 +931,16 @@ export default function ImportStatementScreen() {
                     <Text
                       className={clsx(
                         "text-lg font-kumbhBold",
-                        isRec ? "text-emerald-700" : "text-[#111827]",
-                        item.excluded && "line-through text-gray-400",
+                        isRec ? "text-emerald-700 dark:text-emerald-300" : "text-[#111827] dark:text-slate-50",
+                        item.excluded && "line-through text-gray-400 dark:text-slate-400",
                       )}
                     >
                       {NGN(item.amount)}
                     </Text>
 
-                    <View className="flex-row items-center gap-1 text-gray-500">
-                      <Calendar size={12} color="#6B7280" />
-                      <Text className="text-xs font-kumbh text-gray-500">
+                    <View className="flex-row items-center gap-1 text-gray-500 dark:text-slate-400">
+                      <Calendar size={12} color={colors.iconMuted} />
+                      <Text className="text-xs font-kumbh text-gray-500 dark:text-slate-400">
                         {formatDisplayDate(item.date)}
                       </Text>
                     </View>
@@ -947,8 +949,8 @@ export default function ImportStatementScreen() {
                   {/* Narration */}
                   <Text
                     className={clsx(
-                      "text-xs font-kumbh text-gray-700 mb-2",
-                      item.excluded && "text-gray-400",
+                      "text-xs font-kumbh text-gray-700 dark:text-slate-200 mb-2",
+                      item.excluded && "text-gray-400 dark:text-slate-400",
                     )}
                     numberOfLines={2}
                   >
@@ -957,21 +959,21 @@ export default function ImportStatementScreen() {
 
                   {/* Receivable Details: Client, Company */}
                   {isRec && (
-                    <View className="bg-gray-50 rounded-xl p-2.5 mb-2 border border-gray-100">
+                    <View className="bg-gray-50 dark:bg-[#1D263B] rounded-xl p-2.5 mb-2 border border-gray-100 dark:border-[#243049]">
                       <View className="flex-row items-center justify-between mb-1">
-                        <Text className="text-[11px] font-kumbhBold text-gray-400 uppercase">
+                        <Text className="text-[11px] font-kumbhBold text-gray-400 dark:text-slate-400 uppercase">
                           Client Name:
                         </Text>
-                        <Text className="text-xs font-kumbhBold text-gray-800">
+                        <Text className="text-xs font-kumbhBold text-gray-800 dark:text-slate-100">
                           {item.clientName || "—"}
                         </Text>
                       </View>
                       {item.companyName ? (
                         <View className="flex-row items-center justify-between mb-1">
-                          <Text className="text-[11px] font-kumbhBold text-gray-400 uppercase">
+                          <Text className="text-[11px] font-kumbhBold text-gray-400 dark:text-slate-400 uppercase">
                             Company:
                           </Text>
-                          <Text className="text-xs font-kumbh text-gray-700">
+                          <Text className="text-xs font-kumbh text-gray-700 dark:text-slate-200">
                             {item.companyName}
                           </Text>
                         </View>
@@ -980,12 +982,12 @@ export default function ImportStatementScreen() {
                   )}
 
                   {/* Bottom row: Edit button */}
-                  <View className="flex-row items-center justify-end pt-1 border-t border-gray-100">
+                  <View className="flex-row items-center justify-end pt-1 border-t border-gray-100 dark:border-[#243049]">
                     <Pressable
                       onPress={() => handleOpenEdit(item)}
                       className="flex-row items-center gap-1"
                     >
-                      <Text className="text-xs font-kumbhBold text-[#4C5FAB]">
+                      <Text className="text-xs font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                         Edit details
                       </Text>
                     </Pressable>
@@ -996,9 +998,9 @@ export default function ImportStatementScreen() {
           />
 
           {/* Bottom Sticky Action Bar */}
-          <View className="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-5 py-4 flex-row items-center justify-between">
+          <View className="absolute bottom-0 left-0 right-0 bg-white dark:bg-[#151D30] border-t border-gray-200 dark:border-[#27344E] px-5 py-4 flex-row items-center justify-between">
             <View>
-              <Text className="text-xs font-kumbh text-[#6B7280]">
+              <Text className="text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                 Ready to import (
                 {importScope === "both"
                   ? "All"
@@ -1007,7 +1009,7 @@ export default function ImportStatementScreen() {
                     : "Receivables"}
                 ):
               </Text>
-              <Text className="text-sm font-kumbhBold text-[#111827]">
+              <Text className="text-sm font-kumbhBold text-[#111827] dark:text-slate-50">
                 {metrics.effectiveCount} records •{" "}
                 {NGN(metrics.effectiveAmount)}
               </Text>
@@ -1020,7 +1022,7 @@ export default function ImportStatementScreen() {
                 "px-5 h-12 rounded-2xl items-center justify-center flex-row gap-2",
                 metrics.effectiveCount > 0
                   ? "bg-[#4C5FAB] active:opacity-90"
-                  : "bg-gray-200",
+                  : "bg-gray-200 dark:bg-[#27344E]",
               )}
             >
               <Check
@@ -1030,7 +1032,7 @@ export default function ImportStatementScreen() {
               <Text
                 className={clsx(
                   "font-kumbhBold text-sm",
-                  metrics.effectiveCount > 0 ? "text-white" : "text-gray-400",
+                  metrics.effectiveCount > 0 ? "text-white" : "text-gray-400 dark:text-slate-400",
                 )}
               >
                 Import {metrics.effectiveCount}{" "}
@@ -1056,26 +1058,26 @@ export default function ImportStatementScreen() {
           behavior={isIOS ? "padding" : undefined}
           className="flex-1 bg-black/40 justify-end"
         >
-          <View className="bg-white rounded-t-[28px] px-5 pt-3 pb-8 max-h-[85vh]">
+          <View className="bg-white dark:bg-[#151D30] rounded-t-[28px] px-5 pt-3 pb-8 max-h-[85vh]">
             <View className="items-center mb-4">
-              <View className="w-10 h-1 rounded-full bg-gray-200" />
+              <View className="w-10 h-1 rounded-full bg-gray-200 dark:bg-[#27344E]" />
             </View>
 
             <View className="flex-row items-center justify-between mb-4">
-              <Text className="text-xl font-kumbhBold text-[#111827]">
+              <Text className="text-xl font-kumbhBold text-[#111827] dark:text-slate-50">
                 Edit Transaction
               </Text>
               <Pressable
                 onPress={() => setEditingTxn(null)}
-                className="h-9 w-9 rounded-full bg-gray-100 items-center justify-center"
+                className="h-9 w-9 rounded-full bg-gray-100 dark:bg-[#1D263B] items-center justify-center"
               >
-                <X size={18} color="#6B7280" />
+                <X size={18} color={colors.iconMuted} />
               </Pressable>
             </View>
 
             <ScrollView showsVerticalScrollIndicator={false}>
               {/* Type selector */}
-              <Text className="text-xs font-kumbhBold text-[#6B7280] uppercase mb-2">
+              <Text className="text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400 uppercase mb-2">
                 Classification Type
               </Text>
               <View className="flex-row gap-3 mb-4">
@@ -1084,16 +1086,16 @@ export default function ImportStatementScreen() {
                   className={clsx(
                     "flex-1 py-3 rounded-2xl items-center border",
                     editType === "receivable"
-                      ? "bg-emerald-50 border-emerald-400"
-                      : "bg-[#F9FAFB] border-gray-200",
+                      ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-400"
+                      : "bg-[#F9FAFB] dark:bg-[#1D263B] border-gray-200 dark:border-[#27344E]",
                   )}
                 >
                   <Text
                     className={clsx(
                       "text-sm font-kumbhBold",
                       editType === "receivable"
-                        ? "text-emerald-700"
-                        : "text-[#6B7280]",
+                        ? "text-emerald-700 dark:text-emerald-300"
+                        : "text-[#6B7280] dark:text-slate-400",
                     )}
                   >
                     Receivable (Income)
@@ -1105,16 +1107,16 @@ export default function ImportStatementScreen() {
                   className={clsx(
                     "flex-1 py-3 rounded-2xl items-center border",
                     editType === "expense"
-                      ? "bg-rose-50 border-rose-400"
-                      : "bg-[#F9FAFB] border-gray-200",
+                      ? "bg-rose-50 dark:bg-rose-950/50 border-rose-400"
+                      : "bg-[#F9FAFB] dark:bg-[#1D263B] border-gray-200 dark:border-[#27344E]",
                   )}
                 >
                   <Text
                     className={clsx(
                       "text-sm font-kumbhBold",
                       editType === "expense"
-                        ? "text-rose-700"
-                        : "text-[#6B7280]",
+                        ? "text-rose-700 dark:text-rose-300"
+                        : "text-[#6B7280] dark:text-slate-400",
                     )}
                   >
                     Expense (Debit)
@@ -1123,10 +1125,10 @@ export default function ImportStatementScreen() {
               </View>
 
               {/* Amount */}
-              <Text className="text-xs font-kumbhBold text-[#6B7280] uppercase mb-1.5">
+              <Text className="text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400 uppercase mb-1.5">
                 Amount (₦)
               </Text>
-              <View className="h-14 justify-center bg-[#F9FAFB] border border-gray-200 rounded-2xl px-4 mb-4">
+              <View className="h-14 justify-center bg-[#F9FAFB] dark:bg-[#1D263B] border border-gray-200 dark:border-[#27344E] rounded-2xl px-4 mb-4">
                 <CustomTextInput
                   keyboardType="numeric"
                   value={editAmount}
@@ -1135,10 +1137,10 @@ export default function ImportStatementScreen() {
               </View>
 
               {/* Narration */}
-              <Text className="text-xs font-kumbhBold text-[#6B7280] uppercase mb-1.5">
+              <Text className="text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400 uppercase mb-1.5">
                 Narration / Description
               </Text>
-              <View className="bg-[#F9FAFB] border border-gray-200 rounded-2xl px-4 py-3 mb-4">
+              <View className="bg-[#F9FAFB] dark:bg-[#1D263B] border border-gray-200 dark:border-[#27344E] rounded-2xl px-4 py-3 mb-4">
                 <CustomTextInput
                   multiline
                   numberOfLines={3}
@@ -1152,10 +1154,10 @@ export default function ImportStatementScreen() {
               {/* Fields for Receivable only */}
               {editType === "receivable" && (
                 <>
-                  <Text className="text-xs font-kumbhBold text-[#6B7280] uppercase mb-1.5">
+                  <Text className="text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400 uppercase mb-1.5">
                     Client Name
                   </Text>
-                  <View className="h-14 justify-center bg-[#F9FAFB] border border-gray-200 rounded-2xl px-4 mb-4">
+                  <View className="h-14 justify-center bg-[#F9FAFB] dark:bg-[#1D263B] border border-gray-200 dark:border-[#27344E] rounded-2xl px-4 mb-4">
                     <CustomTextInput
                       value={editClientName}
                       onChangeText={setEditClientName}
@@ -1163,10 +1165,10 @@ export default function ImportStatementScreen() {
                     />
                   </View>
 
-                  <Text className="text-xs font-kumbhBold text-[#6B7280] uppercase mb-1.5">
+                  <Text className="text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400 uppercase mb-1.5">
                     Company Name (Optional)
                   </Text>
-                  <View className="h-14 justify-center bg-[#F9FAFB] border border-gray-200 rounded-2xl px-4 mb-4">
+                  <View className="h-14 justify-center bg-[#F9FAFB] dark:bg-[#1D263B] border border-gray-200 dark:border-[#27344E] rounded-2xl px-4 mb-4">
                     <CustomTextInput
                       value={editCompanyName}
                       onChangeText={setEditCompanyName}
@@ -1174,7 +1176,7 @@ export default function ImportStatementScreen() {
                     />
                   </View>
 
-                  <Text className="text-xs font-kumbhBold text-[#6B7280] uppercase mb-2">
+                  <Text className="text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400 uppercase mb-2">
                     Finance Source
                   </Text>
                   <View className="flex-row flex-wrap gap-2 mb-6">
@@ -1188,13 +1190,13 @@ export default function ImportStatementScreen() {
                             "px-3.5 py-2 rounded-full border",
                             active
                               ? "bg-[#4C5FAB] border-[#4C5FAB]"
-                              : "bg-[#F9FAFB] border-gray-200",
+                              : "bg-[#F9FAFB] dark:bg-[#1D263B] border-gray-200 dark:border-[#27344E]",
                           )}
                         >
                           <Text
                             className={clsx(
                               "text-xs font-kumbhBold",
-                              active ? "text-white" : "text-[#374151]",
+                              active ? "text-white" : "text-[#374151] dark:text-slate-200",
                             )}
                           >
                             {src}
@@ -1228,25 +1230,25 @@ export default function ImportStatementScreen() {
         onRequestClose={() => setShowConfirmModal(false)}
       >
         <View className="flex-1 bg-black/50 items-center justify-center px-5">
-          <View className="bg-white rounded-[28px] p-6 w-full max-w-sm border border-gray-100">
-            <View className="w-14 h-14 rounded-2xl bg-[#EEF2FF] items-center justify-center mb-4 self-center">
+          <View className="bg-white dark:bg-[#151D30] rounded-[28px] p-6 w-full max-w-sm border border-gray-100 dark:border-[#243049]">
+            <View className="w-14 h-14 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mb-4 self-center">
               <FileSpreadsheet size={26} color="#4C5FAB" />
             </View>
 
-            <Text className="text-xl font-kumbhBold text-[#111827] text-center mb-2">
+            <Text className="text-xl font-kumbhBold text-[#111827] dark:text-slate-50 text-center mb-2">
               Confirm Statement Import
             </Text>
-            <Text className="text-xs font-kumbh text-gray-500 text-center mb-5">
+            <Text className="text-xs font-kumbh text-gray-500 dark:text-slate-400 text-center mb-5">
               You are about to batch-create financial records from this bank
               statement:
             </Text>
 
-            <View className="bg-gray-50 rounded-2xl p-4 border border-gray-100 mb-6 space-y-2">
-              <View className="flex-row items-center justify-between py-1 border-b border-gray-200">
-                <Text className="text-xs font-kumbh text-gray-500">
+            <View className="bg-gray-50 dark:bg-[#1D263B] rounded-2xl p-4 border border-gray-100 dark:border-[#243049] mb-6 space-y-2">
+              <View className="flex-row items-center justify-between py-1 border-b border-gray-200 dark:border-[#27344E]">
+                <Text className="text-xs font-kumbh text-gray-500 dark:text-slate-400">
                   Import Target:
                 </Text>
-                <Text className="text-xs font-kumbhBold text-[#4C5FAB]">
+                <Text className="text-xs font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                   {importScope === "both"
                     ? "Both"
                     : importScope === "expenses"
@@ -1255,16 +1257,16 @@ export default function ImportStatementScreen() {
                 </Text>
               </View>
 
-              <View className="flex-row items-center justify-between py-1 border-b border-gray-200">
-                <Text className="text-xs font-kumbh text-gray-500">
+              <View className="flex-row items-center justify-between py-1 border-b border-gray-200 dark:border-[#27344E]">
+                <Text className="text-xs font-kumbh text-gray-500 dark:text-slate-400">
                   Receivables:
                 </Text>
                 <Text
                   className={clsx(
                     "text-xs font-kumbhBold",
                     importScope === "expenses"
-                      ? "text-gray-400 line-through"
-                      : "text-emerald-700",
+                      ? "text-gray-400 dark:text-slate-400 line-through"
+                      : "text-emerald-700 dark:text-emerald-300",
                   )}
                 >
                   {importScope === "expenses"
@@ -1273,16 +1275,16 @@ export default function ImportStatementScreen() {
                 </Text>
               </View>
 
-              <View className="flex-row items-center justify-between py-1 border-b border-gray-200">
-                <Text className="text-xs font-kumbh text-gray-500">
+              <View className="flex-row items-center justify-between py-1 border-b border-gray-200 dark:border-[#27344E]">
+                <Text className="text-xs font-kumbh text-gray-500 dark:text-slate-400">
                   Expenses:
                 </Text>
                 <Text
                   className={clsx(
                     "text-xs font-kumbhBold",
                     importScope === "receivables"
-                      ? "text-gray-400 line-through"
-                      : "text-rose-700",
+                      ? "text-gray-400 dark:text-slate-400 line-through"
+                      : "text-rose-700 dark:text-rose-300",
                   )}
                 >
                   {importScope === "receivables"
@@ -1291,21 +1293,21 @@ export default function ImportStatementScreen() {
                 </Text>
               </View>
 
-              <View className="flex-row items-center justify-between py-1 border-b border-gray-200">
-                <Text className="text-xs font-kumbh text-gray-500">
+              <View className="flex-row items-center justify-between py-1 border-b border-gray-200 dark:border-[#27344E]">
+                <Text className="text-xs font-kumbh text-gray-500 dark:text-slate-400">
                   Total To Create:
                 </Text>
-                <Text className="text-xs font-kumbhBold text-[#111827]">
+                <Text className="text-xs font-kumbhBold text-[#111827] dark:text-slate-50">
                   {metrics.effectiveCount} records (
                   {NGN(metrics.effectiveAmount)})
                 </Text>
               </View>
 
               <View className="flex-row items-center justify-between py-1">
-                <Text className="text-xs font-kumbh text-gray-500">
+                <Text className="text-xs font-kumbh text-gray-500 dark:text-slate-400">
                   Excluded / Skipped:
                 </Text>
-                <Text className="text-xs font-kumbh text-gray-600">
+                <Text className="text-xs font-kumbh text-gray-600 dark:text-slate-300">
                   {transactions.length - metrics.effectiveCount}
                 </Text>
               </View>
@@ -1315,9 +1317,9 @@ export default function ImportStatementScreen() {
               <Pressable
                 onPress={() => setShowConfirmModal(false)}
                 disabled={isConfirming}
-                className="flex-1 h-12 rounded-2xl border border-gray-300 items-center justify-center"
+                className="flex-1 h-12 rounded-2xl border border-gray-300 dark:border-[#334155] items-center justify-center"
               >
-                <Text className="text-sm font-kumbhBold text-gray-700">
+                <Text className="text-sm font-kumbhBold text-gray-700 dark:text-slate-200">
                   Cancel
                 </Text>
               </Pressable>
@@ -1343,26 +1345,26 @@ export default function ImportStatementScreen() {
       {/* ───────── STEP 4: SUCCESS SUMMARY VIEW ───────── */}
       {step === "success" && confirmedSummary && (
         <View className="flex-1 items-center justify-center px-6">
-          <View className="w-20 h-20 rounded-2xl bg-emerald-100 items-center justify-center mb-6">
+          <View className="w-20 h-20 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 items-center justify-center mb-6">
             <CheckCircle2 size={42} color="#059669" />
           </View>
 
-          <Text className="text-2xl font-kumbhBold text-[#111827] text-center mb-2">
+          <Text className="text-2xl font-kumbhBold text-[#111827] dark:text-slate-50 text-center mb-2">
             Import Successful!
           </Text>
-          <Text className="text-sm font-kumbh text-[#6B7280] text-center mb-8">
+          <Text className="text-sm font-kumbh text-[#6B7280] dark:text-slate-400 text-center mb-8">
             The bank statement transactions have been saved directly to your
             Finance section.
           </Text>
 
           {/* Summary Cards */}
-          <View className="w-full bg-white rounded-[28px] p-5 border border-gray-100 mb-8">
+          <View className="w-full bg-white dark:bg-[#151D30] rounded-[28px] p-5 border border-gray-100 dark:border-[#243049] mb-8">
             {confirmedSummary.importScope && (
-              <View className="flex-row items-center justify-between py-2 border-b border-gray-100">
-                <Text className="text-sm font-kumbh text-gray-600">
+              <View className="flex-row items-center justify-between py-2 border-b border-gray-100 dark:border-[#243049]">
+                <Text className="text-sm font-kumbh text-gray-600 dark:text-slate-300">
                   Import Scope
                 </Text>
-                <Text className="text-xs font-kumbhBold text-[#4C5FAB] uppercase">
+                <Text className="text-xs font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF] uppercase">
                   {confirmedSummary.importScope === "both"
                     ? "Both"
                     : confirmedSummary.importScope === "expenses"
@@ -1372,54 +1374,54 @@ export default function ImportStatementScreen() {
               </View>
             )}
 
-            <View className="flex-row items-center justify-between py-2.5 border-b border-gray-100">
-              <Text className="text-sm font-kumbh text-gray-600">
+            <View className="flex-row items-center justify-between py-2.5 border-b border-gray-100 dark:border-[#243049]">
+              <Text className="text-sm font-kumbh text-gray-600 dark:text-slate-300">
                 Total Imported
               </Text>
-              <Text className="text-sm font-kumbhBold text-[#111827]">
+              <Text className="text-sm font-kumbhBold text-[#111827] dark:text-slate-50">
                 {confirmedSummary.totalImported} records
               </Text>
             </View>
 
-            <View className="flex-row items-center justify-between py-2.5 border-b border-gray-100">
+            <View className="flex-row items-center justify-between py-2.5 border-b border-gray-100 dark:border-[#243049]">
               <View className="flex-row items-center gap-2">
                 <View className="w-3 h-3 rounded-full bg-emerald-500" />
-                <Text className="text-sm font-kumbh text-gray-600">
+                <Text className="text-sm font-kumbh text-gray-600 dark:text-slate-300">
                   Receivables Added
                 </Text>
               </View>
               <View className="items-end">
-                <Text className="text-sm font-kumbhBold text-emerald-700">
+                <Text className="text-sm font-kumbhBold text-emerald-700 dark:text-emerald-300">
                   {confirmedSummary.receivablesCount} records
                 </Text>
-                <Text className="text-xs font-kumbh text-gray-400">
+                <Text className="text-xs font-kumbh text-gray-400 dark:text-slate-400">
                   {NGN(confirmedSummary.totalReceivableAmount)}
                 </Text>
               </View>
             </View>
 
-            <View className="flex-row items-center justify-between py-2.5 border-b border-gray-100">
+            <View className="flex-row items-center justify-between py-2.5 border-b border-gray-100 dark:border-[#243049]">
               <View className="flex-row items-center gap-2">
                 <View className="w-3 h-3 rounded-full bg-rose-500" />
-                <Text className="text-sm font-kumbh text-gray-600">
+                <Text className="text-sm font-kumbh text-gray-600 dark:text-slate-300">
                   Expenses Added
                 </Text>
               </View>
               <View className="items-end">
-                <Text className="text-sm font-kumbhBold text-rose-700">
+                <Text className="text-sm font-kumbhBold text-rose-700 dark:text-rose-300">
                   {confirmedSummary.expensesCount} records
                 </Text>
-                <Text className="text-xs font-kumbh text-gray-400">
+                <Text className="text-xs font-kumbh text-gray-400 dark:text-slate-400">
                   {NGN(confirmedSummary.totalExpenseAmount)}
                 </Text>
               </View>
             </View>
 
             <View className="flex-row items-center justify-between py-2.5">
-              <Text className="text-sm font-kumbh text-gray-600">
+              <Text className="text-sm font-kumbh text-gray-600 dark:text-slate-300">
                 Skipped (Excluded)
               </Text>
-              <Text className="text-sm font-kumbh text-gray-500">
+              <Text className="text-sm font-kumbh text-gray-500 dark:text-slate-400">
                 {confirmedSummary.excludedCount} records
               </Text>
             </View>
@@ -1452,9 +1454,9 @@ export default function ImportStatementScreen() {
             <View className="items-end px-5 pt-12">
               <Pressable
                 onPress={(e) => e.stopPropagation()}
-                className="w-64 bg-white rounded-2xl p-2 shadow-2xl border border-gray-100"
+                className="w-64 bg-white dark:bg-[#151D30] rounded-2xl p-2 shadow-2xl border border-gray-100 dark:border-[#243049]"
               >
-                <Text className="text-[10px] font-kumbhBold text-gray-400 uppercase tracking-wider px-3 py-1.5">
+                <Text className="text-[10px] font-kumbhBold text-gray-400 dark:text-slate-400 uppercase tracking-wider px-3 py-1.5">
                   Import Filter
                 </Text>
 
@@ -1467,12 +1469,12 @@ export default function ImportStatementScreen() {
                   className={clsx(
                     "flex-row items-center justify-between px-3 py-2.5 rounded-xl",
                     importScope === "both"
-                      ? "bg-[#4C5FAB]/10"
+                      ? "bg-[#4C5FAB]/10 dark:bg-[#4C5FAB]/25"
                       : "active:bg-gray-50",
                   )}
                 >
                   <View className="flex-row items-center gap-2.5">
-                    <View className="w-7 h-7 rounded-lg bg-[#4C5FAB]/10 items-center justify-center">
+                    <View className="w-7 h-7 rounded-lg bg-[#4C5FAB]/10 dark:bg-[#4C5FAB]/25 items-center justify-center">
                       <ArrowUpDown size={15} color="#4C5FAB" />
                     </View>
                     <View>
@@ -1480,13 +1482,13 @@ export default function ImportStatementScreen() {
                         className={clsx(
                           "text-xs font-kumbhBold",
                           importScope === "both"
-                            ? "text-[#4C5FAB]"
-                            : "text-gray-800",
+                            ? "text-[#4C5FAB] dark:text-[#93A8FF]"
+                            : "text-gray-800 dark:text-slate-100",
                         )}
                       >
                         Import Both
                       </Text>
-                      <Text className="text-[10px] font-kumbh text-gray-400">
+                      <Text className="text-[10px] font-kumbh text-gray-400 dark:text-slate-400">
                         Receivables & Expenses
                       </Text>
                     </View>
@@ -1505,12 +1507,12 @@ export default function ImportStatementScreen() {
                   className={clsx(
                     "flex-row items-center justify-between px-3 py-2.5 rounded-xl mt-1",
                     importScope === "expenses"
-                      ? "bg-rose-50"
+                      ? "bg-rose-50 dark:bg-rose-950/50"
                       : "active:bg-gray-50",
                   )}
                 >
                   <View className="flex-row items-center gap-2.5">
-                    <View className="w-7 h-7 rounded-lg bg-rose-100 items-center justify-center">
+                    <View className="w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-900/50 items-center justify-center">
                       <ArrowUpRight size={15} color="#E11D48" />
                     </View>
                     <View>
@@ -1518,13 +1520,13 @@ export default function ImportStatementScreen() {
                         className={clsx(
                           "text-xs font-kumbhBold",
                           importScope === "expenses"
-                            ? "text-rose-700"
-                            : "text-gray-800",
+                            ? "text-rose-700 dark:text-rose-300"
+                            : "text-gray-800 dark:text-slate-100",
                         )}
                       >
                         Expenses Only
                       </Text>
-                      <Text className="text-[10px] font-kumbh text-gray-400">
+                      <Text className="text-[10px] font-kumbh text-gray-400 dark:text-slate-400">
                         Money out (Debits)
                       </Text>
                     </View>
@@ -1543,12 +1545,12 @@ export default function ImportStatementScreen() {
                   className={clsx(
                     "flex-row items-center justify-between px-3 py-2.5 rounded-xl mt-1",
                     importScope === "receivables"
-                      ? "bg-emerald-50"
+                      ? "bg-emerald-50 dark:bg-emerald-950/50"
                       : "active:bg-gray-50",
                   )}
                 >
                   <View className="flex-row items-center gap-2.5">
-                    <View className="w-7 h-7 rounded-lg bg-emerald-100 items-center justify-center">
+                    <View className="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 items-center justify-center">
                       <ArrowDownLeft size={15} color="#059669" />
                     </View>
                     <View>
@@ -1556,13 +1558,13 @@ export default function ImportStatementScreen() {
                         className={clsx(
                           "text-xs font-kumbhBold",
                           importScope === "receivables"
-                            ? "text-emerald-700"
-                            : "text-gray-800",
+                            ? "text-emerald-700 dark:text-emerald-300"
+                            : "text-gray-800 dark:text-slate-100",
                         )}
                       >
                         Receivables Only
                       </Text>
-                      <Text className="text-[10px] font-kumbh text-gray-400">
+                      <Text className="text-[10px] font-kumbh text-gray-400 dark:text-slate-400">
                         Money in (Credits)
                       </Text>
                     </View>

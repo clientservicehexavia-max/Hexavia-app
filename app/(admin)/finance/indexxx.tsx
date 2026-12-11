@@ -39,6 +39,7 @@ import {
     selectClientsLoading,
 } from "@/redux/client/client.selectors";
 import { fetchClients } from "@/redux/client/client.thunks";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 type Flow = "Receivables" | "Expenses";
 
@@ -99,6 +100,7 @@ function dateBucket(iso?: string) {
 const ADMIN_FINANCE_PIN = "1473695";
 
 export default function FinanceIndex() {
+    const { colors } = useAppTheme();
     const router = useRouter();
     const dispatch = useAppDispatch();
 
@@ -366,15 +368,15 @@ export default function FinanceIndex() {
                 onRequestClose={() => {}}
             >
                 <View className="flex-1 bg-black/70 px-5 justify-center">
-                    <View className="bg-white rounded-3xl p-6 shadow-lg shadow-black/30">
-                        <Text className="text-xl font-kumbhBold text-[#111827] mb-1">
+                    <View className="bg-white dark:bg-[#151D30] rounded-3xl p-6 shadow-lg shadow-black/30">
+                        <Text className="text-xl font-kumbhBold text-[#111827] dark:text-slate-50 mb-1">
                             Finance Access
                         </Text>
-                        <Text className="text-sm text-gray-500 font-kumbh mb-4">
+                        <Text className="text-sm text-gray-500 dark:text-slate-400 font-kumbh mb-4">
                             Enter the secret admin pin to continue.
                         </Text>
 
-                        <View className="rounded-2xl border border-gray-200 px-4 py-3 mb-2">
+                        <View className="rounded-2xl border border-gray-200 dark:border-[#27344E] px-4 py-3 mb-2">
                             <TextInput
                                 value={pinInput}
                                 onChangeText={(text) =>
@@ -385,16 +387,16 @@ export default function FinanceIndex() {
                                 keyboardType="number-pad"
                                 maxLength={7}
                                 secureTextEntry
-                                className="font-kumbh text-base text-[#111827]"
+                                className="font-kumbh text-base text-[#111827] dark:text-slate-50"
                                 autoFocus
                             />
                         </View>
                         {pinError ? (
-                            <Text className="text-sm text-red-500 font-kumbh mb-3">
+                            <Text className="text-sm text-red-500 dark:text-red-400 font-kumbh mb-3">
                                 {pinError}
                             </Text>
                         ) : (
-                            <Text className="text-xs text-gray-400 font-kumbh mb-3">
+                            <Text className="text-xs text-gray-400 dark:text-slate-400 font-kumbh mb-3">
                                 Pin is 7 digits long.
                             </Text>
                         )}
@@ -406,7 +408,7 @@ export default function FinanceIndex() {
                                 "h-12 rounded-2xl items-center justify-center",
                                 pinInput
                                     ? "bg-[#4C5FAB] active:opacity-90"
-                                    : "bg-gray-300",
+                                    : "bg-gray-300 dark:bg-[#334155]",
                             )}
                         >
                             <Text className="text-white font-kumbhBold">
@@ -416,9 +418,9 @@ export default function FinanceIndex() {
 
                         <Pressable
                             onPress={() => router.back()}
-                            className="h-12 rounded-2xl items-center justify-center mt-3 border border-gray-200 active:opacity-90"
+                            className="h-12 rounded-2xl items-center justify-center mt-3 border border-gray-200 dark:border-[#27344E] active:opacity-90"
                         >
-                            <Text className="text-[#111827] font-kumbh">
+                            <Text className="text-[#111827] dark:text-slate-50 font-kumbh">
                                 Go Back
                             </Text>
                         </Pressable>
@@ -433,9 +435,9 @@ export default function FinanceIndex() {
                         onPress={() => router.back()}
                         className="w-10 h-10 items-center justify-center"
                     >
-                        <ArrowLeft size={24} color="#111827" />
+                        <ArrowLeft size={24} color={colors.text} />
                     </Pressable>
-                    <Text className="text-3xl font-kumbh text-text">
+                    <Text className="text-3xl font-kumbh text-text dark:text-slate-50">
                         Finance
                     </Text>
                     <View className="w-10" />
@@ -494,12 +496,12 @@ export default function FinanceIndex() {
                 onEndReachedThreshold={0.2}
                 onEndReached={loadMore}
                 renderSectionHeader={({ section: { title } }) => (
-                    <Text className="px-5 py-3 text-gray-500 font-kumbh">
+                    <Text className="px-5 py-3 text-gray-500 dark:text-slate-400 font-kumbh">
                         {title}
                     </Text>
                 )}
                 ItemSeparatorComponent={() => (
-                    <View className="h-[1px] bg-gray-200 ml-[76px]" />
+                    <View className="h-[1px] bg-gray-200 dark:bg-[#27344E] ml-[76px]" />
                 )}
                 renderItem={({ item }) => (
                     <TxnRow
@@ -516,7 +518,7 @@ export default function FinanceIndex() {
                 )}
                 ListFooterComponent={
                     canLoadMore ? (
-                        <Text className="text-center text-gray-400 font-kumbh my-3">
+                        <Text className="text-center text-gray-400 dark:text-slate-400 font-kumbh my-3">
                             Loading more…
                         </Text>
                     ) : null
@@ -567,27 +569,27 @@ export default function FinanceIndex() {
                 onRequestClose={() => setShowClientPicker(false)}
             >
                 <View className="flex-1 bg-black/40 justify-end">
-                    <View className="bg-white rounded-t-3xl px-5 pt-5 pb-6">
+                    <View className="bg-white dark:bg-[#151D30] rounded-t-3xl px-5 pt-5 pb-6">
                         <View className="items-center mb-3">
-                            <View className="w-16 h-1.5 rounded-full bg-gray-300" />
+                            <View className="w-16 h-1.5 rounded-full bg-gray-300 dark:bg-[#334155]" />
                         </View>
 
-                        <Text className="text-xl font-kumbhBold text-[#111827] mb-1">
+                        <Text className="text-xl font-kumbhBold text-[#111827] dark:text-slate-50 mb-1">
                             Record Receivable
                         </Text>
-                        <Text className="text-gray-500 font-kumbh mb-4">
+                        <Text className="text-gray-500 dark:text-slate-400 font-kumbh mb-4">
                             Select the client to create/install an installment
                             plan for.
                         </Text>
 
                         {/* Search */}
-                        <View className="rounded-2xl border border-gray-200 px-4 py-3 mb-3">
+                        <View className="rounded-2xl border border-gray-200 dark:border-[#27344E] px-4 py-3 mb-3">
                             <TextInput
                                 placeholder="Search clients by name…"
                                 placeholderTextColor="#9CA3AF"
                                 value={clientSearch}
                                 onChangeText={setClientSearch}
-                                className="font-kumbh text-[#111827]"
+                                className="font-kumbh text-[#111827] dark:text-slate-50"
                             />
                         </View>
 
@@ -601,14 +603,14 @@ export default function FinanceIndex() {
                                 )}
                                 keyExtractor={(c: any) => c._id}
                                 ListEmptyComponent={
-                                    <Text className="text-center text-gray-400 font-kumbh py-6">
+                                    <Text className="text-center text-gray-400 dark:text-slate-400 font-kumbh py-6">
                                         {clientsLoading
                                             ? "Loading clients…"
                                             : "No clients found"}
                                     </Text>
                                 }
                                 ItemSeparatorComponent={() => (
-                                    <View className="h-[1px] bg-gray-100 mx-1" />
+                                    <View className="h-[1px] bg-gray-100 dark:bg-[#1D263B] mx-1" />
                                 )}
                                 renderItem={({ item: c }: any) => {
                                     const isSelected =
@@ -632,15 +634,15 @@ export default function FinanceIndex() {
                                                     className={clsx(
                                                         "font-kumbh text-[16px]",
                                                         isSelected
-                                                            ? "text-[#4C5FAB]"
-                                                            : "text-[#111827]",
+                                                            ? "text-[#4C5FAB] dark:text-[#93A8FF]"
+                                                            : "text-[#111827] dark:text-slate-50",
                                                     )}
                                                     numberOfLines={1}
                                                 >
                                                     {c?.name ||
                                                         "Unnamed client"}
                                                 </Text>
-                                                <Text className="font-kumbh text-[12px] text-gray-500 mt-1">
+                                                <Text className="font-kumbh text-[12px] text-gray-500 dark:text-slate-400 mt-1">
                                                     Receivable:{" "}
                                                     {new Intl.NumberFormat(
                                                         "en-NG",
@@ -662,11 +664,11 @@ export default function FinanceIndex() {
                                                     "w-5 h-5 rounded-full border items-center justify-center",
                                                     isSelected
                                                         ? "bg-[#4C5FAB] border-[#4C5FAB]"
-                                                        : "border-gray-300",
+                                                        : "border-gray-300 dark:border-[#334155]",
                                                 )}
                                             >
                                                 {isSelected ? (
-                                                    <View className="w-2.5 h-2.5 rounded-full bg-white" />
+                                                    <View className="w-2.5 h-2.5 rounded-full bg-white dark:bg-[#151D30]" />
                                                 ) : null}
                                             </View>
                                         </Pressable>
@@ -679,9 +681,9 @@ export default function FinanceIndex() {
                         <View className="flex-row mt-5" style={{ gap: 12 }}>
                             <Pressable
                                 onPress={() => setShowClientPicker(false)}
-                                className="flex-1 h-12 rounded-2xl border border-gray-300 items-center justify-center active:opacity-90"
+                                className="flex-1 h-12 rounded-2xl border border-gray-300 dark:border-[#334155] items-center justify-center active:opacity-90"
                             >
-                                <Text className="font-kumbh text-[#111827]">
+                                <Text className="font-kumbh text-[#111827] dark:text-slate-50">
                                     Cancel
                                 </Text>
                             </Pressable>
@@ -701,7 +703,7 @@ export default function FinanceIndex() {
                                     "flex-1 h-12 rounded-2xl items-center justify-center active:opacity-90",
                                     selectedClientId
                                         ? "bg-[#4C5FAB]"
-                                        : "bg-gray-300",
+                                        : "bg-gray-300 dark:bg-[#334155]",
                                 )}
                             >
                                 <Text className="text-white font-kumbhBold">
@@ -733,7 +735,7 @@ function TabButton({
                 <Text
                     className={clsx(
                         "font-kumbh text-base",
-                        active ? "text-blue-500 font-kumbhBold" : "text-text",
+                        active ? "text-blue-500 font-kumbhBold" : "text-text dark:text-slate-50",
                     )}
                 >
                     {label}
@@ -777,7 +779,7 @@ function TxnRow({
             </View>
 
             <View className="flex-1">
-                <Text className="text-base font-kumbhBold text-text">
+                <Text className="text-base font-kumbhBold text-text dark:text-slate-50">
                     {item.title}
                 </Text>
                 <Text
@@ -792,10 +794,10 @@ function TxnRow({
             </View>
 
             <View className="items-end">
-                <Text className="text-base font-kumbhBold text-text">
+                <Text className="text-base font-kumbhBold text-text dark:text-slate-50">
                     {NGN(item.amount)}
                 </Text>
-                <Text className="text-sm text-gray-500 font-kumbh mt-1">
+                <Text className="text-sm text-gray-500 dark:text-slate-400 font-kumbh mt-1">
                     {item.time}
                 </Text>
             </View>

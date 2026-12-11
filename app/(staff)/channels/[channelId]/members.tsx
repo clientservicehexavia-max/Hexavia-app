@@ -1,11 +1,10 @@
 // app/(staff)/channels/[channelId]/members.tsx
 import { useLocalSearchParams, useRouter } from "expo-router";
+import { StatusBar } from "expo-status-bar";
 import {
-    CalendarDays,
-    ChevronRight,
-    FileText,
     FolderKanban,
     FolderOpen,
+    ListTodo,
     Plus,
     Share2,
     ShieldCheck,
@@ -24,12 +23,15 @@ import {
     Text,
     View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import {
+    SafeAreaView,
+    useSafeAreaInsets,
+} from "react-native-safe-area-context";
 
 import { api } from "@/api/axios";
 import OptionSheet from "@/components/common/OptionSheet";
 import PlatformAdaptiveHeader from "@/components/common/PlatformAdaptiveHeader";
-import { PRIMARY } from "@/constants/Colors";
+import { useAppTheme } from "@/hooks/useAppTheme";
 import { adminAddChannelMember } from "@/redux/admin/admin.thunks";
 import type { ChannelLink } from "@/redux/channelLinks/channelLinks.types";
 import type { ChannelNote } from "@/redux/channelNotes/channelNotes.types";
@@ -78,40 +80,33 @@ function formatRole(role?: string | null) {
         .join(" ");
 }
 
-function ActionCardButton({
+function QuickActionTile({
     label,
-    subtitle,
     icon,
     onPress,
+    disabled,
 }: {
     label: string;
-    subtitle: string;
     icon: React.ReactNode;
     onPress: () => void;
+    disabled?: boolean;
 }) {
     return (
         <Pressable
             onPress={onPress}
-            className="flex-1 rounded-[22px] bg-white border border-gray-100 p-3.5 flex-row items-center active:opacity-85"
+            disabled={disabled}
+            style={{ opacity: disabled ? 0.65 : 1 }}
+            className="flex-1 items-center justify-center rounded-[20px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] py-3.5 px-2 active:opacity-85"
         >
-            <View className="h-10 w-10 rounded-xl bg-[#EEF2FF] items-center justify-center mr-3">
+            <View className="h-9 w-9 rounded-xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mb-1.5">
                 {icon}
             </View>
-            <View className="flex-1">
-                <Text
-                    className="text-[14px] font-kumbhBold text-[#111827]"
-                    numberOfLines={1}
-                >
-                    {label}
-                </Text>
-                <Text
-                    className="text-[11px] font-kumbh text-[#6B7280] mt-0.5"
-                    numberOfLines={1}
-                >
-                    {subtitle}
-                </Text>
-            </View>
-            <ChevronRight size={16} color="#9CA3AF" />
+            <Text
+                className="text-[12px] font-kumbhBold text-[#111827] dark:text-slate-100"
+                numberOfLines={1}
+            >
+                {label}
+            </Text>
         </Pressable>
     );
 }
@@ -778,13 +773,18 @@ function RowMember({
     onRemove,
     canRemove,
     isRemoving,
+    isFirst,
+    isLast,
 }: {
     item: MemberItem;
     onPress?: () => void;
     onRemove?: () => void;
     canRemove?: boolean;
     isRemoving?: boolean;
+    isFirst: boolean;
+    isLast: boolean;
 }) {
+    const { isDark, colors } = useAppTheme();
     const displayRole = formatRole(item.role);
     const isAdminLike = [
         "admin",
@@ -795,66 +795,83 @@ function RowMember({
     ].includes(String(item.role || "").toLowerCase());
 
     return (
-        <View className="mx-4 mb-2.5 rounded-[22px] bg-white border border-gray-100 px-4 py-3.5 flex-row items-center">
-            <Pressable
-                onPress={onPress}
-                className="flex-row items-center flex-1 active:opacity-80"
-                disabled={!onPress}
-            >
-                {item.avatar ? (
-                    <Image
-                        source={{ uri: item.avatar }}
-                        className="w-11 h-11 rounded-2xl"
-                    />
-                ) : (
-                    <View className="w-11 h-11 rounded-2xl bg-[#EEF2FF] items-center justify-center">
-                        <Text className="text-[14px] text-[#4C5FAB] font-kumbhBold">
-                            {initialsFrom(item.username)}
+        <View
+            className={`mx-4 bg-white dark:bg-[#151D30] border-x border-gray-100 dark:border-[#243049] ${
+                isFirst ? "rounded-t-[24px] border-t" : ""
+            } ${isLast ? "rounded-b-[24px] border-b" : ""}`}
+        >
+            <View className="px-4 py-3 flex-row items-center">
+                <Pressable
+                    onPress={onPress}
+                    className="flex-row items-center flex-1 active:opacity-80"
+                    disabled={!onPress}
+                >
+                    {item.avatar ? (
+                        <Image
+                            source={{ uri: item.avatar }}
+                            className="w-10 h-10 rounded-full"
+                        />
+                    ) : (
+                        <View className="w-10 h-10 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center">
+                            <Text className="text-[13px] text-[#4C5FAB] dark:text-[#93A8FF] font-kumbhBold">
+                                {initialsFrom(item.username)}
+                            </Text>
+                        </View>
+                    )}
+                    <View className="ml-3 flex-1">
+                        <Text
+                            className="text-[14px] text-[#111827] dark:text-slate-50 font-kumbhBold"
+                            numberOfLines={1}
+                        >
+                            {item.username || "Member"}
                         </Text>
+                        <View className="mt-0.5 flex-row items-center">
+                            {isAdminLike && (
+                                <ShieldCheck
+                                    size={12}
+                                    color={colors.primary}
+                                    style={{ marginRight: 4 }}
+                                />
+                            )}
+                            <Text className="text-[12px] text-[#6B7280] dark:text-slate-400 font-kumbh">
+                                {displayRole}
+                            </Text>
+                        </View>
                     </View>
-                )}
-                <View className="ml-3 flex-1">
-                    <Text
-                        className="text-[15px] text-[#111827] font-kumbhBold"
-                        numberOfLines={1}
+                </Pressable>
+
+                {canRemove && (
+                    <Pressable
+                        onPress={onRemove}
+                        disabled={isRemoving}
+                        className="h-8 w-8 bg-red-50 dark:bg-red-950/50 border border-red-100 dark:border-red-900/60 rounded-full items-center justify-center active:bg-red-100"
+                        accessibilityRole="button"
+                        accessibilityLabel={`Remove ${item.username || "member"}`}
                     >
-                        {item.username || "Member"}
-                    </Text>
-                    <View className="mt-1 flex-row items-center">
-                        {isAdminLike && (
-                            <ShieldCheck
-                                size={13}
-                                color={PRIMARY}
-                                style={{ marginRight: 4 }}
+                        {isRemoving ? (
+                            <ActivityIndicator
+                                size="small"
+                                color={isDark ? "#FCA5A5" : "#dc2626"}
+                            />
+                        ) : (
+                            <UserMinus
+                                size={15}
+                                color={isDark ? "#FCA5A5" : "#dc2626"}
                             />
                         )}
-                        <Text className="text-[12px] text-[#6B7280] font-kumbh">
-                            {displayRole}
-                        </Text>
-                    </View>
-                </View>
-            </Pressable>
-
-            {canRemove && (
-                <Pressable
-                    onPress={onRemove}
-                    disabled={isRemoving}
-                    className="h-9 w-9 bg-red-50 border border-red-100 rounded-full items-center justify-center active:bg-red-100"
-                    accessibilityRole="button"
-                    accessibilityLabel={`Remove ${item.username || "member"}`}
-                >
-                    {isRemoving ? (
-                        <ActivityIndicator size="small" color="#dc2626" />
-                    ) : (
-                        <UserMinus size={16} color="#dc2626" />
-                    )}
-                </Pressable>
+                    </Pressable>
+                )}
+            </View>
+            {!isLast && (
+                <View className="mx-4 h-px bg-gray-100 dark:bg-[#243049]" />
             )}
         </View>
     );
 }
 
 export default function ChannelInfoScreen() {
+    const { isDark, colors } = useAppTheme();
+    const insets = useSafeAreaInsets();
     const { channelId: rawId } = useLocalSearchParams<{ channelId: string }>();
     const channelId = typeof rawId === "string" ? rawId : rawId?.[0];
 
@@ -863,10 +880,6 @@ export default function ChannelInfoScreen() {
 
     const me = useAppSelector(selectUser);
 
-    const channelSel = useMemo(
-        () => selectChannelById(channelId ?? ""),
-        [channelId],
-    );
     const channel = useAppSelector(selectChannelById(channelId || ""));
     const [refreshing, setRefreshing] = useState(false);
     const [removingId, setRemovingId] = useState<string | null>(null);
@@ -1319,90 +1332,60 @@ export default function ChannelInfoScreen() {
     }, [channelId, channel, router]);
 
     const isIOS = Platform.OS === "ios";
+    const metaSummary = [
+        (channel as any)?.createdBy ? `By ${ownerName}` : null,
+        createdDate !== "—" ? `Created ${createdDate}` : null,
+    ]
+        .filter(Boolean)
+        .join(" • ");
 
     const header = (
-        <View className="px-4 pt-3 pb-4">
-            <View className="rounded-[28px] bg-white border border-gray-100 p-5">
-                <View className="flex-row items-start justify-between gap-3">
-                    <View className="flex-row items-center flex-1">
-                        <View className="h-12 w-12 rounded-2xl bg-[#EEF2FF] items-center justify-center mr-3.5">
-                            <FolderKanban size={22} color="#4C5FAB" />
-                        </View>
-                        <View className="flex-1">
-                            <Text
-                                className="text-[20px] text-[#111827] font-kumbhBold"
-                                numberOfLines={2}
-                            >
-                                {channel?.name ?? "Channel"}
-                            </Text>
-                            {(channel as any)?.createdBy ? (
-                                <Text
-                                    className="mt-0.5 text-[12px] font-kumbh text-[#6B7280]"
-                                    numberOfLines={1}
-                                >
-                                    Created by {ownerName}
-                                </Text>
-                            ) : null}
-                        </View>
-                    </View>
-
-                    {!!(channel as any)?.code && (
-                        <View className="rounded-xl bg-[#EEF2FF] px-3 py-1.5">
-                            <Text className="text-primary text-[11px] font-kumbhBold tracking-wider">
-                                {(channel as any).code}
-                            </Text>
-                        </View>
-                    )}
+        <View className="px-4 pt-3 pb-3">
+            {/* Compact Hero Card */}
+            <View className="items-center rounded-[26px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] px-5 py-6">
+                <View className="h-14 w-14 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center">
+                    <FolderKanban size={26} color={colors.primary} />
                 </View>
+
+                <Text
+                    className="mt-3.5 text-center text-[20px] text-[#111827] dark:text-slate-50 font-kumbhBold"
+                    numberOfLines={2}
+                >
+                    {channel?.name ?? "Channel"}
+                </Text>
+
+                {!!(channel as any)?.code || metaSummary ? (
+                    <View className="mt-2 flex-row flex-wrap items-center justify-center gap-2">
+                        {!!(channel as any)?.code && (
+                            <View className="rounded-lg bg-[#EEF2FF] dark:bg-[#1E2949] px-2.5 py-1">
+                                <Text className="text-primary dark:text-[#93A8FF] text-[11px] font-kumbhBold tracking-wider">
+                                    {(channel as any).code}
+                                </Text>
+                            </View>
+                        )}
+                        {metaSummary ? (
+                            <Text className="text-[12px] font-kumbh text-[#6B7280] dark:text-slate-400">
+                                {metaSummary}
+                            </Text>
+                        ) : null}
+                    </View>
+                ) : null}
 
                 {!!channel?.description && (
                     <Text
-                        className="mt-4 text-[14px] text-[#4B5563] leading-5 font-kumbh"
-                        numberOfLines={4}
+                        className="mt-3 text-center text-[13px] text-[#4B5563] dark:text-slate-300 leading-5 font-kumbh"
+                        numberOfLines={3}
                     >
                         {channel.description}
                     </Text>
                 )}
-
-                <View className="flex-row gap-3 mt-4 pt-4 border-t border-gray-100">
-                    <View className="flex-1 flex-row items-center rounded-2xl bg-[#F5F7FB] px-3.5 py-3">
-                        <View className="h-8 w-8 rounded-xl bg-white items-center justify-center mr-2.5">
-                            <UsersRound size={15} color={PRIMARY} />
-                        </View>
-                        <View className="flex-1">
-                            <Text className="text-[11px] font-kumbh text-[#6B7280]">
-                                Members
-                            </Text>
-                            <Text className="text-[15px] font-kumbhBold text-[#111827]">
-                                {members.length}
-                            </Text>
-                        </View>
-                    </View>
-
-                    <View className="flex-1 flex-row items-center rounded-2xl bg-[#F5F7FB] px-3.5 py-3">
-                        <View className="h-8 w-8 rounded-xl bg-white items-center justify-center mr-2.5">
-                            <CalendarDays size={15} color={PRIMARY} />
-                        </View>
-                        <View className="flex-1">
-                            <Text className="text-[11px] font-kumbh text-[#6B7280]">
-                                Created
-                            </Text>
-                            <Text
-                                className="text-[15px] font-kumbhBold text-[#111827]"
-                                numberOfLines={1}
-                            >
-                                {createdDate}
-                            </Text>
-                        </View>
-                    </View>
-                </View>
             </View>
 
-            <View className="flex-row gap-3 mt-3.5">
-                <ActionCardButton
+            {/* Quick Actions Row */}
+            <View className="flex-row gap-2.5 mt-3">
+                <QuickActionTile
                     label="Resources"
-                    subtitle="Files & links"
-                    icon={<FolderOpen size={18} color={PRIMARY} />}
+                    icon={<FolderOpen size={18} color={colors.primary} />}
                     onPress={() =>
                         router.push({
                             pathname:
@@ -1412,10 +1395,9 @@ export default function ChannelInfoScreen() {
                     }
                 />
 
-                <ActionCardButton
+                <QuickActionTile
                     label="Tasks"
-                    subtitle="Project board"
-                    icon={<FileText size={18} color={PRIMARY} />}
+                    icon={<ListTodo size={18} color={colors.primary} />}
                     onPress={() =>
                         router.push({
                             pathname:
@@ -1424,33 +1406,32 @@ export default function ChannelInfoScreen() {
                         })
                     }
                 />
+
+                <QuickActionTile
+                    label={isGeneratingReport ? "Working..." : "Report"}
+                    disabled={isGeneratingReport}
+                    icon={
+                        isGeneratingReport ? (
+                            <ActivityIndicator
+                                size="small"
+                                color={colors.primary}
+                            />
+                        ) : (
+                            <Share2 size={18} color={colors.primary} />
+                        )
+                    }
+                    onPress={handleGenerateReport}
+                />
             </View>
 
-            <Pressable
-                onPress={handleGenerateReport}
-                disabled={isGeneratingReport}
-                className="mt-3 rounded-2xl bg-primary px-4 py-3.5 flex-row items-center justify-center active:opacity-90"
-                style={{ opacity: isGeneratingReport ? 0.72 : 1 }}
-            >
-                {isGeneratingReport ? (
-                    <ActivityIndicator size="small" color="#ffffff" />
-                ) : (
-                    <Share2 size={17} color="#ffffff" />
-                )}
-                <Text className="ml-2 text-[14px] font-kumbhBold text-white">
-                    {isGeneratingReport
-                        ? "Generating report..."
-                        : "Generate Report"}
-                </Text>
-            </Pressable>
-
-            <View className="flex-row items-center justify-between mt-6">
+            {/* Members Section Header */}
+            <View className="flex-row items-center justify-between mt-5 mb-1 px-1">
                 <View className="flex-row items-center gap-2">
-                    <Text className="text-[16px] text-[#111827] font-kumbhBold">
+                    <Text className="text-[15px] text-[#111827] dark:text-slate-50 font-kumbhBold">
                         Members
                     </Text>
-                    <View className="rounded-full bg-[#EEF2FF] px-2.5 py-0.5">
-                        <Text className="text-[12px] font-kumbhBold text-primary">
+                    <View className="rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-2.5 py-0.5">
+                        <Text className="text-[11px] font-kumbhBold text-primary dark:text-[#93A8FF]">
                             {members.length}
                         </Text>
                     </View>
@@ -1460,15 +1441,18 @@ export default function ChannelInfoScreen() {
                     <Pressable
                         onPress={handleOpenAddMember}
                         disabled={isAddingMember}
-                        className="flex-row items-center gap-1 rounded-full bg-white border border-gray-200 px-3 py-1.5 active:opacity-80"
+                        className="flex-row items-center gap-1 rounded-full bg-white dark:bg-[#151D30] border border-gray-200 dark:border-[#27344E] px-3 py-1.5 active:opacity-80"
                     >
                         {isAddingMember ? (
-                            <ActivityIndicator size="small" color="#4C5FAB" />
+                            <ActivityIndicator
+                                size="small"
+                                color={colors.primary}
+                            />
                         ) : (
-                            <Plus size={14} color="#4C5FAB" />
+                            <Plus size={14} color={colors.primary} />
                         )}
-                        <Text className="text-[12px] font-kumbhBold text-primary">
-                            Add member
+                        <Text className="text-[12px] font-kumbhBold text-primary dark:text-[#93A8FF]">
+                            Add
                         </Text>
                     </Pressable>
                 )}
@@ -1482,15 +1466,16 @@ export default function ChannelInfoScreen() {
                 edges={
                     isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
                 }
-                className="flex-1 bg-[#F5F7FB]"
+                className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
             >
+                <StatusBar style={isDark ? "light" : "dark"} />
                 <PlatformAdaptiveHeader
                     title="Channel Info"
                     backgroundColor="#F5F7FB"
                 />
                 <View className="flex-1 items-center justify-center">
-                    <ActivityIndicator color="#4C5FAB" />
-                    <Text className="text-[#6B7280] mt-3 font-kumbh">
+                    <ActivityIndicator color={colors.primary} />
+                    <Text className="text-[#6B7280] dark:text-slate-400 mt-3 font-kumbh">
                         Loading channel…
                     </Text>
                 </View>
@@ -1503,8 +1488,9 @@ export default function ChannelInfoScreen() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
+            <StatusBar style={isDark ? "light" : "dark"} />
             <PlatformAdaptiveHeader
                 title="Channel Info"
                 backgroundColor="#F5F7FB"
@@ -1515,7 +1501,7 @@ export default function ChannelInfoScreen() {
                 keyExtractor={(m) => m.id}
                 ListHeaderComponent={header}
                 showsVerticalScrollIndicator={false}
-                renderItem={({ item }) => {
+                renderItem={({ item, index }) => {
                     const memberRole = (item.role ?? "").toLowerCase();
                     const isPrivileged = isAdminLikeRole(memberRole);
                     const isSelf = meId === item.id;
@@ -1525,9 +1511,8 @@ export default function ChannelInfoScreen() {
                     return (
                         <RowMember
                             item={item}
-                            onPress={() => {
-                                // e.g., router.push({ pathname: "/(staff)/users/[userId]", params: { userId: item.id }});
-                            }}
+                            isFirst={index === 0}
+                            isLast={index === members.length - 1}
                             canRemove={canRemoveMember}
                             isRemoving={removingId === item.id}
                             onRemove={() => confirmRemove(item)}
@@ -1538,20 +1523,21 @@ export default function ChannelInfoScreen() {
                     <RefreshControl
                         refreshing={refreshing}
                         onRefresh={onRefresh}
+                        tintColor={colors.primary}
                     />
                 }
                 contentContainerStyle={{
-                    paddingBottom: canManageMembers ? 96 : 28,
+                    paddingBottom: Math.max(insets.bottom, 24) + 12,
                 }}
                 ListEmptyComponent={
-                    <View className="mx-4 mt-1 rounded-[28px] bg-white border border-gray-100 px-6 py-12 items-center">
-                        <View className="h-12 w-12 rounded-2xl bg-[#EEF2FF] items-center justify-center mb-3">
-                            <UsersRound size={22} color={PRIMARY} />
+                    <View className="mx-4 mt-1 rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-6 py-10 items-center">
+                        <View className="h-11 w-11 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mb-2.5">
+                            <UsersRound size={20} color={colors.primary} />
                         </View>
-                        <Text className="text-[#111827] font-kumbhBold text-[15px]">
-                            No members found
+                        <Text className="text-[#111827] dark:text-slate-50 font-kumbhBold text-[15px]">
+                            No members yet
                         </Text>
-                        <Text className="text-[#6B7280] mt-1 text-center font-kumbh text-[13px]">
+                        <Text className="text-[#6B7280] dark:text-slate-400 mt-1 text-center font-kumbh text-[13px]">
                             Added members will appear here.
                         </Text>
                     </View>
@@ -1564,21 +1550,6 @@ export default function ChannelInfoScreen() {
                 title="Add member to channel"
                 options={addUserOptions}
             />
-            {canManageMembers && (
-                <View className="absolute bottom-6 right-6">
-                    <Pressable
-                        onPress={handleOpenAddMember}
-                        disabled={isAddingMember}
-                        className="h-14 w-14 rounded-full bg-primary items-center justify-center shadow-lg"
-                    >
-                        {isAddingMember ? (
-                            <ActivityIndicator size="small" color="#fff" />
-                        ) : (
-                            <Plus size={26} color="#fff" />
-                        )}
-                    </Pressable>
-                </View>
-            )}
         </SafeAreaView>
     );
 }

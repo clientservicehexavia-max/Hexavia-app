@@ -30,6 +30,7 @@ import Field from "@/components/admin/Field";
 import PlatformAdaptiveHeader from "@/components/common/PlatformAdaptiveHeader";
 import HexButton from "@/components/ui/HexButton";
 import { showError, showPromise, showSuccess } from "@/components/ui/toast";
+import { useAppTheme } from "@/hooks/useAppTheme";
 import { fetchAdminUsers } from "@/redux/admin/admin.thunks";
 import { useAppDispatch } from "@/store/hooks";
 import {
@@ -103,6 +104,7 @@ function generatePassword(length = 12) {
 export default function CreateTeamMemberScreen() {
     const router = useRouter();
     const dispatch = useAppDispatch();
+    const { isDark, colors } = useAppTheme();
     const isIOS = Platform.OS === "ios";
     const [generatedPassword, setGeneratedPassword] = useState(() =>
         generatePassword(),
@@ -196,7 +198,7 @@ export default function CreateTeamMemberScreen() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-white"
+            className="flex-1 bg-white dark:bg-[#0B1120]"
         >
             <PlatformAdaptiveHeader title="Add Team Member" />
 
@@ -214,10 +216,10 @@ export default function CreateTeamMemberScreen() {
                     keyboardShouldPersistTaps="handled"
                 >
                     <View className="mb-6 rounded-2xl bg-primary-50 border border-primary-100 p-4">
-                        <Text className="text-xl font-kumbhBold text-text">
+                        <Text className="text-xl font-kumbhBold text-text dark:text-slate-50">
                             Create a team account
                         </Text>
-                        <Text className="mt-1 text-gray-600 font-kumbh">
+                        <Text className="mt-1 text-gray-600 dark:text-slate-300 font-kumbh">
                             Use the same details as a normal account signup. The
                             password is generated automatically.
                         </Text>
@@ -230,26 +232,30 @@ export default function CreateTeamMemberScreen() {
                             render={({
                                 field: { onChange, onBlur, value },
                             }) => (
-                                <View className="w-full h-14 px-4 rounded-xl bg-gray-100 flex-row items-center">
-                                    <User size={18} color="#6B7280" />
+                                <View className="w-full h-14 px-4 rounded-xl bg-gray-100 dark:bg-[#1D263B] flex-row items-center">
+                                    <User size={18} color={colors.iconMuted} />
                                     <TextInput
                                         placeholder="Enter full name"
-                                        placeholderTextColor="#9CA3AF"
+                                        placeholderTextColor={colors.placeholder}
+                                        keyboardAppearance={
+                                            isDark ? "dark" : "light"
+                                        }
                                         onBlur={onBlur}
                                         onChangeText={onChange}
                                         value={value}
                                         autoCapitalize="words"
-                                        className="flex-1 h-full ml-2 text-black font-kumbh py-0 text-[16px] leading-[20px]"
+                                        className="flex-1 h-full ml-2 text-black dark:text-slate-50 font-kumbh py-0 text-[16px] leading-[20px]"
                                         style={{
                                             paddingVertical: 0,
                                             height: 56,
+                                            color: colors.text,
                                         }}
                                     />
                                 </View>
                             )}
                         />
                         {errors.fullname ? (
-                            <Text className="mt-1 text-xs font-kumbh text-red-500">
+                            <Text className="mt-1 text-xs font-kumbh text-red-500 dark:text-red-400">
                                 {errors.fullname.message}
                             </Text>
                         ) : null}
@@ -262,26 +268,30 @@ export default function CreateTeamMemberScreen() {
                             render={({
                                 field: { onChange, onBlur, value },
                             }) => (
-                                <View className="w-full h-14 px-4 rounded-xl bg-gray-100 flex-row items-center">
-                                    <AtSign size={18} color="#6B7280" />
+                                <View className="w-full h-14 px-4 rounded-xl bg-gray-100 dark:bg-[#1D263B] flex-row items-center">
+                                    <AtSign size={18} color={colors.iconMuted} />
                                     <TextInput
                                         placeholder="Enter username"
-                                        placeholderTextColor="#9CA3AF"
+                                        placeholderTextColor={colors.placeholder}
+                                        keyboardAppearance={
+                                            isDark ? "dark" : "light"
+                                        }
                                         onBlur={onBlur}
                                         onChangeText={onChange}
                                         value={value}
                                         autoCapitalize="none"
-                                        className="flex-1 h-full ml-2 text-black font-kumbh py-0 text-[16px] leading-[20px]"
+                                        className="flex-1 h-full ml-2 text-black dark:text-slate-50 font-kumbh py-0 text-[16px] leading-[20px]"
                                         style={{
                                             paddingVertical: 0,
                                             height: 56,
+                                            color: colors.text,
                                         }}
                                     />
                                 </View>
                             )}
                         />
                         {errors.username ? (
-                            <Text className="mt-1 text-xs font-kumbh text-red-500">
+                            <Text className="mt-1 text-xs font-kumbh text-red-500 dark:text-red-400">
                                 {errors.username.message}
                             </Text>
                         ) : null}
@@ -294,27 +304,31 @@ export default function CreateTeamMemberScreen() {
                             render={({
                                 field: { onChange, onBlur, value },
                             }) => (
-                                <View className="w-full h-14 px-4 rounded-xl bg-gray-100 flex-row items-center">
-                                    <Mail size={18} color="#6B7280" />
+                                <View className="w-full h-14 px-4 rounded-xl bg-gray-100 dark:bg-[#1D263B] flex-row items-center">
+                                    <Mail size={18} color={colors.iconMuted} />
                                     <TextInput
                                         placeholder="Enter email"
-                                        placeholderTextColor="#9CA3AF"
+                                        placeholderTextColor={colors.placeholder}
+                                        keyboardAppearance={
+                                            isDark ? "dark" : "light"
+                                        }
                                         onBlur={onBlur}
                                         onChangeText={onChange}
                                         value={value}
                                         keyboardType="email-address"
                                         autoCapitalize="none"
-                                        className="flex-1 h-full ml-2 text-black font-kumbh py-0 text-[16px] leading-[20px]"
+                                        className="flex-1 h-full ml-2 text-black dark:text-slate-50 font-kumbh py-0 text-[16px] leading-[20px]"
                                         style={{
                                             paddingVertical: 0,
                                             height: 56,
+                                            color: colors.text,
                                         }}
                                     />
                                 </View>
                             )}
                         />
                         {errors.email ? (
-                            <Text className="mt-1 text-xs font-kumbh text-red-500">
+                            <Text className="mt-1 text-xs font-kumbh text-red-500 dark:text-red-400">
                                 {errors.email.message}
                             </Text>
                         ) : null}
@@ -327,27 +341,31 @@ export default function CreateTeamMemberScreen() {
                             render={({
                                 field: { onChange, onBlur, value },
                             }) => (
-                                <View className="w-full h-14 px-4 rounded-xl bg-gray-100 flex-row items-center">
-                                    <Phone size={18} color="#6B7280" />
+                                <View className="w-full h-14 px-4 rounded-xl bg-gray-100 dark:bg-[#1D263B] flex-row items-center">
+                                    <Phone size={18} color={colors.iconMuted} />
                                     <TextInput
                                         placeholder="Enter phone number"
-                                        placeholderTextColor="#9CA3AF"
+                                        placeholderTextColor={colors.placeholder}
+                                        keyboardAppearance={
+                                            isDark ? "dark" : "light"
+                                        }
                                         onBlur={onBlur}
                                         onChangeText={onChange}
                                         value={value}
                                         keyboardType="phone-pad"
                                         autoCapitalize="none"
-                                        className="flex-1 h-full ml-2 text-black font-kumbh py-0 text-[16px] leading-[20px]"
+                                        className="flex-1 h-full ml-2 text-black dark:text-slate-50 font-kumbh py-0 text-[16px] leading-[20px]"
                                         style={{
                                             paddingVertical: 0,
                                             height: 56,
+                                            color: colors.text,
                                         }}
                                     />
                                 </View>
                             )}
                         />
                         {errors.phoneNumber ? (
-                            <Text className="mt-1 text-xs font-kumbh text-red-500">
+                            <Text className="mt-1 text-xs font-kumbh text-red-500 dark:text-red-400">
                                 {errors.phoneNumber.message}
                             </Text>
                         ) : null}
@@ -360,14 +378,14 @@ export default function CreateTeamMemberScreen() {
                             render={({ field: { value, onChange } }) => (
                                 <Pressable
                                     onPress={() => setBirthdayPickerVisible(true)}
-                                    className="flex-row items-center justify-between rounded-xl bg-gray-100 px-4 py-4"
+                                    className="flex-row items-center justify-between rounded-xl bg-gray-100 dark:bg-[#1D263B] px-4 py-4"
                                 >
                                     <Text
-                                        className={`font-kumbh ${value ? "text-black" : "text-gray-500"}`}
+                                        className={`font-kumbh ${value ? "text-black dark:text-slate-50" : "text-gray-500 dark:text-slate-400"}`}
                                     >
                                         {value || "Select date of birth"}
                                     </Text>
-                                    <CalendarDays size={18} color="#6B7280" />
+                                    <CalendarDays size={18} color={colors.iconMuted} />
                                 </Pressable>
                             )}
                         />
@@ -387,49 +405,49 @@ export default function CreateTeamMemberScreen() {
                     </Field>
 
                     <Field label="Generated password">
-                        <View className="rounded-2xl bg-gray-100 border border-gray-200 px-4 py-4">
+                        <View className="rounded-2xl bg-gray-100 dark:bg-[#1D263B] border border-gray-200 dark:border-[#27344E] px-4 py-4">
                             <View className="flex-row items-center justify-between gap-3">
                                 <Text
-                                    className="flex-1 text-base text-text font-kumbhBold"
+                                    className="flex-1 text-base text-text dark:text-slate-50 font-kumbhBold"
                                     numberOfLines={1}
                                 >
                                     {generatedPassword}
                                 </Text>
                                 <Pressable
                                     onPress={copyPassword}
-                                    className="w-10 h-10 rounded-full bg-white border border-gray-200 items-center justify-center"
+                                    className="w-10 h-10 rounded-full bg-white dark:bg-[#151D30] border border-gray-200 dark:border-[#27344E] items-center justify-center"
                                     hitSlop={8}
                                 >
-                                    <Copy size={18} color="#111827" />
+                                    <Copy size={18} color={colors.text} />
                                 </Pressable>
                                 <Pressable
                                     onPress={regeneratePassword}
-                                    className="w-10 h-10 rounded-full bg-white border border-gray-200 items-center justify-center"
+                                    className="w-10 h-10 rounded-full bg-white dark:bg-[#151D30] border border-gray-200 dark:border-[#27344E] items-center justify-center"
                                     hitSlop={8}
                                 >
-                                    <RefreshCcw size={18} color="#111827" />
+                                    <RefreshCcw size={18} color={colors.text} />
                                 </Pressable>
                             </View>
-                            <Text className="mt-2 text-xs text-gray-500 font-kumbh">
+                            <Text className="mt-2 text-xs text-gray-500 dark:text-slate-400 font-kumbh">
                                 {generatedPasswordHint}
                             </Text>
                         </View>
                     </Field>
 
                     {createdMember ? (
-                        <View className="mt-6 rounded-2xl border border-green-200 bg-green-50 p-4">
+                        <View className="mt-6 rounded-2xl border border-green-200 dark:border-green-800/70 bg-green-50 dark:bg-emerald-950/50 p-4">
                             <Text className="text-lg font-kumbhBold text-green-900">
                                 Team member created
                             </Text>
-                            <Text className="mt-1 text-sm text-green-800 font-kumbh">
+                            <Text className="mt-1 text-sm text-green-800 dark:text-emerald-300 font-kumbh">
                                 {createdMember.fullname} ({createdMember.email})
                             </Text>
-                            <Text className="mt-3 text-sm text-green-800 font-kumbh">
+                            <Text className="mt-3 text-sm text-green-800 dark:text-emerald-300 font-kumbh">
                                 Password:
                             </Text>
-                            <View className="mt-2 flex-row items-center justify-between gap-3 rounded-xl bg-white border border-green-200 px-4 py-3">
+                            <View className="mt-2 flex-row items-center justify-between gap-3 rounded-xl bg-white dark:bg-[#151D30] border border-green-200 dark:border-green-800/70 px-4 py-3">
                                 <Text
-                                    className="flex-1 text-base font-kumbhBold text-text"
+                                    className="flex-1 text-base font-kumbhBold text-text dark:text-slate-50"
                                     numberOfLines={1}
                                 >
                                     {createdMember.password}
@@ -443,13 +461,13 @@ export default function CreateTeamMemberScreen() {
                                             "Created password copied to clipboard",
                                         );
                                     }}
-                                    className="w-10 h-10 rounded-full bg-gray-100 border border-gray-200 items-center justify-center"
+                                    className="w-10 h-10 rounded-full bg-gray-100 dark:bg-[#1D263B] border border-gray-200 dark:border-[#27344E] items-center justify-center"
                                     hitSlop={8}
                                 >
-                                    <Copy size={18} color="#111827" />
+                                    <Copy size={18} color={colors.text} />
                                 </Pressable>
                             </View>
-                            <Text className="mt-2 text-xs text-green-700 font-kumbh">
+                            <Text className="mt-2 text-xs text-green-700 dark:text-emerald-300 font-kumbh">
                                 Share this password securely with the team
                                 member.
                             </Text>

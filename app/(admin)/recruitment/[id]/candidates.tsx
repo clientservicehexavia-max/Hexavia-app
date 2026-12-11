@@ -43,7 +43,7 @@ export default function RecruitmentCandidatesScreen() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             <PlatformAdaptiveHeader
                 title="Candidates"
@@ -77,28 +77,28 @@ export default function RecruitmentCandidatesScreen() {
                 showsVerticalScrollIndicator={false}
             >
                 {recruitment ? (
-                    <View className="mb-4 flex-row items-center justify-between rounded-[24px] border border-gray-100 bg-white p-4">
+                    <View className="mb-4 flex-row items-center justify-between rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4">
                         <View className="flex-1 flex-row items-center pr-3">
-                            <View className="mr-3 h-10 w-10 items-center justify-center rounded-2xl bg-[#EEF2FF]">
+                            <View className="mr-3 h-10 w-10 items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]">
                                 <Users size={18} color="#4C5FAB" />
                             </View>
                             <View className="flex-1">
                                 <Text
-                                    className="text-sm font-kumbhBold text-[#111827]"
+                                    className="text-sm font-kumbhBold text-[#111827] dark:text-slate-50"
                                     numberOfLines={1}
                                 >
                                     {recruitment.position}
                                 </Text>
                                 <Text
-                                    className="mt-0.5 text-xs font-kumbh text-[#6B7280]"
+                                    className="mt-0.5 text-xs font-kumbh text-[#6B7280] dark:text-slate-400"
                                     numberOfLines={1}
                                 >
                                     {recruitment.clientName || "Campaign"}
                                 </Text>
                             </View>
                         </View>
-                        <View className="rounded-full bg-[#EEF2FF] px-3 py-1">
-                            <Text className="text-xs font-kumbhBold text-[#4C5FAB]">
+                        <View className="rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-3 py-1">
+                            <Text className="text-xs font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                 {recruitment.candidates?.length || 0}
                             </Text>
                         </View>
@@ -112,8 +112,8 @@ export default function RecruitmentCandidatesScreen() {
                 ) : null}
 
                 {error ? (
-                    <View className="mb-3 rounded-2xl border border-red-100 bg-red-50 p-3.5">
-                        <Text className="text-sm font-kumbh text-red-700">
+                    <View className="mb-3 rounded-2xl border border-red-100 dark:border-red-900/60 bg-red-50 dark:bg-red-950/50 p-3.5">
+                        <Text className="text-sm font-kumbh text-red-700 dark:text-red-300">
                             {error}
                         </Text>
                     </View>
@@ -153,14 +153,14 @@ export default function RecruitmentCandidatesScreen() {
                         ))}
                     </View>
                 ) : !loading ? (
-                    <View className="items-center rounded-[24px] border border-gray-100 bg-white px-6 py-10">
-                        <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF]">
+                    <View className="items-center rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] px-6 py-10">
+                        <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]">
                             <Users size={22} color="#4C5FAB" />
                         </View>
-                        <Text className="text-base font-kumbhBold text-[#111827]">
+                        <Text className="text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                             No candidates yet
                         </Text>
-                        <Text className="mt-1 text-center text-sm font-kumbh text-[#6B7280]">
+                        <Text className="mt-1 text-center text-sm font-kumbh text-[#6B7280] dark:text-slate-400">
                             Add candidates to track their progress through this
                             hiring pipeline.
                         </Text>

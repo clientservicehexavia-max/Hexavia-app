@@ -49,6 +49,7 @@ import {
     View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 const sections = [
     "Initial Contact",
@@ -133,6 +134,7 @@ const formatActivityLogEntry = (entry: string) => {
 };
 
 export default function CandidateDetailScreen() {
+    const { colors } = useAppTheme();
     const isIOS = Platform.OS === "ios";
     const router = useRouter();
     const params = useLocalSearchParams();
@@ -459,18 +461,18 @@ export default function CandidateDetailScreen() {
                         ? ["left", "right"]
                         : ["top", "left", "right", "bottom"]
                 }
-                className="flex-1 bg-[#F5F7FB]"
+                className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
             >
                 <PlatformAdaptiveHeader
                     title="Candidate Details"
                     backgroundColor="#F5F7FB"
                 />
                 <View className="flex-1 items-center justify-center px-6">
-                    <View className="w-full items-center rounded-[24px] border border-gray-100 bg-white p-8">
-                        <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF]">
+                    <View className="w-full items-center rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-8">
+                        <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]">
                             <UserRound size={22} color="#4C5FAB" />
                         </View>
-                        <Text className="text-base font-kumbhBold text-[#111827]">
+                        <Text className="text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                             Candidate not found
                         </Text>
                     </View>
@@ -484,7 +486,7 @@ export default function CandidateDetailScreen() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             <PlatformAdaptiveHeader
                 title="Candidate Details"
@@ -502,7 +504,7 @@ export default function CandidateDetailScreen() {
                                     },
                                 })
                             }
-                            className="h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white"
+                            className="h-10 w-10 items-center justify-center rounded-full border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                             hitSlop={8}
                         >
                             <Pencil size={18} color="#4C5FAB" />
@@ -531,45 +533,45 @@ export default function CandidateDetailScreen() {
                 }}
                 showsVerticalScrollIndicator={false}
             >
-                <View className="mb-4 rounded-[28px] border border-gray-100 bg-white p-5">
+                <View className="mb-4 rounded-[28px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-5">
                     <View className="flex-row items-center justify-between gap-3">
                         <View className="flex-1 flex-row items-center">
-                            <View className="mr-3.5 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF]">
-                                <Text className="text-base font-kumbhBold text-[#4C5FAB]">
+                            <View className="mr-3.5 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]">
+                                <Text className="text-base font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                     {candidateInitials}
                                 </Text>
                             </View>
                             <View className="flex-1">
                                 <Text
-                                    className="text-xl font-kumbhBold text-[#111827]"
+                                    className="text-xl font-kumbhBold text-[#111827] dark:text-slate-50"
                                     numberOfLines={2}
                                 >
                                     {candidate.fullName}
                                 </Text>
                                 {candidate.recruiter ? (
-                                    <Text className="mt-0.5 text-xs font-kumbh text-[#6B7280]">
+                                    <Text className="mt-0.5 text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                                         Recruiter: {candidate.recruiter}
                                     </Text>
                                 ) : null}
                             </View>
                         </View>
-                        <View className="rounded-full bg-[#EEF2FF] px-3 py-1.5">
-                            <Text className="text-xs font-kumbhBold text-[#4C5FAB]">
+                        <View className="rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-3 py-1.5">
+                            <Text className="text-xs font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                 {workflowStage}
                             </Text>
                         </View>
                     </View>
 
-                    <View className="mt-4 gap-2.5 rounded-2xl bg-[#F5F7FB] p-4">
+                    <View className="mt-4 gap-2.5 rounded-2xl bg-[#F5F7FB] dark:bg-[#1D263B] p-4">
                         <View className="flex-row items-center justify-between gap-3">
                             <View className="flex-row items-center gap-2">
-                                <Mail size={14} color="#6B7280" />
-                                <Text className="text-xs font-kumbh text-[#6B7280]">
+                                <Mail size={14} color={colors.iconMuted} />
+                                <Text className="text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                                     Email
                                 </Text>
                             </View>
                             <Text
-                                className="flex-1 text-right text-xs font-kumbhBold text-[#111827]"
+                                className="flex-1 text-right text-xs font-kumbhBold text-[#111827] dark:text-slate-50"
                                 numberOfLines={1}
                             >
                                 {candidate.email || "No email"}
@@ -578,48 +580,48 @@ export default function CandidateDetailScreen() {
 
                         <View className="flex-row items-center justify-between gap-3">
                             <View className="flex-row items-center gap-2">
-                                <Phone size={14} color="#6B7280" />
-                                <Text className="text-xs font-kumbh text-[#6B7280]">
+                                <Phone size={14} color={colors.iconMuted} />
+                                <Text className="text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                                     Phone
                                 </Text>
                             </View>
-                            <Text className="text-xs font-kumbhBold text-[#111827]">
+                            <Text className="text-xs font-kumbhBold text-[#111827] dark:text-slate-50">
                                 {candidate.phone || "—"}
                             </Text>
                         </View>
 
                         <View className="flex-row items-center justify-between gap-3">
                             <View className="flex-row items-center gap-2">
-                                <MapPin size={14} color="#6B7280" />
-                                <Text className="text-xs font-kumbh text-[#6B7280]">
+                                <MapPin size={14} color={colors.iconMuted} />
+                                <Text className="text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                                     Location
                                 </Text>
                             </View>
-                            <Text className="text-xs font-kumbhBold text-[#111827]">
+                            <Text className="text-xs font-kumbhBold text-[#111827] dark:text-slate-50">
                                 {candidate.location || "—"}
                             </Text>
                         </View>
 
                         <View className="flex-row items-center justify-between gap-3">
                             <View className="flex-row items-center gap-2">
-                                <UserRound size={14} color="#6B7280" />
-                                <Text className="text-xs font-kumbh text-[#6B7280]">
+                                <UserRound size={14} color={colors.iconMuted} />
+                                <Text className="text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                                     Age
                                 </Text>
                             </View>
-                            <Text className="text-xs font-kumbhBold text-[#111827]">
+                            <Text className="text-xs font-kumbhBold text-[#111827] dark:text-slate-50">
                                 {candidate.age || "—"}
                             </Text>
                         </View>
 
                         <View className="flex-row items-center justify-between gap-3">
                             <View className="flex-row items-center gap-2">
-                                <Clock size={14} color="#6B7280" />
-                                <Text className="text-xs font-kumbh text-[#6B7280]">
+                                <Clock size={14} color={colors.iconMuted} />
+                                <Text className="text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                                     Experience
                                 </Text>
                             </View>
-                            <Text className="text-xs font-kumbhBold text-[#111827]">
+                            <Text className="text-xs font-kumbhBold text-[#111827] dark:text-slate-50">
                                 {candidate.yearsExperience
                                     ? `${candidate.yearsExperience} yrs`
                                     : "—"}
@@ -628,11 +630,11 @@ export default function CandidateDetailScreen() {
                     </View>
                 </View>
 
-                <View className="mb-4 rounded-[24px] border border-gray-100 bg-white p-4">
-                    <Text className="text-base font-kumbhBold text-[#111827]">
+                <View className="mb-4 rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4">
+                    <Text className="text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                         Current Stage
                     </Text>
-                    <Text className="mb-3 mt-1 text-xs font-kumbh text-[#6B7280]">
+                    <Text className="mb-3 mt-1 text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                         Choose the candidate's overall stage in the hiring
                         pipeline. This is the main status shown in the
                         candidates list.
@@ -647,14 +649,14 @@ export default function CandidateDetailScreen() {
                                     className={`rounded-full border px-3.5 py-2 ${
                                         active
                                             ? "border-[#4C5FAB] bg-[#4C5FAB]"
-                                            : "border-gray-200 bg-[#F5F7FB]"
+                                            : "border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B]"
                                     }`}
                                 >
                                     <Text
                                         className={`text-xs font-kumbhBold ${
                                             active
                                                 ? "text-white"
-                                                : "text-[#374151]"
+                                                : "text-[#374151] dark:text-slate-200"
                                         }`}
                                     >
                                         {status}
@@ -665,11 +667,11 @@ export default function CandidateDetailScreen() {
                     </View>
                 </View>
 
-                <View className="mb-4 rounded-[24px] border border-gray-100 bg-white p-4">
-                    <Text className="text-base font-kumbhBold text-[#111827]">
+                <View className="mb-4 rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4">
+                    <Text className="text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                         Recruitment Workflow
                     </Text>
-                    <Text className="mb-3 mt-1 text-xs font-kumbh text-[#6B7280]">
+                    <Text className="mb-3 mt-1 text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                         Track the candidate through each hiring step. Open a
                         section to log updates, dates, responses, or notes for
                         that stage. Changes are only saved when you tap Save
@@ -680,15 +682,15 @@ export default function CandidateDetailScreen() {
                         return (
                             <View
                                 key={section}
-                                className="mb-2.5 overflow-hidden rounded-2xl border border-gray-200 bg-white"
+                                className="mb-2.5 overflow-hidden rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                             >
                                 <Pressable
                                     onPress={() =>
                                         setOpenSection(isOpen ? null : section)
                                     }
-                                    className="flex-row items-center justify-between bg-[#F5F7FB] px-4 py-3.5"
+                                    className="flex-row items-center justify-between bg-[#F5F7FB] dark:bg-[#1D263B] px-4 py-3.5"
                                 >
-                                    <Text className="text-sm font-kumbhBold text-[#111827]">
+                                    <Text className="text-sm font-kumbhBold text-[#111827] dark:text-slate-50">
                                         {section}
                                     </Text>
                                     {isOpen ? (
@@ -696,15 +698,15 @@ export default function CandidateDetailScreen() {
                                     ) : (
                                         <ChevronDown
                                             size={16}
-                                            color="#6B7280"
+                                            color={colors.iconMuted}
                                         />
                                     )}
                                 </Pressable>
                                 {isOpen ? (
-                                    <View className="border-t border-gray-100 bg-white p-4">
+                                    <View className="border-t border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4">
                                         {section === "Initial Contact" ? (
                                             <>
-                                                <Text className="mb-2 text-xs font-kumbhBold text-[#6B7280]">
+                                                <Text className="mb-2 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                                     Status
                                                 </Text>
                                                 <Pressable
@@ -714,25 +716,25 @@ export default function CandidateDetailScreen() {
                                                             initialContactStatusOptions,
                                                         )
                                                     }
-                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4"
+                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4"
                                                 >
                                                     <Text
-                                                        className={`text-sm font-kumbh ${workflowDraft.contactStatus ? "text-[#111827]" : "text-[#9CA3AF]"}`}
+                                                        className={`text-sm font-kumbh ${workflowDraft.contactStatus ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"}`}
                                                     >
                                                         {workflowDraft.contactStatus ||
                                                             "Select status"}
                                                     </Text>
                                                     <ChevronDown
                                                         size={16}
-                                                        color="#6B7280"
+                                                        color={colors.iconMuted}
                                                     />
                                                 </Pressable>
-                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280]">
+                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                                     Notes
                                                 </Text>
-                                                <View className="min-h-[88px] rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4 py-3">
+                                                <View className="min-h-[88px] rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4 py-3">
                                                     <CustomTextInput
-                                                        className="font-kumbh text-sm text-[#111827]"
+                                                        className="font-kumbh text-sm text-[#111827] dark:text-slate-50"
                                                         multiline
                                                         textAlignVertical="top"
                                                         placeholder="Initial contact notes"
@@ -756,7 +758,7 @@ export default function CandidateDetailScreen() {
 
                                         {section === "Virtual Interview 1" ? (
                                             <>
-                                                <Text className="mb-2 text-xs font-kumbhBold text-[#6B7280]">
+                                                <Text className="mb-2 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                                     Invitation Date
                                                 </Text>
                                                 <Pressable
@@ -765,10 +767,10 @@ export default function CandidateDetailScreen() {
                                                             "interview1InviteDate",
                                                         )
                                                     }
-                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4"
+                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4"
                                                 >
                                                     <Text
-                                                        className={`text-sm font-kumbh ${workflowDraft.interview1InviteDate ? "text-[#111827]" : "text-[#9CA3AF]"}`}
+                                                        className={`text-sm font-kumbh ${workflowDraft.interview1InviteDate ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"}`}
                                                     >
                                                         {workflowDraft.interview1InviteDate ||
                                                             "Select date"}
@@ -778,7 +780,7 @@ export default function CandidateDetailScreen() {
                                                         color="#4C5FAB"
                                                     />
                                                 </Pressable>
-                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280]">
+                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                                     Candidate Response
                                                 </Text>
                                                 <Pressable
@@ -788,20 +790,20 @@ export default function CandidateDetailScreen() {
                                                             interviewResponseOptions,
                                                         )
                                                     }
-                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4"
+                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4"
                                                 >
                                                     <Text
-                                                        className={`text-sm font-kumbh ${workflowDraft.interview1Response ? "text-[#111827]" : "text-[#9CA3AF]"}`}
+                                                        className={`text-sm font-kumbh ${workflowDraft.interview1Response ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"}`}
                                                     >
                                                         {workflowDraft.interview1Response ||
                                                             "Select status"}
                                                     </Text>
                                                     <ChevronDown
                                                         size={16}
-                                                        color="#6B7280"
+                                                        color={colors.iconMuted}
                                                     />
                                                 </Pressable>
-                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280]">
+                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                                     Interview Status
                                                 </Text>
                                                 <Pressable
@@ -811,17 +813,17 @@ export default function CandidateDetailScreen() {
                                                             interviewStatusOptions,
                                                         )
                                                     }
-                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4"
+                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4"
                                                 >
                                                     <Text
-                                                        className={`text-sm font-kumbh ${workflowDraft.interview1Status ? "text-[#111827]" : "text-[#9CA3AF]"}`}
+                                                        className={`text-sm font-kumbh ${workflowDraft.interview1Status ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"}`}
                                                     >
                                                         {workflowDraft.interview1Status ||
                                                             "Select status"}
                                                     </Text>
                                                     <ChevronDown
                                                         size={16}
-                                                        color="#6B7280"
+                                                        color={colors.iconMuted}
                                                     />
                                                 </Pressable>
                                             </>
@@ -829,7 +831,7 @@ export default function CandidateDetailScreen() {
 
                                         {section === "Virtual Interview 2" ? (
                                             <>
-                                                <Text className="mb-2 text-xs font-kumbhBold text-[#6B7280]">
+                                                <Text className="mb-2 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                                     Invitation Date
                                                 </Text>
                                                 <Pressable
@@ -838,10 +840,10 @@ export default function CandidateDetailScreen() {
                                                             "interview2InviteDate",
                                                         )
                                                     }
-                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4"
+                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4"
                                                 >
                                                     <Text
-                                                        className={`text-sm font-kumbh ${workflowDraft.interview2InviteDate ? "text-[#111827]" : "text-[#9CA3AF]"}`}
+                                                        className={`text-sm font-kumbh ${workflowDraft.interview2InviteDate ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"}`}
                                                     >
                                                         {workflowDraft.interview2InviteDate ||
                                                             "Select date"}
@@ -851,7 +853,7 @@ export default function CandidateDetailScreen() {
                                                         color="#4C5FAB"
                                                     />
                                                 </Pressable>
-                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280]">
+                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                                     Candidate Response
                                                 </Text>
                                                 <Pressable
@@ -861,20 +863,20 @@ export default function CandidateDetailScreen() {
                                                             interviewResponseOptions,
                                                         )
                                                     }
-                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4"
+                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4"
                                                 >
                                                     <Text
-                                                        className={`text-sm font-kumbh ${workflowDraft.interview2Response ? "text-[#111827]" : "text-[#9CA3AF]"}`}
+                                                        className={`text-sm font-kumbh ${workflowDraft.interview2Response ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"}`}
                                                     >
                                                         {workflowDraft.interview2Response ||
                                                             "Select status"}
                                                     </Text>
                                                     <ChevronDown
                                                         size={16}
-                                                        color="#6B7280"
+                                                        color={colors.iconMuted}
                                                     />
                                                 </Pressable>
-                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280]">
+                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                                     Interview Status
                                                 </Text>
                                                 <Pressable
@@ -884,17 +886,17 @@ export default function CandidateDetailScreen() {
                                                             interviewStatusOptions,
                                                         )
                                                     }
-                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4"
+                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4"
                                                 >
                                                     <Text
-                                                        className={`text-sm font-kumbh ${workflowDraft.interview2Status ? "text-[#111827]" : "text-[#9CA3AF]"}`}
+                                                        className={`text-sm font-kumbh ${workflowDraft.interview2Status ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"}`}
                                                     >
                                                         {workflowDraft.interview2Status ||
                                                             "Select status"}
                                                     </Text>
                                                     <ChevronDown
                                                         size={16}
-                                                        color="#6B7280"
+                                                        color={colors.iconMuted}
                                                     />
                                                 </Pressable>
                                             </>
@@ -902,7 +904,7 @@ export default function CandidateDetailScreen() {
 
                                         {section === "Physical Interview" ? (
                                             <>
-                                                <Text className="mb-2 text-xs font-kumbhBold text-[#6B7280]">
+                                                <Text className="mb-2 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                                     Interview Date
                                                 </Text>
                                                 <Pressable
@@ -911,10 +913,10 @@ export default function CandidateDetailScreen() {
                                                             "physicalInterviewDate",
                                                         )
                                                     }
-                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4"
+                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4"
                                                 >
                                                     <Text
-                                                        className={`text-sm font-kumbh ${workflowDraft.physicalInterviewDate ? "text-[#111827]" : "text-[#9CA3AF]"}`}
+                                                        className={`text-sm font-kumbh ${workflowDraft.physicalInterviewDate ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"}`}
                                                     >
                                                         {workflowDraft.physicalInterviewDate ||
                                                             "Select date"}
@@ -924,7 +926,7 @@ export default function CandidateDetailScreen() {
                                                         color="#4C5FAB"
                                                     />
                                                 </Pressable>
-                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280]">
+                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                                     Candidate Response
                                                 </Text>
                                                 <Pressable
@@ -934,20 +936,20 @@ export default function CandidateDetailScreen() {
                                                             interviewResponseOptions,
                                                         )
                                                     }
-                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4"
+                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4"
                                                 >
                                                     <Text
-                                                        className={`text-sm font-kumbh ${workflowDraft.physicalInterviewResponse ? "text-[#111827]" : "text-[#9CA3AF]"}`}
+                                                        className={`text-sm font-kumbh ${workflowDraft.physicalInterviewResponse ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"}`}
                                                     >
                                                         {workflowDraft.physicalInterviewResponse ||
                                                             "Select status"}
                                                     </Text>
                                                     <ChevronDown
                                                         size={16}
-                                                        color="#6B7280"
+                                                        color={colors.iconMuted}
                                                     />
                                                 </Pressable>
-                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280]">
+                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                                     Interview Status
                                                 </Text>
                                                 <Pressable
@@ -957,17 +959,17 @@ export default function CandidateDetailScreen() {
                                                             interviewStatusOptions,
                                                         )
                                                     }
-                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4"
+                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4"
                                                 >
                                                     <Text
-                                                        className={`text-sm font-kumbh ${workflowDraft.physicalInterviewStatus ? "text-[#111827]" : "text-[#9CA3AF]"}`}
+                                                        className={`text-sm font-kumbh ${workflowDraft.physicalInterviewStatus ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"}`}
                                                     >
                                                         {workflowDraft.physicalInterviewStatus ||
                                                             "Select status"}
                                                     </Text>
                                                     <ChevronDown
                                                         size={16}
-                                                        color="#6B7280"
+                                                        color={colors.iconMuted}
                                                     />
                                                 </Pressable>
                                             </>
@@ -975,12 +977,12 @@ export default function CandidateDetailScreen() {
 
                                         {section === "Salary Negotiation" ? (
                                             <>
-                                                <Text className="mb-2 text-xs font-kumbhBold text-[#6B7280]">
+                                                <Text className="mb-2 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                                     Candidate Salary Expectation
                                                 </Text>
-                                                <View className="h-12 justify-center rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4">
+                                                <View className="h-12 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4">
                                                     <CustomTextInput
-                                                        className="font-kumbh text-sm text-[#111827]"
+                                                        className="font-kumbh text-sm text-[#111827] dark:text-slate-50"
                                                         placeholder="Expected salary"
                                                         value={
                                                             workflowDraft.salaryExpectation ||
@@ -997,12 +999,12 @@ export default function CandidateDetailScreen() {
                                                         }
                                                     />
                                                 </View>
-                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280]">
+                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                                     Company Offer
                                                 </Text>
-                                                <View className="h-12 justify-center rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4">
+                                                <View className="h-12 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4">
                                                     <CustomTextInput
-                                                        className="font-kumbh text-sm text-[#111827]"
+                                                        className="font-kumbh text-sm text-[#111827] dark:text-slate-50"
                                                         placeholder="Offered amount"
                                                         value={
                                                             workflowDraft.companyOffer ||
@@ -1019,12 +1021,12 @@ export default function CandidateDetailScreen() {
                                                         }
                                                     />
                                                 </View>
-                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280]">
+                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                                     Final Agreed Salary
                                                 </Text>
-                                                <View className="h-12 justify-center rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4">
+                                                <View className="h-12 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4">
                                                     <CustomTextInput
-                                                        className="font-kumbh text-sm text-[#111827]"
+                                                        className="font-kumbh text-sm text-[#111827] dark:text-slate-50"
                                                         placeholder="Agreed salary"
                                                         value={
                                                             workflowDraft.agreedSalary ||
@@ -1041,7 +1043,7 @@ export default function CandidateDetailScreen() {
                                                         }
                                                     />
                                                 </View>
-                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280]">
+                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                                     Status
                                                 </Text>
                                                 <Pressable
@@ -1051,17 +1053,17 @@ export default function CandidateDetailScreen() {
                                                             salaryStatusOptions,
                                                         )
                                                     }
-                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4"
+                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4"
                                                 >
                                                     <Text
-                                                        className={`text-sm font-kumbh ${workflowDraft.salaryStatus ? "text-[#111827]" : "text-[#9CA3AF]"}`}
+                                                        className={`text-sm font-kumbh ${workflowDraft.salaryStatus ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"}`}
                                                     >
                                                         {workflowDraft.salaryStatus ||
                                                             "Select status"}
                                                     </Text>
                                                     <ChevronDown
                                                         size={16}
-                                                        color="#6B7280"
+                                                        color={colors.iconMuted}
                                                     />
                                                 </Pressable>
                                             </>
@@ -1069,7 +1071,7 @@ export default function CandidateDetailScreen() {
 
                                         {section === "Employment" ? (
                                             <>
-                                                <Text className="mb-2 text-xs font-kumbhBold text-[#6B7280]">
+                                                <Text className="mb-2 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                                     Employment Status
                                                 </Text>
                                                 <Pressable
@@ -1079,20 +1081,20 @@ export default function CandidateDetailScreen() {
                                                             employmentStatusOptions,
                                                         )
                                                     }
-                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4"
+                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4"
                                                 >
                                                     <Text
-                                                        className={`text-sm font-kumbh ${workflowDraft.employmentStatus ? "text-[#111827]" : "text-[#9CA3AF]"}`}
+                                                        className={`text-sm font-kumbh ${workflowDraft.employmentStatus ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"}`}
                                                     >
                                                         {workflowDraft.employmentStatus ||
                                                             "Select status"}
                                                     </Text>
                                                     <ChevronDown
                                                         size={16}
-                                                        color="#6B7280"
+                                                        color={colors.iconMuted}
                                                     />
                                                 </Pressable>
-                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280]">
+                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                                     Start Date
                                                 </Text>
                                                 <Pressable
@@ -1101,10 +1103,10 @@ export default function CandidateDetailScreen() {
                                                             "employmentStartDate",
                                                         )
                                                     }
-                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4"
+                                                    className="h-12 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4"
                                                 >
                                                     <Text
-                                                        className={`text-sm font-kumbh ${workflowDraft.employmentStartDate ? "text-[#111827]" : "text-[#9CA3AF]"}`}
+                                                        className={`text-sm font-kumbh ${workflowDraft.employmentStartDate ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"}`}
                                                     >
                                                         {workflowDraft.employmentStartDate ||
                                                             "Select date"}
@@ -1114,12 +1116,12 @@ export default function CandidateDetailScreen() {
                                                         color="#4C5FAB"
                                                     />
                                                 </Pressable>
-                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280]">
+                                                <Text className="mb-2 mt-3 text-xs font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                                     Notes
                                                 </Text>
-                                                <View className="min-h-[88px] rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4 py-3">
+                                                <View className="min-h-[88px] rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4 py-3">
                                                     <CustomTextInput
-                                                        className="font-kumbh text-sm text-[#111827]"
+                                                        className="font-kumbh text-sm text-[#111827] dark:text-slate-50"
                                                         multiline
                                                         textAlignVertical="top"
                                                         placeholder="Employment notes"
@@ -1151,7 +1153,7 @@ export default function CandidateDetailScreen() {
                             disabled={!hasWorkflowChanges || isSavingWorkflow}
                             className={`mt-2 h-12 flex-row items-center justify-center rounded-2xl ${
                                 !hasWorkflowChanges || isSavingWorkflow
-                                    ? "bg-gray-200"
+                                    ? "bg-gray-200 dark:bg-[#27344E]"
                                     : "bg-[#4C5FAB]"
                             }`}
                         >
@@ -1164,7 +1166,7 @@ export default function CandidateDetailScreen() {
                                 <Text
                                     className={`font-kumbhBold ${
                                         !hasWorkflowChanges
-                                            ? "text-[#6B7280]"
+                                            ? "text-[#6B7280] dark:text-slate-400"
                                             : "text-white"
                                     }`}
                                 >
@@ -1175,15 +1177,15 @@ export default function CandidateDetailScreen() {
                     ) : null}
                 </View>
 
-                <View className="mb-4 rounded-[24px] border border-gray-100 bg-white p-4">
-                    <Text className="mb-3 text-base font-kumbhBold text-[#111827]">
+                <View className="mb-4 rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4">
+                    <Text className="mb-3 text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                         Notes
                     </Text>
                     {canAddCandidateNotes(role) ? (
                         <>
-                            <View className="min-h-[96px] rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4 py-3">
+                            <View className="min-h-[96px] rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4 py-3">
                                 <CustomTextInput
-                                    className="font-kumbh text-sm text-[#111827]"
+                                    className="font-kumbh text-sm text-[#111827] dark:text-slate-50"
                                     multiline
                                     textAlignVertical="top"
                                     value={note}
@@ -1208,9 +1210,9 @@ export default function CandidateDetailScreen() {
                                     entry._id ||
                                     `${entry.createdAt}-${entry.note}`
                                 }
-                                className="rounded-2xl border border-gray-100 bg-[#F5F7FB] p-3.5"
+                                className="rounded-2xl border border-gray-100 dark:border-[#243049] bg-[#F5F7FB] dark:bg-[#1D263B] p-3.5"
                             >
-                                <Text className="text-[11px] font-kumbh text-[#6B7280]">
+                                <Text className="text-[11px] font-kumbh text-[#6B7280] dark:text-slate-400">
                                     {entry.createdBy || "Unknown"} •{" "}
                                     {entry.createdAt
                                         ? new Date(
@@ -1218,7 +1220,7 @@ export default function CandidateDetailScreen() {
                                           ).toLocaleString()
                                         : ""}
                                 </Text>
-                                <Text className="mt-1.5 text-sm font-kumbh text-[#111827]">
+                                <Text className="mt-1.5 text-sm font-kumbh text-[#111827] dark:text-slate-50">
                                     {entry.note}
                                 </Text>
                             </View>
@@ -1226,8 +1228,8 @@ export default function CandidateDetailScreen() {
                     </View>
                 </View>
 
-                <View className="mb-4 rounded-[24px] border border-gray-100 bg-white p-4">
-                    <Text className="mb-3 text-base font-kumbhBold text-[#111827]">
+                <View className="mb-4 rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4">
+                    <Text className="mb-3 text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                         Documents
                     </Text>
                     <View className="mb-3 flex-row flex-wrap gap-2">
@@ -1235,10 +1237,10 @@ export default function CandidateDetailScreen() {
                             <Pressable
                                 key={type}
                                 onPress={() => onUploadDocument(type)}
-                                className="flex-row items-center rounded-full border border-[#4C5FAB]/20 bg-[#EEF2FF] px-3.5 py-2"
+                                className="flex-row items-center rounded-full border border-[#4C5FAB]/20 dark:border-[#93A8FF]/35 bg-[#EEF2FF] dark:bg-[#1E2949] px-3.5 py-2"
                             >
                                 <Upload size={14} color="#4C5FAB" />
-                                <Text className="ml-1.5 text-xs font-kumbhBold text-[#4C5FAB]">
+                                <Text className="ml-1.5 text-xs font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                     Upload {type}
                                 </Text>
                             </Pressable>
@@ -1251,20 +1253,20 @@ export default function CandidateDetailScreen() {
                                     doc._id ||
                                     `${doc.fileUrl}-${doc.uploadedAt}`
                                 }
-                                className="rounded-2xl border border-gray-100 bg-[#F5F7FB] p-3.5"
+                                className="rounded-2xl border border-gray-100 dark:border-[#243049] bg-[#F5F7FB] dark:bg-[#1D263B] p-3.5"
                             >
                                 <View className="flex-row items-start justify-between gap-2">
                                     <View className="flex-1">
-                                        <Text className="text-sm font-kumbhBold text-[#111827]">
+                                        <Text className="text-sm font-kumbhBold text-[#111827] dark:text-slate-50">
                                             {doc.type || "Document"}
                                         </Text>
                                         <Text
-                                            className="mt-1 text-xs font-kumbh text-[#4C5FAB]"
+                                            className="mt-1 text-xs font-kumbh text-[#4C5FAB] dark:text-[#93A8FF]"
                                             numberOfLines={1}
                                         >
                                             {doc.fileUrl}
                                         </Text>
-                                        <Text className="mt-1 text-[11px] font-kumbh text-[#6B7280]">
+                                        <Text className="mt-1 text-[11px] font-kumbh text-[#6B7280] dark:text-slate-400">
                                             {doc.uploadedBy || "Unknown"} •{" "}
                                             {doc.uploadedAt
                                                 ? new Date(
@@ -1278,7 +1280,7 @@ export default function CandidateDetailScreen() {
                                             onPress={() =>
                                                 onDownloadDocument(doc)
                                             }
-                                            className="h-9 w-9 items-center justify-center rounded-xl bg-[#EEF2FF]"
+                                            className="h-9 w-9 items-center justify-center rounded-xl bg-[#EEF2FF] dark:bg-[#1E2949]"
                                         >
                                             <Download
                                                 size={16}
@@ -1290,7 +1292,7 @@ export default function CandidateDetailScreen() {
                                                 onPress={() =>
                                                     onDeleteDocument(doc)
                                                 }
-                                                className="h-9 w-9 items-center justify-center rounded-xl bg-red-50"
+                                                className="h-9 w-9 items-center justify-center rounded-xl bg-red-50 dark:bg-red-950/50"
                                             >
                                                 <Trash2
                                                     size={16}
@@ -1305,8 +1307,8 @@ export default function CandidateDetailScreen() {
                     </View>
                 </View>
 
-                <View className="mb-4 rounded-[24px] border border-gray-100 bg-white p-4">
-                    <Text className="mb-3 text-base font-kumbhBold text-[#111827]">
+                <View className="mb-4 rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4">
+                    <Text className="mb-3 text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                         Activity Log
                     </Text>
                     <View className="gap-2.5">
@@ -1317,13 +1319,13 @@ export default function CandidateDetailScreen() {
                             return (
                                 <View
                                     key={`${entry}-${index}`}
-                                    className="rounded-2xl border border-gray-100 bg-[#F5F7FB] p-3.5"
+                                    className="rounded-2xl border border-gray-100 dark:border-[#243049] bg-[#F5F7FB] dark:bg-[#1D263B] p-3.5"
                                 >
-                                    <Text className="text-[11px] font-kumbhBold text-[#6B7280]">
+                                    <Text className="text-[11px] font-kumbhBold text-[#6B7280] dark:text-slate-400">
                                         {timestampLabel}
                                     </Text>
                                     {message ? (
-                                        <Text className="mt-1 text-sm font-kumbh text-[#111827]">
+                                        <Text className="mt-1 text-sm font-kumbh text-[#111827] dark:text-slate-50">
                                             {message}
                                         </Text>
                                     ) : null}
@@ -1331,7 +1333,7 @@ export default function CandidateDetailScreen() {
                             );
                         })}
                         {!candidate.activityLog?.length ? (
-                            <Text className="text-sm font-kumbh text-[#6B7280]">
+                            <Text className="text-sm font-kumbh text-[#6B7280] dark:text-slate-400">
                                 No activity yet
                             </Text>
                         ) : null}

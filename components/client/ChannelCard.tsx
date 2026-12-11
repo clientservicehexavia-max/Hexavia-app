@@ -70,8 +70,8 @@ function ChannelCard({ item, width, gap, isMember = true, onJoin }: Props) {
                 </Text>
               </View>
             ) : (
-              <View className="rounded-full bg-white px-3.5 py-1.5">
-                <Text className="font-kumbhBold text-xs text-[#111827]">
+              <View className="rounded-full bg-white dark:bg-[#151D30] px-3.5 py-1.5">
+                <Text className="font-kumbhBold text-xs text-[#111827] dark:text-slate-50">
                   Join
                 </Text>
               </View>

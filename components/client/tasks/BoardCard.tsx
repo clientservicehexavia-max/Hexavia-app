@@ -1,3 +1,5 @@
+import { useAppTheme } from "@/hooks/useAppTheme";
+import { CheckCircle2, Circle } from "lucide-react-native";
 import React, { useMemo } from "react";
 import { Pressable, Text, View, type ViewStyle } from "react-native";
 
@@ -8,34 +10,27 @@ type Props = {
     statusLabel: string;
     assignees?: string[];
 
-    /** Background color for the card (e.g., STATUS_BGS[status].bgColor) */
+    /** Accent color for the status bar & badge (e.g., STATUS_META[status].bgColor) */
     cardBg?: string;
 
     /** Optional overrides for the status pill */
     pillBg?: string;
     pillText?: string;
 
-    /** Optional press handler */
+    /** Selection mode support */
+    selected?: boolean;
+    selectionMode?: boolean;
+
+    /** Optional press handlers */
     onPress?: () => void;
+    onLongPress?: () => void;
 };
 
-function luminance(hex: string): number {
-    const h = hex?.replace("#", "") || "";
-    if (h.length !== 6) return 1; // treat invalid as light
-    const r = parseInt(h.slice(0, 2), 16) / 255;
-    const g = parseInt(h.slice(2, 4), 16) / 255;
-    const b = parseInt(h.slice(4, 6), 16) / 255;
-    const toLin = (v: number) =>
-        v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-    return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
-}
+const VALID_HEX6 = /^#([A-Fa-f0-9]{6})$/;
 
-function isDark(hex?: string) {
-    try {
-        return luminance(hex || "") < 0.5;
-    } catch {
-        return false;
-    }
+function hexWithAlpha(hex: string, alphaHex: string) {
+    if (!VALID_HEX6.test(hex)) return undefined;
+    return `${hex}${alphaHex}`;
 }
 
 export default function BoardCard({
@@ -44,122 +39,153 @@ export default function BoardCard({
     description,
     statusLabel,
     assignees,
-    cardBg = "#7380BD",
+    cardBg = "#4C5FAB",
     pillBg,
     pillText,
+    selected = false,
+    selectionMode = false,
     onPress,
+    onLongPress,
 }: Props) {
-    // Validate color; if invalid, make it obvious
-    const validHex6 = /^#([A-Fa-f0-9]{6})$/;
-    const resolvedBg = validHex6.test(cardBg) ? cardBg : "#FF00FF";
+    const { isDark, colors } = useAppTheme();
 
-    const dark = useMemo(() => isDark(resolvedBg), [resolvedBg]);
+    const accentColor = VALID_HEX6.test(cardBg) ? cardBg : "#4C5FAB";
 
-    // Auto text colors for contrast
-    const titleColor = dark ? "#FFFFFF" : "#111827";
-    const subColor = dark ? "rgba(255,255,255,0.82)" : "#4B5563";
-    const hairline = dark ? "rgba(255,255,255,0.24)" : "rgba(17,24,39,0.08)";
-    const surface = dark ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.76)";
-    const borderColor = dark ? "rgba(255,255,255,0.18)" : "rgba(17,24,39,0.08)";
+    const chipBg = useMemo(
+        () =>
+            pillBg ||
+            hexWithAlpha(accentColor, isDark ? "2B" : "1A") ||
+            colors.primaryTint,
+        [pillBg, accentColor, isDark, colors.primaryTint],
+    );
+    const chipText = pillText || accentColor;
 
-    // Auto pill colors (override-able)
-    const autoPillBg = dark ? "rgba(255,255,255,0.18)" : "#FFFFFF";
-    const autoPillText = dark ? "#FFFFFF" : "#111827";
-    const chipBg = pillBg || autoPillBg;
-    const chipText = pillText || autoPillText;
-
-    const Container: any = onPress ? Pressable : View;
+    const Container: any = onPress || onLongPress ? Pressable : View;
 
     return (
         <Container
-            className="mx-4 mt-2 rounded-xl p-3 border"
+            className={`mx-4 mb-3 rounded-[22px] border p-4 flex-row items-stretch ${
+                selected
+                    ? "bg-[#EEF2FF] dark:bg-[#1E2949] border-primary dark:border-[#93A8FF]"
+                    : "bg-white dark:bg-[#151D30] border-gray-100 dark:border-[#243049]"
+            }`}
             android_ripple={
-                onPress
-                    ? { color: dark ? "#ffffff24" : "#11182712" }
+                onPress || onLongPress
+                    ? { color: isDark ? "#ffffff18" : "#1118270D" }
                     : undefined
             }
             style={
-                {
-                    backgroundColor: resolvedBg,
-                    borderColor,
-                    shadowColor: "#111827",
-                    shadowOpacity: 0.1,
-                    shadowRadius: 14,
-                    shadowOffset: { width: 0, height: 8 },
-                    elevation: 3,
-                } as ViewStyle
+                !isDark
+                    ? ({
+                          shadowColor: "#0F172A",
+                          shadowOpacity: 0.04,
+                          shadowRadius: 12,
+                          shadowOffset: { width: 0, height: 4 },
+                          elevation: 2,
+                      } as ViewStyle)
+                    : undefined
             }
             {...(onPress ? { onPress } : {})}
+            {...(onLongPress ? { onLongPress } : {})}
         >
-            <View className="flex-row justify-between items-center gap-3">
-                <Text
-                    className="font-kumbhBold text-[16px] leading-7 flex-1"
-                    style={{ color: titleColor }}
-                    numberOfLines={1}
-                >
-                    {title}
-                </Text>
-                <Text
-                    className="font-kumbhBold text-[13px] uppercase"
-                    style={{ color: titleColor }}
-                    numberOfLines={1}
-                >
-                    {project}
-                </Text>
-            </View>
-
+            {/* Left Status Accent Bar */}
             <View
-                className="h-[1px] my-1"
-                style={{ backgroundColor: hairline }}
+                className="w-1.5 rounded-full mr-3.5"
+                style={{ backgroundColor: accentColor }}
             />
 
-            {!!description && (
-                <Text
-                    className="font-kumbh mt-1 leading-5 text-[13px]"
-                    style={{ color: subColor }}
-                    numberOfLines={3}
-                >
-                    {description}
-                </Text>
-            )}
+            <View className="flex-1">
+                {/* Header Row: Title + Project Tag / Selection */}
+                <View className="flex-row items-start justify-between gap-2.5">
+                    <Text
+                        className="flex-1 font-kumbhBold text-[15px] leading-[22px] text-[#111827] dark:text-slate-50"
+                        numberOfLines={2}
+                    >
+                        {title}
+                    </Text>
 
-            {!!assignees?.length && (
-                <View className="mt-1.5 flex-row flex-wrap" style={{ gap: 6 }}>
-                    {assignees.map((assignee) => (
-                        <View
-                            key={assignee}
-                            className="px-2.5 py-1 rounded-full border"
-                            style={{
-                                borderColor: hairline,
-                                backgroundColor: surface,
-                            }}
-                        >
-                            <Text
-                                className="font-kumbh text-[11px]"
-                                style={{ color: subColor }}
-                                numberOfLines={1}
-                            >
-                                {assignee}
-                            </Text>
-                        </View>
-                    ))}
+                    <View className="flex-row items-center gap-2">
+                        {!!project && project !== "—" && (
+                            <View className="px-2.5 py-1 rounded-full bg-[#F5F7FB] dark:bg-[#1D263B] border border-gray-200/80 dark:border-[#27344E]">
+                                <Text
+                                    className="font-kumbhBold text-[10px] uppercase tracking-wide text-[#4B5563] dark:text-slate-300"
+                                    numberOfLines={1}
+                                >
+                                    {project}
+                                </Text>
+                            </View>
+                        )}
+                        {selectionMode ? (
+                            selected ? (
+                                <CheckCircle2
+                                    size={22}
+                                    color={colors.primaryText}
+                                />
+                            ) : (
+                                <Circle size={22} color={colors.textMuted} />
+                            )
+                        ) : null}
+                    </View>
                 </View>
-            )}
 
-            <View
-                className="mt-2.5 self-start px-3.5 py-1 rounded-full"
-                style={{
-                    backgroundColor: chipBg,
-                    borderWidth: 1,
-                    borderColor: hairline,
-                }}
-            >
-                <Text
-                    className="text-[11px] font-kumbhBold"
-                    style={{ color: chipText }}
-                >
-                    {statusLabel}
-                </Text>
+                {/* Description */}
+                {!!description && (
+                    <Text
+                        className="font-kumbh mt-1.5 leading-5 text-[13px] text-[#6B7280] dark:text-slate-400"
+                        numberOfLines={3}
+                    >
+                        {description}
+                    </Text>
+                )}
+
+                {/* Footer Row: Status Pill + Assignees */}
+                <View className="mt-3 flex-row items-center justify-between flex-wrap gap-2">
+                    <View
+                        className="flex-row items-center px-3 py-1 rounded-full"
+                        style={{ backgroundColor: chipBg }}
+                    >
+                        <View
+                            className="w-1.5 h-1.5 rounded-full mr-1.5"
+                            style={{ backgroundColor: chipText }}
+                        />
+                        <Text
+                            className="text-[11px] font-kumbhBold"
+                            style={{ color: chipText }}
+                        >
+                            {statusLabel}
+                        </Text>
+                    </View>
+
+                    {!!assignees?.length && (
+                        <View className="flex-row flex-wrap items-center gap-1.5">
+                            {assignees.slice(0, 3).map((assignee) => (
+                                <View
+                                    key={assignee}
+                                    className="flex-row items-center px-2.5 py-1 rounded-full bg-[#F5F7FB] dark:bg-[#1D263B] border border-gray-200/80 dark:border-[#27344E]"
+                                >
+                                    <View className="w-4 h-4 rounded-full bg-[#4C5FAB]/15 dark:bg-[#93A8FF]/20 items-center justify-center mr-1.5">
+                                        <Text className="font-kumbhBold text-[9px] text-[#4C5FAB] dark:text-[#93A8FF]">
+                                            {assignee.trim().charAt(0).toUpperCase()}
+                                        </Text>
+                                    </View>
+                                    <Text
+                                        className="font-kumbh text-[11px] text-[#374151] dark:text-slate-300"
+                                        numberOfLines={1}
+                                    >
+                                        {assignee}
+                                    </Text>
+                                </View>
+                            ))}
+                            {assignees.length > 3 && (
+                                <View className="px-2 py-1 rounded-full bg-[#F5F7FB] dark:bg-[#1D263B] border border-gray-200/80 dark:border-[#27344E]">
+                                    <Text className="font-kumbhBold text-[10px] text-[#6B7280] dark:text-slate-300">
+                                        +{assignees.length - 3}
+                                    </Text>
+                                </View>
+                            )}
+                        </View>
+                    )}
+                </View>
             </View>
         </Container>
     );

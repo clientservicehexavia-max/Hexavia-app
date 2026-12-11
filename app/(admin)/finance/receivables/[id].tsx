@@ -53,7 +53,7 @@ export default function ReceivableDetail() {
 
   return (
     <SafeAreaView
-      className="flex-1 bg-[#F5F7FB]"
+      className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
       edges={isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]}
     >
       {/* Header */}
@@ -65,22 +65,22 @@ export default function ReceivableDetail() {
         showsVerticalScrollIndicator={false}
       >
         {/* Top card */}
-        <View className="rounded-[28px] bg-white border border-gray-100 px-5 py-7 items-center mb-4">
-          <View className="h-12 w-12 rounded-2xl bg-emerald-50 items-center justify-center mb-3">
+        <View className="rounded-[28px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-5 py-7 items-center mb-4">
+          <View className="h-12 w-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 items-center justify-center mb-3">
             <ArrowDownLeft size={22} color="#059669" />
           </View>
-          <View className="rounded-full bg-emerald-50 border border-emerald-100 px-3 py-1 mb-2.5">
-            <Text className="text-[11px] tracking-wider text-emerald-700 font-kumbhBold">
+          <View className="rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-100 dark:border-emerald-900/60 px-3 py-1 mb-2.5">
+            <Text className="text-[11px] tracking-wider text-emerald-700 dark:text-emerald-300 font-kumbhBold">
               TOTAL RECEIVABLE AMOUNT
             </Text>
           </View>
-          <Text className="text-[28px] font-kumbhBold text-[#111827]">
+          <Text className="text-[28px] font-kumbhBold text-[#111827] dark:text-slate-50">
             {NGN(Number(client?.payableAmount || 0))}
           </Text>
         </View>
 
         {/* Client panel */}
-        <View className="rounded-[28px] bg-white border border-gray-100 px-5 py-2 mb-5">
+        <View className="rounded-[28px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-5 py-2 mb-5">
           <KV label="Client" value={client?.name || "—"} />
           <KV label="Project" value={client?.projectName || "—"} />
           <KV label="Status" value={client?.status || "—"} />
@@ -89,12 +89,12 @@ export default function ReceivableDetail() {
 
         {/* Installments summary */}
         <View className="flex-row items-center justify-between mb-2.5 px-1">
-          <Text className="text-[15px] font-kumbhBold text-[#111827]">
+          <Text className="text-[15px] font-kumbhBold text-[#111827] dark:text-slate-50">
             Installments
           </Text>
           {rows && rows.length > 0 ? (
-            <View className="rounded-full bg-[#EEF2FF] px-2.5 py-0.5">
-              <Text className="text-[12px] font-kumbhBold text-primary">
+            <View className="rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-2.5 py-0.5">
+              <Text className="text-[12px] font-kumbhBold text-primary dark:text-[#93A8FF]">
                 {rows.filter((r) => Boolean(r.due)).length}
               </Text>
             </View>
@@ -102,23 +102,23 @@ export default function ReceivableDetail() {
         </View>
 
         {/* Installments list */}
-        <View className="rounded-[28px] bg-white border border-gray-100 overflow-hidden">
+        <View className="rounded-[28px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] overflow-hidden">
           {rows && rows.some((r) => Boolean(r.due)) ? (
             rows.map((r, idx) =>
               r.due ? (
                 <View
                   key={(r.paymentId || r._localId || String(idx)) + ""}
-                  className="px-5 py-4 border-b border-gray-100 flex-row items-center justify-between"
+                  className="px-5 py-4 border-b border-gray-100 dark:border-[#243049] flex-row items-center justify-between"
                 >
                   <View className="flex-row items-center gap-2.5">
-                    <View className="h-8 w-8 rounded-xl bg-[#EEF2FF] items-center justify-center">
+                    <View className="h-8 w-8 rounded-xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center">
                       <CalendarDays size={15} color="#4C5FAB" />
                     </View>
-                    <Text className="text-[13px] text-[#4B5563] font-kumbh">
+                    <Text className="text-[13px] text-[#4B5563] dark:text-slate-300 font-kumbh">
                       Due {r.due || "—"}
                     </Text>
                   </View>
-                  <Text className="text-[14px] font-kumbhBold text-[#111827]">
+                  <Text className="text-[14px] font-kumbhBold text-[#111827] dark:text-slate-50">
                     {NGN(Number(r.amount || 0))}
                   </Text>
                 </View>
@@ -126,7 +126,7 @@ export default function ReceivableDetail() {
             )
           ) : (
             <View className="px-5 py-8 items-center">
-              <Text className="text-[#6B7280] font-kumbh text-[13px]">
+              <Text className="text-[#6B7280] dark:text-slate-400 font-kumbh text-[13px]">
                 No installments added yet.
               </Text>
             </View>
@@ -143,13 +143,13 @@ export default function ReceivableDetail() {
               params: { clientId: id },
             })
           }
-          className="flex-1 h-14 rounded-2xl bg-white border border-[#4C5FAB] items-center justify-center flex-row px-3"
+          className="flex-1 h-14 rounded-2xl bg-white dark:bg-[#151D30] border border-[#4C5FAB] dark:border-[#93A8FF] items-center justify-center flex-row px-3"
         >
-          <View className="w-6 h-6 rounded-full bg-[#EEF2FF] items-center justify-center mr-2">
+          <View className="w-6 h-6 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mr-2">
             <Plus size={14} color="#4C5FAB" />
           </View>
           <Text
-            className="text-[#4C5FAB] text-[13px] font-kumbhBold"
+            className="text-[#4C5FAB] dark:text-[#93A8FF] text-[13px] font-kumbhBold"
             numberOfLines={1}
           >
             Installments
@@ -181,11 +181,11 @@ function KV({
   return (
     <View
       className={`flex-row items-center justify-between py-3.5 ${
-        isLast ? "" : "border-b border-gray-100"
+        isLast ? "" : "border-b border-gray-100 dark:border-[#243049]"
       }`}
     >
-      <Text className="text-[13px] text-[#6B7280] font-kumbh">{label}</Text>
-      <Text className="text-[14px] font-kumbhBold text-[#111827]">{value}</Text>
+      <Text className="text-[13px] text-[#6B7280] dark:text-slate-400 font-kumbh">{label}</Text>
+      <Text className="text-[14px] font-kumbhBold text-[#111827] dark:text-slate-50">{value}</Text>
     </View>
   );
 }

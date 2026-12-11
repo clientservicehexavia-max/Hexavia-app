@@ -35,8 +35,10 @@ import {
     View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 export default function RecruitmentListScreen() {
+    const { colors } = useAppTheme();
     const router = useRouter();
     const params = useLocalSearchParams<{ status?: string }>();
     const dispatch = useAppDispatch();
@@ -164,15 +166,15 @@ export default function RecruitmentListScreen() {
         const isClosed = statusLabel.toLowerCase() === "closed";
         const isOnHold = statusLabel.toLowerCase() === "on hold";
         const statusBadgeClass = isClosed
-            ? "bg-gray-100"
+            ? "bg-gray-100 dark:bg-[#1D263B]"
             : isOnHold
-              ? "bg-amber-50"
-              : "bg-emerald-50";
+              ? "bg-amber-50 dark:bg-amber-950/50"
+              : "bg-emerald-50 dark:bg-emerald-950/50";
         const statusTextClass = isClosed
-            ? "text-[#6B7280]"
+            ? "text-[#6B7280] dark:text-slate-400"
             : isOnHold
-              ? "text-amber-700"
-              : "text-emerald-700";
+              ? "text-amber-700 dark:text-amber-300"
+              : "text-emerald-700 dark:text-emerald-300";
 
         return (
             <Pressable
@@ -183,22 +185,22 @@ export default function RecruitmentListScreen() {
                         params: { id: item._id },
                     });
                 }}
-                className="mb-3 rounded-[24px] border border-gray-100 bg-white p-4 active:opacity-90"
+                className="mb-3 rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4 active:opacity-90"
             >
                 <View className="flex-row items-start justify-between gap-3">
                     <View className="flex-1 flex-row items-center pr-2">
-                        <View className="mr-3 h-11 w-11 items-center justify-center rounded-2xl bg-[#EEF2FF]">
+                        <View className="mr-3 h-11 w-11 items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]">
                             <BriefcaseBusiness size={20} color="#4C5FAB" />
                         </View>
                         <View className="flex-1">
                             <Text
-                                className="text-[15px] font-kumbhBold text-[#111827]"
+                                className="text-[15px] font-kumbhBold text-[#111827] dark:text-slate-50"
                                 numberOfLines={1}
                             >
                                 {item.position}
                             </Text>
                             <Text
-                                className="mt-0.5 text-xs font-kumbh text-[#6B7280]"
+                                className="mt-0.5 text-xs font-kumbh text-[#6B7280] dark:text-slate-400"
                                 numberOfLines={1}
                             >
                                 {companyName}
@@ -217,21 +219,21 @@ export default function RecruitmentListScreen() {
                 </View>
 
                 <View className="mt-3 flex-row flex-wrap gap-2">
-                    <View className="flex-row items-center rounded-full bg-[#EEF2FF] px-3 py-1.5">
+                    <View className="flex-row items-center rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-3 py-1.5">
                         <UserRound size={13} color="#4C5FAB" />
-                        <Text className="ml-1.5 text-xs font-kumbhBold text-[#3341A3]">
+                        <Text className="ml-1.5 text-xs font-kumbhBold text-[#3341A3] dark:text-[#93A8FF]">
                             {item.recruiterName || "—"}
                         </Text>
                     </View>
-                    <View className="flex-row items-center rounded-full bg-[#F5F7FB] px-3 py-1.5">
-                        <Users size={13} color="#6B7280" />
-                        <Text className="ml-1.5 text-xs font-kumbhBold text-[#374151]">
+                    <View className="flex-row items-center rounded-full bg-[#F5F7FB] dark:bg-[#1D263B] px-3 py-1.5">
+                        <Users size={13} color={colors.iconMuted} />
+                        <Text className="ml-1.5 text-xs font-kumbhBold text-[#374151] dark:text-slate-200">
                             {item.candidates?.length || 0} candidates
                         </Text>
                     </View>
-                    <View className="flex-row items-center rounded-full bg-[#F5F7FB] px-3 py-1.5">
-                        <Calendar size={13} color="#6B7280" />
-                        <Text className="ml-1.5 text-xs font-kumbh text-[#6B7280]">
+                    <View className="flex-row items-center rounded-full bg-[#F5F7FB] dark:bg-[#1D263B] px-3 py-1.5">
+                        <Calendar size={13} color={colors.iconMuted} />
+                        <Text className="ml-1.5 text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                             {item.createdAt
                                 ? new Date(item.createdAt).toLocaleDateString()
                                 : "—"}
@@ -239,12 +241,12 @@ export default function RecruitmentListScreen() {
                     </View>
                 </View>
 
-                <View className="mt-3 flex-row items-center justify-between border-t border-gray-100 pt-2.5">
-                    <Text className="text-[11px] font-kumbh text-[#9CA3AF]">
+                <View className="mt-3 flex-row items-center justify-between border-t border-gray-100 dark:border-[#243049] pt-2.5">
+                    <Text className="text-[11px] font-kumbh text-[#9CA3AF] dark:text-slate-400">
                         Openings: {item.numberOfOpenings || 0}
                     </Text>
                     <View className="flex-row items-center gap-1">
-                        <Text className="text-xs font-kumbhBold text-[#4C5FAB]">
+                        <Text className="text-xs font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                             View campaign
                         </Text>
                         <ChevronRight size={14} color="#4C5FAB" />
@@ -261,7 +263,7 @@ export default function RecruitmentListScreen() {
                     ? ["left", "right"]
                     : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             <PlatformAdaptiveHeader
                 title="Campaigns"
@@ -272,14 +274,14 @@ export default function RecruitmentListScreen() {
                             onPress={openFilters}
                             className={`h-10 w-10 items-center justify-center rounded-full border ${
                                 activeFilterCount
-                                    ? "border-[#4C5FAB]/30 bg-[#EEF2FF]"
-                                    : "border-gray-200 bg-white"
+                                    ? "border-[#4C5FAB]/30 dark:border-[#93A8FF]/45 bg-[#EEF2FF] dark:bg-[#1E2949]"
+                                    : "border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                             }`}
                             hitSlop={8}
                         >
                             <FilterIcon
                                 size={18}
-                                color={activeFilterCount ? "#4C5FAB" : "#374151"}
+                                color={activeFilterCount ? colors.primary : colors.textSecondary}
                             />
                             {activeFilterCount ? (
                                 <View className="absolute right-1 top-1 h-4 min-w-4 items-center justify-center rounded-full bg-[#4C5FAB] px-1">
@@ -304,10 +306,10 @@ export default function RecruitmentListScreen() {
                 )}
             />
             <View className="mt-3 flex-1 px-4">
-                <View className="mb-4 h-14 flex-row items-center rounded-2xl border border-gray-200 bg-white px-4">
+                <View className="mb-4 h-14 flex-row items-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                     <Search size={18} color="#9CA3AF" />
                     <CustomTextInput
-                        className="ml-2.5 flex-1 font-kumbh text-base text-[#111827]"
+                        className="ml-2.5 flex-1 font-kumbh text-base text-[#111827] dark:text-slate-50"
                         placeholder="Search position or company"
                         value={query}
                         onChangeText={setQuery}
@@ -315,26 +317,26 @@ export default function RecruitmentListScreen() {
                     {query.length > 0 ? (
                         <Pressable
                             onPress={() => setQuery("")}
-                            className="h-6 w-6 items-center justify-center rounded-full bg-gray-100"
+                            className="h-6 w-6 items-center justify-center rounded-full bg-gray-100 dark:bg-[#1D263B]"
                             hitSlop={8}
                         >
-                            <X size={13} color="#6B7280" />
+                            <X size={13} color={colors.iconMuted} />
                         </Pressable>
                     ) : null}
                 </View>
 
                 {activeFilterCount ? (
-                    <View className="mb-4 flex-row items-center justify-between rounded-2xl border border-[#4C5FAB]/20 bg-[#EEF2FF] px-3.5 py-2.5">
-                        <Text className="text-xs font-kumbhBold text-[#4C5FAB]">
+                    <View className="mb-4 flex-row items-center justify-between rounded-2xl border border-[#4C5FAB]/20 dark:border-[#93A8FF]/35 bg-[#EEF2FF] dark:bg-[#1E2949] px-3.5 py-2.5">
+                        <Text className="text-xs font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                             {activeFilterCount} filter
                             {activeFilterCount > 1 ? "s" : ""} active
                         </Text>
                         <Pressable
                             onPress={clearFilters}
-                            className="flex-row items-center gap-1 rounded-full bg-white px-3 py-1.5"
+                            className="flex-row items-center gap-1 rounded-full bg-white dark:bg-[#151D30] px-3 py-1.5"
                         >
                             <X size={13} color="#4C5FAB" />
-                            <Text className="text-xs font-kumbhBold text-[#4C5FAB]">
+                            <Text className="text-xs font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                 Clear
                             </Text>
                         </Pressable>
@@ -342,8 +344,8 @@ export default function RecruitmentListScreen() {
                 ) : null}
 
                 {error ? (
-                    <View className="mb-3 rounded-2xl border border-red-100 bg-red-50 p-3.5">
-                        <Text className="text-sm font-kumbh text-red-700">
+                    <View className="mb-3 rounded-2xl border border-red-100 dark:border-red-900/60 bg-red-50 dark:bg-red-950/50 p-3.5">
+                        <Text className="text-sm font-kumbh text-red-700 dark:text-red-300">
                             {error}
                         </Text>
                     </View>
@@ -370,17 +372,17 @@ export default function RecruitmentListScreen() {
                             />
                         }
                         ListEmptyComponent={
-                            <View className="items-center rounded-[24px] border border-gray-100 bg-white px-6 py-10">
-                                <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF]">
+                            <View className="items-center rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] px-6 py-10">
+                                <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]">
                                     <BriefcaseBusiness
                                         size={22}
                                         color="#4C5FAB"
                                     />
                                 </View>
-                                <Text className="text-base font-kumbhBold text-[#111827]">
+                                <Text className="text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                                     No campaigns found
                                 </Text>
-                                <Text className="mt-1 text-center text-sm font-kumbh text-[#6B7280]">
+                                <Text className="mt-1 text-center text-sm font-kumbh text-[#6B7280] dark:text-slate-400">
                                     Try adjusting your search or filter criteria.
                                 </Text>
                             </View>
@@ -431,6 +433,7 @@ function FilterModal({
     onClear: () => void;
     activeCount: number;
 }) {
+    const { colors } = useAppTheme();
     return (
         <BottomSheetModal
             visible={visible}
@@ -439,10 +442,10 @@ function FilterModal({
         >
             <View className="mb-4 flex-row items-center justify-between">
                 <View>
-                    <Text className="text-xl font-kumbhBold text-[#111827]">
+                    <Text className="text-xl font-kumbhBold text-[#111827] dark:text-slate-50">
                         Filter Campaigns
                     </Text>
-                    <Text className="mt-1 text-xs font-kumbh text-[#6B7280]">
+                    <Text className="mt-1 text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                         {activeCount
                             ? `${activeCount} active filter${activeCount > 1 ? "s" : ""}`
                             : "No filters applied"}
@@ -450,15 +453,15 @@ function FilterModal({
                 </View>
                 <Pressable
                     onPress={onClose}
-                    className="h-9 w-9 items-center justify-center rounded-full bg-[#F5F7FB]"
+                    className="h-9 w-9 items-center justify-center rounded-full bg-[#F5F7FB] dark:bg-[#1D263B]"
                     accessibilityLabel="Close filters"
                 >
-                    <X size={17} color="#374151" />
+                    <X size={17} color={colors.textSecondary} />
                 </Pressable>
             </View>
 
             <View className="mb-3.5">
-                <Text className="mb-2 text-xs font-kumbhBold text-[#374151]">
+                <Text className="mb-2 text-xs font-kumbhBold text-[#374151] dark:text-slate-200">
                     Status
                 </Text>
                 <View className="flex-row flex-wrap gap-2">
@@ -474,10 +477,10 @@ function FilterModal({
                                         option === "All" ? undefined : option,
                                     )
                                 }
-                                className={`rounded-full border px-3.5 py-2 ${isActive ? "border-[#4C5FAB] bg-[#4C5FAB]" : "border-gray-200 bg-[#F5F7FB]"}`}
+                                className={`rounded-full border px-3.5 py-2 ${isActive ? "border-[#4C5FAB] bg-[#4C5FAB]" : "border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B]"}`}
                             >
                                 <Text
-                                    className={`text-xs font-kumbhBold ${isActive ? "text-white" : "text-[#374151]"}`}
+                                    className={`text-xs font-kumbhBold ${isActive ? "text-white" : "text-[#374151] dark:text-slate-200"}`}
                                 >
                                     {option}
                                 </Text>
@@ -488,12 +491,12 @@ function FilterModal({
             </View>
 
             <View className="mb-3.5">
-                <Text className="mb-2 text-xs font-kumbhBold text-[#374151]">
+                <Text className="mb-2 text-xs font-kumbhBold text-[#374151] dark:text-slate-200">
                     Company
                 </Text>
-                <View className="h-12 justify-center rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4">
+                <View className="h-12 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4">
                     <CustomTextInput
-                        className="font-kumbh text-sm text-[#111827]"
+                        className="font-kumbh text-sm text-[#111827] dark:text-slate-50"
                         placeholder="Filter by company"
                         value={draftCompanyFilter}
                         onChangeText={setDraftCompanyFilter}
@@ -502,12 +505,12 @@ function FilterModal({
             </View>
 
             <View className="mb-3.5">
-                <Text className="mb-2 text-xs font-kumbhBold text-[#374151]">
+                <Text className="mb-2 text-xs font-kumbhBold text-[#374151] dark:text-slate-200">
                     Recruiter
                 </Text>
-                <View className="h-12 justify-center rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4">
+                <View className="h-12 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4">
                     <CustomTextInput
-                        className="font-kumbh text-sm text-[#111827]"
+                        className="font-kumbh text-sm text-[#111827] dark:text-slate-50"
                         placeholder="Filter by recruiter"
                         value={draftRecruiterFilter}
                         onChangeText={setDraftRecruiterFilter}
@@ -515,21 +518,21 @@ function FilterModal({
                 </View>
             </View>
 
-            <View className="mt-2 flex-row items-center justify-between border-t border-gray-100 pt-4">
+            <View className="mt-2 flex-row items-center justify-between border-t border-gray-100 dark:border-[#243049] pt-4">
                 <Pressable
                     onPress={onClear}
-                    className="h-12 items-center justify-center rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4"
+                    className="h-12 items-center justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4"
                 >
-                    <Text className="font-kumbhBold text-sm text-[#374151]">
+                    <Text className="font-kumbhBold text-sm text-[#374151] dark:text-slate-200">
                         Clear
                     </Text>
                 </Pressable>
                 <View className="flex-row gap-3">
                     <Pressable
                         onPress={onClose}
-                        className="h-12 items-center justify-center rounded-2xl border border-gray-200 bg-white px-4"
+                        className="h-12 items-center justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4"
                     >
-                        <Text className="font-kumbh text-sm text-[#374151]">
+                        <Text className="font-kumbh text-sm text-[#374151] dark:text-slate-200">
                             Cancel
                         </Text>
                     </Pressable>

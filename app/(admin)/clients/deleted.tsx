@@ -18,6 +18,7 @@ import {
   restoreClient,
 } from "@/redux/client/client.thunks";
 import type { Client } from "@/redux/client/client.types";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 type DeletedClient = Client & {
   deletedAt?: string;
@@ -52,6 +53,7 @@ const formatDate = (value?: string) => {
 };
 
 export default function DeletedClientsScreen() {
+  const { colors } = useAppTheme();
   const router = useRouter();
   const dispatch = useAppDispatch();
 
@@ -126,33 +128,33 @@ export default function DeletedClientsScreen() {
               )}`
             )
           }
-          className="bg-white rounded-[24px] px-5 py-4 mb-3 border border-gray-100"
+          className="bg-white dark:bg-[#151D30] rounded-[24px] px-5 py-4 mb-3 border border-gray-100 dark:border-[#243049]"
         >
-          <Text className="text-[17px] text-[#111827] font-kumbhBold">
+          <Text className="text-[17px] text-[#111827] dark:text-slate-50 font-kumbhBold">
             {item.name ?? "Client"}
           </Text>
           {subtitleParts.length > 0 ? (
-            <Text className="text-sm text-[#6B7280] mt-1 font-kumbh">
+            <Text className="text-sm text-[#6B7280] dark:text-slate-400 mt-1 font-kumbh">
               {subtitleParts.join(" • ")}
             </Text>
           ) : null}
           <View className="flex-row items-center justify-between gap-3 mt-3">
-            <View className="px-2.5 py-1 rounded-full bg-gray-100">
-              <Text className="text-[11px] uppercase tracking-wide text-[#6B7280] font-kumbhBold">
+            <View className="px-2.5 py-1 rounded-full bg-gray-100 dark:bg-[#1D263B]">
+              <Text className="text-[11px] uppercase tracking-wide text-[#6B7280] dark:text-slate-400 font-kumbhBold">
                 {item.status ?? "deleted"}
               </Text>
             </View>
             {item.payableAmount != null ? (
-              <Text className="text-sm font-kumbhBold text-primary">
+              <Text className="text-sm font-kumbhBold text-primary dark:text-[#93A8FF]">
                 {formatMoney(item.payableAmount)}
               </Text>
             ) : null}
           </View>
-          <Text className="text-xs text-[#9CA3AF] mt-2 font-kumbh">
+          <Text className="text-xs text-[#9CA3AF] dark:text-slate-400 mt-2 font-kumbh">
             Deleted {formatDate(item.deletedAt ?? item.updatedAt)}
           </Text>
           {item.email ? (
-            <Text className="text-xs text-[#6B7280] mt-1 font-kumbh">
+            <Text className="text-xs text-[#6B7280] dark:text-slate-400 mt-1 font-kumbh">
               {item.email}
             </Text>
           ) : null}
@@ -185,7 +187,7 @@ export default function DeletedClientsScreen() {
     if (loading) return null;
     return (
       <View className="px-5 mt-10">
-        <Text className="text-center text-gray-500 font-kumbh">
+        <Text className="text-center text-gray-500 dark:text-slate-400 font-kumbh">
           No deleted clients available right now.
         </Text>
       </View>
@@ -193,19 +195,19 @@ export default function DeletedClientsScreen() {
   }, [loading]);
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F5F7FB]">
-      <View className="px-5 pt-4 pb-4 bg-white border-b border-gray-100 flex-row items-center gap-3">
+    <SafeAreaView className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]">
+      <View className="px-5 pt-4 pb-4 bg-white dark:bg-[#151D30] border-b border-gray-100 dark:border-[#243049] flex-row items-center gap-3">
         <Pressable
           onPress={() => router.back()}
-          className="h-10 w-10 rounded-full bg-[#F5F7FB] border border-gray-100 items-center justify-center"
+          className="h-10 w-10 rounded-full bg-[#F5F7FB] dark:bg-[#1D263B] border border-gray-100 dark:border-[#243049] items-center justify-center"
         >
-          <ArrowLeft size={20} color="#111827" />
+          <ArrowLeft size={20} color={colors.text} />
         </Pressable>
         <View className="flex-1">
-          <Text className="text-xl text-[#111827] font-kumbhBold">
+          <Text className="text-xl text-[#111827] dark:text-slate-50 font-kumbhBold">
             Deleted Clients
           </Text>
-          <Text className="text-xs text-[#6B7280] mt-0.5 font-kumbh">
+          <Text className="text-xs text-[#6B7280] dark:text-slate-400 mt-0.5 font-kumbh">
             Tap a card to view details or restore a removed client.
           </Text>
         </View>
@@ -227,7 +229,7 @@ export default function DeletedClientsScreen() {
       )}
       {error ? (
         <View className="px-5 py-3">
-          <Text className="text-sm text-red-500 font-kumbh">{error}</Text>
+          <Text className="text-sm text-red-500 dark:text-red-400 font-kumbh">{error}</Text>
         </View>
       ) : null}
     </SafeAreaView>

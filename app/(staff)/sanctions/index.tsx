@@ -21,6 +21,7 @@ import {
     View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 type RowStatus = "Active" | "Resolved";
 
@@ -33,6 +34,7 @@ type SanctionItem = {
 };
 
 export default function SanctionsScreen() {
+    const { isDark } = useAppTheme();
     const dispatch = useAppDispatch();
     const isIOS = Platform.OS === "ios";
 
@@ -106,10 +108,10 @@ export default function SanctionsScreen() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB] px-4"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120] px-4"
         >
             <PlatformAdaptiveHeader title="Sanctions" />
-            <StatusBar style="dark" />
+            <StatusBar style={isDark ? "light" : "dark"} />
 
             <View className="flex-row gap-2 mt-3">
                 {(["All", "Active", "Resolved"] as const).map((tab) => (
@@ -119,12 +121,12 @@ export default function SanctionsScreen() {
                         className={`px-4 py-2 rounded-full border ${
                             filter === tab
                                 ? "bg-primary border-primary"
-                                : "bg-white border-gray-200"
+                                : "bg-white dark:bg-[#151D30] border-gray-200 dark:border-[#27344E]"
                         }`}
                     >
                         <Text
                             className={`text-sm font-kumbhBold ${
-                                filter === tab ? "text-white" : "text-[#374151]"
+                                filter === tab ? "text-white" : "text-[#374151] dark:text-slate-200"
                             }`}
                         >
                             {tab}
@@ -136,7 +138,7 @@ export default function SanctionsScreen() {
             {loading && userSanctions.length === 0 ? (
                 <View className="flex-1 items-center justify-center">
                     <ActivityIndicator color="#4C5FAB" />
-                    <Text className="mt-2 text-[#6B7280] font-kumbh">
+                    <Text className="mt-2 text-[#6B7280] dark:text-slate-400 font-kumbh">
                         Loading sanctions…
                     </Text>
                 </View>
@@ -156,8 +158,8 @@ export default function SanctionsScreen() {
                         <Card>
                             <View className="flex-row items-center justify-between">
                                 <ShieldBadge status={item.status} />
-                                <View className="px-2.5 py-1 rounded-full bg-[#EEF2FF]">
-                                    <Text className="font-kumbhBold text-[11px] text-primary">
+                                <View className="px-2.5 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949]">
+                                    <Text className="font-kumbhBold text-[11px] text-primary dark:text-[#93A8FF]">
                                         {item.type}
                                     </Text>
                                 </View>
@@ -179,8 +181,8 @@ export default function SanctionsScreen() {
                         </Card>
                     )}
                     ListEmptyComponent={
-                        <View className="mt-4 rounded-[24px] bg-white border border-gray-100 px-5 py-12">
-                            <Text className="text-center text-[#6B7280] font-kumbh">
+                        <View className="mt-4 rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-5 py-12">
+                            <Text className="text-center text-[#6B7280] dark:text-slate-400 font-kumbh">
                                 {error
                                     ? `Error: ${error}`
                                     : "No sanctions found."}
@@ -195,14 +197,14 @@ export default function SanctionsScreen() {
 
 function Card({ children }: { children: React.ReactNode }) {
     return (
-        <View className="rounded-[24px] bg-white border border-gray-100 p-4">
+        <View className="rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-4">
             {children}
         </View>
     );
 }
 
 function Divider() {
-    return <View className="h-px bg-gray-200 my-3" />;
+    return <View className="h-px bg-gray-200 dark:bg-[#27344E] my-3" />;
 }
 
 function Row({
@@ -221,12 +223,12 @@ function Row({
 }
 
 function Label({ children }: { children: React.ReactNode }) {
-    return <Text className="text-xs text-gray-500 font-kumbh">{children}</Text>;
+    return <Text className="text-xs text-gray-500 dark:text-slate-400 font-kumbh">{children}</Text>;
 }
 
 function Value({ children }: { children: React.ReactNode }) {
     return (
-        <Text className="text-sm text-gray-900 font-kumbh mt-0.5">
+        <Text className="text-sm text-gray-900 dark:text-slate-50 font-kumbh mt-0.5">
             {children}
         </Text>
     );

@@ -16,6 +16,7 @@ import {
   generateChannelCode,
   createChannel,
 } from "@/redux/channels/channels.thunks";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 type Props = {
   visible: boolean;
@@ -23,6 +24,7 @@ type Props = {
 };
 
 export default function CreateChannelModal({ visible, onClose }: Props) {
+  const { colors } = useAppTheme();
   const dispatch = useDispatch<AppDispatch>();
 
   const [name, setName] = useState("");
@@ -98,27 +100,27 @@ export default function CreateChannelModal({ visible, onClose }: Props) {
           className="w-full"
         >
           <Pressable onPress={() => {}} className="">
-            <View className="bg-white rounded-[28px] p-5 border border-gray-100">
+            <View className="bg-white dark:bg-[#151D30] rounded-[28px] p-5 border border-gray-100 dark:border-[#243049]">
               {/* Header */}
               <View className="flex-row items-center justify-between mb-4">
-                <Text className="text-[19px] font-kumbhBold text-[#111827]">
+                <Text className="text-[19px] font-kumbhBold text-[#111827] dark:text-slate-50">
                   Create Project
                 </Text>
                 <Pressable
                   onPress={onClose}
-                  className="h-9 w-9 rounded-full bg-[#F3F4F6] items-center justify-center"
+                  className="h-9 w-9 rounded-full bg-[#F3F4F6] dark:bg-[#1D263B] items-center justify-center"
                   accessibilityLabel="Close modal"
                 >
-                  <X size={18} color="#111827" />
+                  <X size={18} color={colors.text} />
                 </Pressable>
               </View>
 
               {/* Fields */}
               <View className="mb-3">
-                <Text className="text-[12px] font-kumbhBold text-[#374151] mb-1.5">
+                <Text className="text-[12px] font-kumbhBold text-[#374151] dark:text-slate-200 mb-1.5">
                   Name of Project
                 </Text>
-                <View className="h-12 px-4 rounded-2xl border border-gray-200 bg-[#F9FAFB] justify-center">
+                <View className="h-12 px-4 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] justify-center">
                   <CustomTextInput
                     value={name}
                     onChangeText={setName}
@@ -129,10 +131,10 @@ export default function CreateChannelModal({ visible, onClose }: Props) {
               </View>
 
               <View className="mb-3">
-                <Text className="text-[12px] font-kumbhBold text-[#374151] mb-1.5">
+                <Text className="text-[12px] font-kumbhBold text-[#374151] dark:text-slate-200 mb-1.5">
                   Descriptions
                 </Text>
-                <View className="px-4 py-3 rounded-2xl border border-gray-200 bg-[#F9FAFB]">
+                <View className="px-4 py-3 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B]">
                   <CustomTextInput
                     value={desc}
                     onChangeText={setDesc}
@@ -148,10 +150,10 @@ export default function CreateChannelModal({ visible, onClose }: Props) {
               <View className="mb-5">
                 <View className="flex-row items-center justify-between">
                   <View>
-                    <Text className="text-[13px] font-kumbhBold text-[#374151] mb-0.5">
+                    <Text className="text-[13px] font-kumbhBold text-[#374151] dark:text-slate-200 mb-0.5">
                       Staff only channel
                     </Text>
-                    <Text className="text-[11px] font-kumbh text-[#6B7280]">
+                    <Text className="text-[11px] font-kumbh text-[#6B7280] dark:text-slate-400">
                       Toggle on if this project should be restricted to staff.
                     </Text>
                   </View>
@@ -166,7 +168,7 @@ export default function CreateChannelModal({ visible, onClose }: Props) {
 
               <View className="mb-5">
                 <View className="flex-row items-center justify-between mb-1.5">
-                  <Text className="text-[12px] font-kumbhBold text-[#374151]">Code</Text>
+                  <Text className="text-[12px] font-kumbhBold text-[#374151] dark:text-slate-200">Code</Text>
                   <Pressable
                     onPress={doGenerateCode}
                     disabled={isGenerating}
@@ -174,12 +176,12 @@ export default function CreateChannelModal({ visible, onClose }: Props) {
                     accessibilityLabel="Regenerate code"
                   >
                     <RefreshCcw size={15} color="#4C5FAB" />
-                    <Text className="text-[#4C5FAB] font-kumbhBold text-[12px]">
+                    <Text className="text-[#4C5FAB] dark:text-[#93A8FF] font-kumbhBold text-[12px]">
                       {isGenerating ? "Generating…" : "Generate"}
                     </Text>
                   </Pressable>
                 </View>
-                <View className="h-12 px-4 rounded-2xl border border-gray-200 bg-[#F9FAFB] justify-center">
+                <View className="h-12 px-4 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] justify-center">
                   <CustomTextInput
                     value={code}
                     onChangeText={setCode}

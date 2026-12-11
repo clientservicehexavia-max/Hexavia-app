@@ -111,25 +111,25 @@ export default function DeletedChannelsScreen() {
     ({ item }: { item: DeletedChannel }) => {
       const isRestoring = restoringId === item._id;
       return (
-        <View className="bg-white rounded-[24px] p-4 mb-3 border border-gray-100">
+        <View className="bg-white dark:bg-[#151D30] rounded-[24px] p-4 mb-3 border border-gray-100 dark:border-[#243049]">
           <View className="flex-row items-center">
-            <View className="h-11 w-11 rounded-2xl bg-[#EEF2FF] items-center justify-center mr-3">
+            <View className="h-11 w-11 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mr-3">
               <Trash2 size={18} color="#4C5FAB" />
             </View>
             <View className="flex-1 mr-2">
               <Text
-                className="text-[16px] text-[#111827] font-kumbhBold"
+                className="text-[16px] text-[#111827] dark:text-slate-50 font-kumbhBold"
                 numberOfLines={1}
               >
                 {item.name ?? "Project"}
               </Text>
-              <Text className="text-xs text-[#6B7280] font-kumbh mt-0.5">
+              <Text className="text-xs text-[#6B7280] dark:text-slate-400 font-kumbh mt-0.5">
                 Deleted {formatDate(item.deletedAt ?? item.updatedAt)}
               </Text>
             </View>
             {item.code ? (
-              <View className="px-2.5 py-1 rounded-full bg-[#EEF2FF]">
-                <Text className="text-[11px] text-primary font-kumbhBold">
+              <View className="px-2.5 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949]">
+                <Text className="text-[11px] text-primary dark:text-[#93A8FF] font-kumbhBold">
                   {item.code}
                 </Text>
               </View>
@@ -138,17 +138,17 @@ export default function DeletedChannelsScreen() {
 
           {item.description ? (
             <Text
-              className="text-[13px] text-[#6B7280] mt-3 font-kumbh leading-5"
+              className="text-[13px] text-[#6B7280] dark:text-slate-400 mt-3 font-kumbh leading-5"
               numberOfLines={3}
             >
               {item.description}
             </Text>
           ) : null}
 
-          <View className="mt-3.5 pt-3 border-t border-gray-100 flex-row items-center justify-between">
+          <View className="mt-3.5 pt-3 border-t border-gray-100 dark:border-[#243049] flex-row items-center justify-between">
             <View className="flex-row items-center gap-1.5">
               <Calendar size={13} color="#9CA3AF" />
-              <Text className="text-xs text-[#9CA3AF] font-kumbh">
+              <Text className="text-xs text-[#9CA3AF] dark:text-slate-400 font-kumbh">
                 {formatDate(item.deletedAt ?? item.updatedAt)}
               </Text>
             </View>
@@ -180,14 +180,14 @@ export default function DeletedChannelsScreen() {
   const emptyComponent = useMemo(() => {
     if (loading) return null;
     return (
-      <View className="mt-4 rounded-[28px] bg-white border border-gray-100 px-6 py-12 items-center">
-        <View className="h-14 w-14 rounded-2xl bg-[#EEF2FF] items-center justify-center mb-3">
+      <View className="mt-4 rounded-[28px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-6 py-12 items-center">
+        <View className="h-14 w-14 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mb-3">
           <Trash2 size={24} color="#4C5FAB" />
         </View>
-        <Text className="text-center text-[#111827] font-kumbhBold text-base">
+        <Text className="text-center text-[#111827] dark:text-slate-50 font-kumbhBold text-base">
           No deleted projects
         </Text>
-        <Text className="mt-1 text-center text-[#6B7280] font-kumbh text-sm leading-5">
+        <Text className="mt-1 text-center text-[#6B7280] dark:text-slate-400 font-kumbh text-sm leading-5">
           Deleted projects will appear here so you can restore them anytime.
         </Text>
       </View>
@@ -197,7 +197,7 @@ export default function DeletedChannelsScreen() {
   return (
     <SafeAreaView
       edges={isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]}
-      className="flex-1 bg-[#F5F7FB]"
+      className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
     >
       <PlatformAdaptiveHeader
         title="Deleted Projects"
@@ -206,15 +206,15 @@ export default function DeletedChannelsScreen() {
       />
 
       {error ? (
-        <View className="mx-4 mt-2 rounded-2xl bg-red-50 border border-red-100 px-4 py-3">
-          <Text className="text-xs text-red-700 font-kumbh">{error}</Text>
+        <View className="mx-4 mt-2 rounded-2xl bg-red-50 dark:bg-red-950/50 border border-red-100 dark:border-red-900/60 px-4 py-3">
+          <Text className="text-xs text-red-700 dark:text-red-300 font-kumbh">{error}</Text>
         </View>
       ) : null}
 
       {loading && !refreshing ? (
         <View className="flex-1 items-center justify-center">
           <ActivityIndicator size="small" color="#4C5FAB" />
-          <Text className="mt-2 text-sm text-[#6B7280] font-kumbh">
+          <Text className="mt-2 text-sm text-[#6B7280] dark:text-slate-400 font-kumbh">
             Loading deleted projects…
           </Text>
         </View>

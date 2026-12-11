@@ -58,11 +58,11 @@ function toDisplayValue(value: unknown) {
 function ProfileField({ label, value }: { label: string; value?: string }) {
     if (!value) return null;
     return (
-        <View className="rounded-2xl bg-[#F5F7FB] px-4 py-3.5">
-            <Text className="text-[11px] uppercase tracking-wide text-[#6B7280] font-kumbhBold">
+        <View className="rounded-2xl bg-[#F5F7FB] dark:bg-[#1D263B] px-4 py-3.5">
+            <Text className="text-[11px] uppercase tracking-wide text-[#6B7280] dark:text-slate-400 font-kumbhBold">
                 {label}
             </Text>
-            <Text className="mt-1 text-sm text-[#111827] font-kumbhBold">
+            <Text className="mt-1 text-sm text-[#111827] dark:text-slate-50 font-kumbhBold">
                 {value}
             </Text>
         </View>
@@ -197,7 +197,7 @@ export default function HbcMemberProfileScreen() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             <PlatformAdaptiveHeader
                 title="Member Profile"
@@ -206,14 +206,14 @@ export default function HbcMemberProfileScreen() {
 
             {!canAccess ? (
                 <View className="flex-1 items-center justify-center px-6">
-                    <View className="w-full items-center rounded-[24px] border border-gray-100 bg-white p-8">
-                        <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF]">
+                    <View className="w-full items-center rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-8">
+                        <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]">
                             <UsersRound size={22} color="#4C5FAB" />
                         </View>
-                        <Text className="text-center text-base font-kumbhBold text-[#111827]">
+                        <Text className="text-center text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                             Access Restricted
                         </Text>
-                        <Text className="mt-1 text-center text-sm font-kumbh text-[#6B7280]">
+                        <Text className="mt-1 text-center text-sm font-kumbh text-[#6B7280] dark:text-slate-400">
                             You do not have access to this section.
                         </Text>
                     </View>
@@ -221,17 +221,17 @@ export default function HbcMemberProfileScreen() {
             ) : loading ? (
                 <View className="flex-1 items-center justify-center">
                     <ActivityIndicator color="#4C5FAB" />
-                    <Text className="mt-3 text-sm font-kumbh text-[#6B7280]">
+                    <Text className="mt-3 text-sm font-kumbh text-[#6B7280] dark:text-slate-400">
                         Loading profile...
                     </Text>
                 </View>
             ) : !member ? (
                 <View className="flex-1 items-center justify-center px-6">
-                    <View className="w-full items-center rounded-[24px] border border-gray-100 bg-white p-8">
-                        <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF]">
+                    <View className="w-full items-center rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-8">
+                        <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]">
                             <UsersRound size={22} color="#4C5FAB" />
                         </View>
-                        <Text className="text-center text-base font-kumbhBold text-[#111827]">
+                        <Text className="text-center text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                             Member profile not found.
                         </Text>
                         <Pressable
@@ -261,26 +261,26 @@ export default function HbcMemberProfileScreen() {
                         />
                     }
                 >
-                    <View className="mb-4 items-center rounded-[28px] border border-gray-100 bg-white px-5 py-6">
+                    <View className="mb-4 items-center rounded-[28px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] px-5 py-6">
                         {member.avatarUrl ? (
                             <Image
                                 source={{ uri: member.avatarUrl }}
                                 className="h-24 w-24 rounded-full"
                             />
                         ) : (
-                            <View className="h-24 w-24 items-center justify-center rounded-full bg-[#EEF2FF]">
-                                <Text className="text-2xl font-kumbhBold text-[#4C5FAB]">
+                            <View className="h-24 w-24 items-center justify-center rounded-full bg-[#EEF2FF] dark:bg-[#1E2949]">
+                                <Text className="text-2xl font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                     {initialsFrom(member.displayName)}
                                 </Text>
                             </View>
                         )}
 
-                        <Text className="mt-4 text-center text-xl font-kumbhBold text-[#111827]">
+                        <Text className="mt-4 text-center text-xl font-kumbhBold text-[#111827] dark:text-slate-50">
                             {member.displayName}
                         </Text>
 
-                        <View className="mt-2 rounded-full bg-[#EEF2FF] px-3.5 py-1.5">
-                            <Text className="text-center text-xs font-kumbhBold text-[#4C5FAB]">
+                        <View className="mt-2 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-3.5 py-1.5">
+                            <Text className="text-center text-xs font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                                 {[member.company, member.role, member.location]
                                     .map((part) => String(part ?? "").trim())
                                     .filter(Boolean)
@@ -290,8 +290,8 @@ export default function HbcMemberProfileScreen() {
                     </View>
 
                     {hasPrimaryDetails ? (
-                        <View className="mb-4 rounded-[24px] border border-gray-100 bg-white p-4">
-                            <Text className="mb-3 text-base font-kumbhBold text-[#111827]">
+                        <View className="mb-4 rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4">
+                            <Text className="mb-3 text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                                 Contact & Role Details
                             </Text>
                             <View className="gap-2.5">
@@ -321,12 +321,12 @@ export default function HbcMemberProfileScreen() {
                     ) : null}
 
                     {member.bio ? (
-                        <View className="mb-4 rounded-[24px] border border-gray-100 bg-white p-4">
-                            <Text className="mb-2 text-base font-kumbhBold text-[#111827]">
+                        <View className="mb-4 rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4">
+                            <Text className="mb-2 text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                                 About
                             </Text>
-                            <View className="rounded-2xl bg-[#F5F7FB] p-4">
-                                <Text className="text-sm font-kumbh leading-6 text-[#374151]">
+                            <View className="rounded-2xl bg-[#F5F7FB] dark:bg-[#1D263B] p-4">
+                                <Text className="text-sm font-kumbh leading-6 text-[#374151] dark:text-slate-200">
                                     {member.bio}
                                 </Text>
                             </View>
@@ -334,8 +334,8 @@ export default function HbcMemberProfileScreen() {
                     ) : null}
 
                     {extraFields.length > 0 ? (
-                        <View className="mb-4 rounded-[24px] border border-gray-100 bg-white p-4">
-                            <Text className="mb-3 text-base font-kumbhBold text-[#111827]">
+                        <View className="mb-4 rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4">
+                            <Text className="mb-3 text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                                 Additional Details
                             </Text>
                             <View className="gap-2.5">

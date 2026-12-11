@@ -454,25 +454,25 @@ export default function TaskDetailModal({
                 >
                     <Pressable
                         onPress={(e) => e.stopPropagation()}
-                        className="bg-white rounded-t-[28px] px-5 py-7"
+                        className="bg-white dark:bg-[#151D30] rounded-t-[28px] px-5 py-7"
                     >
-                        <View className="w-10 h-1 bg-gray-200 rounded-full self-center mb-4" />
-                        <Text className="font-kumbhBold text-[20px] text-[#111827]">
+                        <View className="w-10 h-1 bg-gray-200 dark:bg-[#27344E] rounded-full self-center mb-4" />
+                        <Text className="font-kumbhBold text-[20px] text-[#111827] dark:text-slate-50">
                             Task Details
                         </Text>
 
-                        <View className="mt-2 self-start px-3 py-1 rounded-full bg-[#EEF2FF]">
-                            <Text className="font-kumbhBold text-[12px] text-primary">
+                        <View className="mt-2 self-start px-3 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949]">
+                            <Text className="font-kumbhBold text-[12px] text-primary dark:text-[#93A8FF]">
                                 {isPersonal
                                     ? "Personal Task"
                                     : `Channel: ${task.channelCode}`}
                             </Text>
                         </View>
 
-                        <Text className="font-kumbhBold text-[13px] text-[#374151] mt-4 mb-2">
+                        <Text className="font-kumbhBold text-[13px] text-[#374151] dark:text-slate-200 mt-4 mb-2">
                             Name
                         </Text>
-                        <View className="rounded-2xl border border-gray-200 bg-[#F9FAFB] px-4 py-2.5">
+                        <View className="rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-4 py-2.5">
                             <CustomTextInput
                                 value={name}
                                 onChangeText={setName}
@@ -481,10 +481,10 @@ export default function TaskDetailModal({
                             />
                         </View>
 
-                        <Text className="font-kumbhBold text-[13px] text-[#374151] mt-4 mb-2">
+                        <Text className="font-kumbhBold text-[13px] text-[#374151] dark:text-slate-200 mt-4 mb-2">
                             Description
                         </Text>
-                        <View className="rounded-2xl border border-gray-200 bg-[#F9FAFB] px-4 py-3">
+                        <View className="rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-4 py-3">
                             <CustomTextInput
                                 value={desc}
                                 onChangeText={setDesc}
@@ -496,7 +496,7 @@ export default function TaskDetailModal({
                             />
                         </View>
 
-                        <Text className="font-kumbhBold text-[13px] text-[#374151] mt-4 mb-2">
+                        <Text className="font-kumbhBold text-[13px] text-[#374151] dark:text-slate-200 mt-4 mb-2">
                             Change Status
                         </Text>
                         <View className="flex-row flex-wrap" style={{ gap: 8 }}>
@@ -509,14 +509,14 @@ export default function TaskDetailModal({
                                         className={`rounded-full px-3.5 py-2 border ${
                                             selected
                                                 ? "bg-primary border-primary"
-                                                : "bg-[#F9FAFB] border-gray-200"
+                                                : "bg-[#F9FAFB] dark:bg-[#1D263B] border-gray-200 dark:border-[#27344E]"
                                         }`}
                                     >
                                         <Text
                                             className={`font-kumbhBold text-[12px] capitalize ${
                                                 selected
                                                     ? "text-white"
-                                                    : "text-[#374151]"
+                                                    : "text-[#374151] dark:text-slate-200"
                                             }`}
                                         >
                                             {s.replace("-", " ")}
@@ -528,19 +528,19 @@ export default function TaskDetailModal({
 
                         {canManageAssignments ? (
                             <View className="mt-4">
-                                <Text className="font-kumbhBold text-[13px] text-[#374151] mb-2">
+                                <Text className="font-kumbhBold text-[13px] text-[#374151] dark:text-slate-200 mb-2">
                                     Assigned member
                                 </Text>
                                 {assignedMember ? (
-                                    <View className="flex-row items-center justify-between rounded-2xl border border-gray-200 bg-[#F9FAFB] px-4 py-3">
+                                    <View className="flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-4 py-3">
                                         <View className="flex-1 mr-2">
-                                            <Text className="font-kumbhBold text-[14px] text-[#111827]">
+                                            <Text className="font-kumbhBold text-[14px] text-[#111827] dark:text-slate-50">
                                                 {assignedMember.name ||
                                                     assignedMember.email ||
                                                     assignedMember.id}
                                             </Text>
                                             {!!assignedMember.email && (
-                                                <Text className="font-kumbh text-[12px] text-[#6B7280]">
+                                                <Text className="font-kumbh text-[12px] text-[#6B7280] dark:text-slate-400">
                                                     {assignedMember.email}
                                                 </Text>
                                             )}
@@ -561,7 +561,7 @@ export default function TaskDetailModal({
                                                         : 1,
                                             }}
                                         >
-                                            <Text className="font-kumbhBold text-[12px] text-[#B91C1C]">
+                                            <Text className="font-kumbhBold text-[12px] text-[#B91C1C] dark:text-red-300">
                                                 {unassigningId ===
                                                 assignedMember.id
                                                     ? "Removing…"
@@ -570,7 +570,7 @@ export default function TaskDetailModal({
                                         </Pressable>
                                     </View>
                                 ) : (
-                                    <Text className="font-kumbh text-[12px] text-[#9CA3AF]">
+                                    <Text className="font-kumbh text-[12px] text-[#9CA3AF] dark:text-slate-400">
                                         No member assigned yet.
                                     </Text>
                                 )}
@@ -586,10 +586,10 @@ export default function TaskDetailModal({
                                             }
                                             setShowMemberPicker(true);
                                         }}
-                                        className="mt-3 rounded-2xl border border-gray-200 bg-[#F9FAFB] px-4 py-3.5"
+                                        className="mt-3 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-4 py-3.5"
                                     >
                                         <View className="flex-row items-center justify-between">
-                                            <Text className="font-kumbh text-[14px] text-[#374151]">
+                                            <Text className="font-kumbh text-[14px] text-[#374151] dark:text-slate-200">
                                                 Assign member
                                             </Text>
                                             {membersLoading ? (
@@ -602,7 +602,7 @@ export default function TaskDetailModal({
                                     </Pressable>
                                 ) : null}
                                 {noMembers && !membersLoading ? (
-                                    <Text className="mt-2 font-kumbh text-[12px] text-[#9CA3AF]">
+                                    <Text className="mt-2 font-kumbh text-[12px] text-[#9CA3AF] dark:text-slate-400">
                                         No members found for this channel.
                                     </Text>
                                 ) : null}
@@ -617,9 +617,9 @@ export default function TaskDetailModal({
                                 <Pressable
                                     disabled={saving || deleting}
                                     onPress={handleDeleteTask}
-                                    className="mr-auto px-3 py-2.5 rounded-xl bg-red-50"
+                                    className="mr-auto px-3 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/50"
                                 >
-                                    <Text className="font-kumbhBold text-[#B91C1C]">
+                                    <Text className="font-kumbhBold text-[#B91C1C] dark:text-red-300">
                                         {deleting ? "Deleting..." : "Delete"}
                                     </Text>
                                 </Pressable>
@@ -627,9 +627,9 @@ export default function TaskDetailModal({
                             <Pressable
                                 disabled={saving || deleting}
                                 onPress={onClose}
-                                className="px-4 py-3 rounded-2xl border border-gray-200 bg-white"
+                                className="px-4 py-3 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                             >
-                                <Text className="font-kumbhBold text-[#374151]">
+                                <Text className="font-kumbhBold text-[#374151] dark:text-slate-200">
                                     Close
                                 </Text>
                             </Pressable>

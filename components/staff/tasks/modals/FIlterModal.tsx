@@ -76,14 +76,14 @@ export default function FilterModal({
             >
                 <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
                     <View className="flex-1 bg-black/40 justify-end">
-                        <View className="bg-white rounded-t-[28px] px-5 py-7">
-                            <View className="w-10 h-1 bg-gray-200 rounded-full self-center mb-4" />
-                            <Text className="font-kumbhBold text-[19px] text-[#111827]">
+                        <View className="bg-white dark:bg-[#151D30] rounded-t-[28px] px-5 py-7">
+                            <View className="w-10 h-1 bg-gray-200 dark:bg-[#27344E] rounded-full self-center mb-4" />
+                            <Text className="font-kumbhBold text-[19px] text-[#111827] dark:text-slate-50">
                                 Filter Tasks
                             </Text>
 
                             {/* Mode */}
-                            <Text className="font-kumbhBold text-[13px] text-[#374151] mt-4 mb-2">
+                            <Text className="font-kumbhBold text-[13px] text-[#374151] dark:text-slate-200 mt-4 mb-2">
                                 Mode
                             </Text>
                             <View className="flex-row" style={{ gap: 8 }}>
@@ -96,14 +96,14 @@ export default function FilterModal({
                                             className={`rounded-full px-4 py-2 border ${
                                                 selected
                                                     ? "bg-primary border-primary"
-                                                    : "bg-[#F9FAFB] border-gray-200"
+                                                    : "bg-[#F9FAFB] dark:bg-[#1D263B] border-gray-200 dark:border-[#27344E]"
                                             }`}
                                         >
                                             <Text
                                                 className={`font-kumbhBold text-[12px] ${
                                                     selected
                                                         ? "text-white"
-                                                        : "text-[#374151]"
+                                                        : "text-[#374151] dark:text-slate-200"
                                                 }`}
                                             >
                                                 {m === "all"
@@ -119,7 +119,7 @@ export default function FilterModal({
 
                             {/* Project Code (disabled for personal-only view) */}
                             <View
-                                className="mt-4 rounded-2xl border border-gray-200 bg-[#F9FAFB] px-4 py-2.5"
+                                className="mt-4 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-4 py-2.5"
                                 style={{
                                     opacity: canEditChannelCode ? 1 : 0.5,
                                 }}
@@ -138,7 +138,7 @@ export default function FilterModal({
                             </View>
 
                             {/* Statuses */}
-                            <Text className="font-kumbhBold text-[13px] text-[#374151] mt-4 mb-2">
+                            <Text className="font-kumbhBold text-[13px] text-[#374151] dark:text-slate-200 mt-4 mb-2">
                                 Statuses
                             </Text>
                             <View
@@ -154,14 +154,14 @@ export default function FilterModal({
                                             className={`rounded-full px-4 py-2 border ${
                                                 selected
                                                     ? "bg-primary border-primary"
-                                                    : "bg-[#F9FAFB] border-gray-200"
+                                                    : "bg-[#F9FAFB] dark:bg-[#1D263B] border-gray-200 dark:border-[#27344E]"
                                             }`}
                                         >
                                             <Text
                                                 className={`font-kumbhBold text-[12px] capitalize ${
                                                     selected
                                                         ? "text-white"
-                                                        : "text-[#374151]"
+                                                        : "text-[#374151] dark:text-slate-200"
                                                 }`}
                                             >
                                                 {s.replace("-", " ")}
@@ -175,7 +175,7 @@ export default function FilterModal({
                             <View className="flex-row justify-between items-center mt-6">
                                 <Pressable
                                     onPress={reset}
-                                    className="px-3 py-2 rounded-xl bg-red-50"
+                                    className="px-3 py-2 rounded-xl bg-red-50 dark:bg-red-950/50"
                                 >
                                     <Text className="font-kumbhBold text-[#EF4444]">
                                         Reset
@@ -187,9 +187,9 @@ export default function FilterModal({
                                 >
                                     <Pressable
                                         onPress={onClose}
-                                        className="px-4 py-3 rounded-2xl border border-gray-200 bg-white"
+                                        className="px-4 py-3 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                                     >
-                                        <Text className="font-kumbhBold text-[#374151]">
+                                        <Text className="font-kumbhBold text-[#374151] dark:text-slate-200">
                                             Cancel
                                         </Text>
                                     </Pressable>

@@ -15,6 +15,7 @@ import {
     View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 type SavedReport = {
     _id: string;
@@ -57,6 +58,7 @@ function formatDate(isoString: string) {
 }
 
 export default function SavedReportsScreen() {
+    const { colors } = useAppTheme();
     const router = useRouter();
     const isIOS = Platform.OS === "ios";
     const params = useLocalSearchParams<any>();
@@ -168,19 +170,19 @@ export default function SavedReportsScreen() {
     const renderReport = useCallback(
         ({ item }: { item: SavedReport }) => (
             <Pressable
-                className="mb-1 flex-row rounded-xl border border-gray-200 bg-white p-3"
+                className="mb-1 flex-row rounded-xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] p-3"
                 onPress={() => openReportViewer(item)}
             >
                 <View className="flex-row flex-1 items-center justify-between">
                     <View className="flex-1">
-                        <Text className="font-kumbhBold text-base text-black">
+                        <Text className="font-kumbhBold text-base text-black dark:text-slate-50">
                             {
                                 cleanReportFilename(item.filename).split(
                                     "Summary Report",
                                 )[0]
                             }
                         </Text>
-                        <Text className="mt-1 font-kumbh text-xs text-gray-500">
+                        <Text className="mt-1 font-kumbh text-xs text-gray-500 dark:text-slate-400">
                             Saved by {item.createdBy?.fullname} on{" "}
                             {formatDate(item.createdAt)}
                         </Text>
@@ -190,16 +192,16 @@ export default function SavedReportsScreen() {
                 <View className="flex-row gap-2">
                     <Pressable
                         onPress={() => sharePdf(item.pdfPath, item.filename)}
-                        className="rounded-2xl border border-gray-200 bg-white size-12 justify-center items-center"
+                        className="rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] size-12 justify-center items-center"
                     >
-                        <Share2 size={18} color="#111827" />
+                        <Share2 size={18} color={colors.text} />
                     </Pressable>
 
                     <Pressable
                         onPress={() => deleteReport(item._id)}
                         disabled={deleting === item._id}
-                        className={`rounded-2xl border border-red-200 ${
-                            deleting === item._id ? "bg-red-50" : "bg-white"
+                        className={`rounded-2xl border border-red-200 dark:border-red-800/70 ${
+                            deleting === item._id ? "bg-red-50 dark:bg-red-950/50" : "bg-white dark:bg-[#151D30]"
                         } size-12 justify-center items-center`}
                     >
                         {deleting === item._id ? (
@@ -216,7 +218,7 @@ export default function SavedReportsScreen() {
 
     return (
         <SafeAreaView
-            className="flex-1 bg-white"
+            className="flex-1 bg-white dark:bg-[#0B1120]"
             edges={isIOS ? ["left", "right"] : ["top", "left", "right"]}
         >
             <PlatformAdaptiveHeader
@@ -244,30 +246,30 @@ export default function SavedReportsScreen() {
 
             <View className="flex-1">
                 {loading ? (
-                    <View className="flex-1 items-center justify-center rounded-3xl border border-gray-200 bg-gray-50 m-5 py-16">
+                    <View className="flex-1 items-center justify-center rounded-3xl border border-gray-200 dark:border-[#27344E] bg-gray-50 dark:bg-[#1D263B] m-5 py-16">
                         <ActivityIndicator size="large" />
-                        <Text className="mt-3 font-kumbh text-gray-500">
+                        <Text className="mt-3 font-kumbh text-gray-500 dark:text-slate-400">
                             Loading saved reports...
                         </Text>
                     </View>
                 ) : error ? (
-                    <View className="m-5 rounded-3xl border border-red-200 bg-red-50 p-4">
-                        <Text className="font-kumbhBold text-red-700">
+                    <View className="m-5 rounded-3xl border border-red-200 dark:border-red-800/70 bg-red-50 dark:bg-red-950/50 p-4">
+                        <Text className="font-kumbhBold text-red-700 dark:text-red-300">
                             Unable to load reports
                         </Text>
-                        <Text className="mt-2 font-kumbh text-red-600">
+                        <Text className="mt-2 font-kumbh text-red-600 dark:text-red-300">
                             {error}
                         </Text>
                     </View>
                 ) : reports.length === 0 ? (
                     <View className="flex-1 items-center justify-center px-5">
-                        <View className="h-16 w-16 items-center justify-center rounded-3xl bg-gray-100">
+                        <View className="h-16 w-16 items-center justify-center rounded-3xl bg-gray-100 dark:bg-[#1D263B]">
                             <FileText size={32} color="#9CA3AF" />
                         </View>
-                        <Text className="mt-4 text-center font-kumbhBold text-lg text-gray-700">
+                        <Text className="mt-4 text-center font-kumbhBold text-lg text-gray-700 dark:text-slate-200">
                             No saved reports yet
                         </Text>
-                        <Text className="mt-2 text-center font-kumbh text-gray-500">
+                        <Text className="mt-2 text-center font-kumbh text-gray-500 dark:text-slate-400">
                             Generate and save reports to see them here.
                         </Text>
                     </View>
@@ -284,7 +286,7 @@ export default function SavedReportsScreen() {
                 )}
             </View>
 
-            <View className="border-t border-gray-200 px-5 py-4">
+            <View className="border-t border-gray-200 dark:border-[#27344E] px-5 py-4">
                 <Pressable
                     onPress={() => router.push("/(admin)/report")}
                     className="rounded-2xl bg-primary py-4"

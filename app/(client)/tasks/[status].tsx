@@ -27,6 +27,7 @@ import { fetchChannelById } from "@/redux/channels/channels.thunks";
 import { selectUser } from "@/redux/user/user.slice";
 import { fetchProfile } from "@/redux/user/user.thunks";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 const PRIMARY = "#4C5FAB";
 
@@ -58,6 +59,7 @@ const STATUS_BGS: Record<
 };
 
 export default function StatusScreen() {
+  const { isDark, colors } = useAppTheme();
   const params = useLocalSearchParams<{ status: StatusKey }>();
   const statusKey = (params.status || "in-progress") as StatusKey;
 
@@ -127,19 +129,19 @@ export default function StatusScreen() {
   const screenStatusLabel = screenMeta.title;
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F5F7FB]">
+    <SafeAreaView className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]">
       <Stack.Screen options={{ headerShown: false }} />
-      <StatusBar style="dark" />
+      <StatusBar style={isDark ? "light" : "dark"} />
 
       {/* Header */}
       <View className="flex-row items-center justify-between px-5 pt-2 pb-3 mt-3">
         <Pressable
           onPress={() => router.push("/(client)/(tabs)/tasks")}
-          className="h-10 w-10 rounded-full bg-white border border-gray-100 items-center justify-center"
+          className="h-10 w-10 rounded-full bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] items-center justify-center"
         >
-          <Ionicons name="chevron-back" size={20} color="#111827" />
+          <Ionicons name="chevron-back" size={20} color={colors.text} />
         </Pressable>
-        <Text className="font-kumbhBold text-xl text-[#111827]">
+        <Text className="font-kumbhBold text-xl text-[#111827] dark:text-slate-50">
           Task Boards
         </Text>
         <View className="w-10" />
@@ -148,7 +150,7 @@ export default function StatusScreen() {
       {isLoading ? (
         <View className="flex-1 items-center justify-center">
           <ActivityIndicator size="small" color={PRIMARY} />
-          <Text className="mt-2 text-[#6B7280] font-kumbh">Loading tasks…</Text>
+          <Text className="mt-2 text-[#6B7280] dark:text-slate-400 font-kumbh">Loading tasks…</Text>
         </View>
       ) : (
         <FlatList
@@ -173,7 +175,7 @@ export default function StatusScreen() {
           )}
           ListEmptyComponent={
             <View className="px-4">
-              <Text className="font-kumbh text-center mt-4 text-[#9CA3AF]">
+              <Text className="font-kumbh text-center mt-4 text-[#9CA3AF] dark:text-slate-400">
                 No tasks in this category yet.
               </Text>
             </View>

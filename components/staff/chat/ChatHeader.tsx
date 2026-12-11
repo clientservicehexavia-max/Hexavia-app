@@ -5,6 +5,7 @@ import { useRouter } from "expo-router";
 import { ChevronLeft, Clipboard, Cloud } from "lucide-react-native";
 import React from "react";
 import { Platform, Pressable, Text, View } from "react-native";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 type Props = {
     title: string;
@@ -22,6 +23,7 @@ export default function ChatHeader({
     onTaskOpen,
     channelId,
 }: Props) {
+    const { colors } = useAppTheme();
     const router = useRouter();
     const me = useAppSelector(selectUser);
     const backPath = isAdminLikeRole(me?.role)
@@ -35,16 +37,16 @@ export default function ChatHeader({
     return (
         <View
             style={{ marginTop: Platform.select({ android: 10, ios: 0 }) }}
-            className="px-5 pt-2 pb-3 bg-[#F5F7FB] border-b border-gray-100"
+            className="px-5 pt-2 pb-3 bg-[#F5F7FB] dark:bg-[#1D263B] border-b border-gray-100 dark:border-[#243049]"
         >
             <View className="flex-row items-center justify-between">
                 {/* LEFT */}
                 <View className="flex-row items-center flex-1">
                     <Pressable
                         onPress={() => router.push({ pathname: backPath })}
-                        className="h-10 w-10 mr-3 rounded-full bg-white border border-gray-100 items-center justify-center"
+                        className="h-10 w-10 mr-3 rounded-full bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] items-center justify-center"
                     >
-                        <ChevronLeft size={20} color="#111827" />
+                        <ChevronLeft size={20} color={colors.text} />
                     </Pressable>
 
                     <Pressable
@@ -60,7 +62,7 @@ export default function ChatHeader({
                         <View style={{ flexShrink: 1 }}>
                             <Text
                                 style={{ flexShrink: 1 }}
-                                className="font-kumbhBold text-[18px] text-[#111827]"
+                                className="font-kumbhBold text-[18px] text-[#111827] dark:text-slate-50"
                                 numberOfLines={1}
                                 ellipsizeMode="tail"
                             >
@@ -69,7 +71,7 @@ export default function ChatHeader({
 
                             <Text
                                 style={{ flexShrink: 1 }}
-                                className="text-[12px] text-[#6B7280] font-kumbh"
+                                className="text-[12px] text-[#6B7280] dark:text-slate-400 font-kumbh"
                                 numberOfLines={1}
                                 ellipsizeMode="tail"
                             >
@@ -83,20 +85,20 @@ export default function ChatHeader({
                 <View className="flex-row items-center gap-2">
                     <Pressable
                         onPress={onTaskOpen}
-                        className="h-10 px-3 rounded-full bg-[#EEF2FF] flex-row items-center gap-1.5"
+                        className="h-10 px-3 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] flex-row items-center gap-1.5"
                     >
                         <Clipboard size={16} color="#4C5FAB" />
-                        <Text className="text-[12px] font-kumbhBold text-primary">
+                        <Text className="text-[12px] font-kumbhBold text-primary dark:text-[#93A8FF]">
                             Tasks
                         </Text>
                     </Pressable>
 
                     <Pressable
                         onPress={onPress}
-                        className="h-10 px-3 rounded-full bg-white border border-gray-200 flex-row items-center gap-1.5"
+                        className="h-10 px-3 rounded-full bg-white dark:bg-[#151D30] border border-gray-200 dark:border-[#27344E] flex-row items-center gap-1.5"
                     >
-                        <Cloud size={16} color="#111827" />
-                        <Text className="text-[12px] font-kumbhBold text-[#111827]">
+                        <Cloud size={16} color={colors.text} />
+                        <Text className="text-[12px] font-kumbhBold text-[#111827] dark:text-slate-50">
                             Files
                         </Text>
                     </Pressable>

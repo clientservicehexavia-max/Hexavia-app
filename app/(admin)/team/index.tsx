@@ -30,13 +30,16 @@ import {
 } from "@/redux/admin/admin.slice";
 import { fetchAdminUsers } from "@/redux/admin/admin.thunks";
 
+import HeaderOverflowMenu from "@/components/common/HeaderOverflowMenu";
 import PlatformAdaptiveHeader from "@/components/common/PlatformAdaptiveHeader";
 import { CustomTextInput } from "@/components/ui/CustomInput";
 import { PRIMARY } from "@/constants/Colors";
 import { selectSanctions } from "@/redux/sanctions/sanctions.slice";
 import { fetchSanctions } from "@/redux/sanctions/sanctions.thunks";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 export default function TeamIndex() {
+    const { colors } = useAppTheme();
     const router = useRouter();
     const dispatch = useAppDispatch();
     const isIOS = Platform.OS === "ios";
@@ -132,32 +135,39 @@ export default function TeamIndex() {
     return (
         <SafeAreaView
             edges={isIOS ? ["left", "right"] : ["top", "left", "right"]}
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             {/* Header */}
             <PlatformAdaptiveHeader
                 title="Team"
                 backgroundColor="#F5F7FB"
                 headerRight={({ tintColor }) => (
-                    <View className="flex-row items-center gap-2 ios:mr-3">
-                        <Pressable
-                            onPress={() => setShowFilterModal(true)}
-                            className="w-10 h-10 rounded-full items-center justify-center bg-white border border-gray-200"
-                            hitSlop={8}
-                        >
-                            <Funnel size={18} color={tintColor ?? "#111827"} />
-                        </Pressable>
-                        <Pressable
-                            onPress={() => router.push("/(admin)/team/create")}
-                            className="w-10 h-10 rounded-full items-center justify-center"
-                            hitSlop={8}
-                            style={{
-                                backgroundColor: PRIMARY,
-                            }}
-                        >
-                            <Plus size={20} color="#FFFFFF" />
-                        </Pressable>
-                    </View>
+                    <HeaderOverflowMenu
+                        tintColor={tintColor}
+                        wrapperClassName="ios:mr-3"
+                        items={[
+                            {
+                                key: "create",
+                                title: "Add Member",
+                                sfSymbol: "plus",
+                                icon: (
+                                    <Plus
+                                        size={18}
+                                        color={colors.primaryText}
+                                    />
+                                ),
+                                onPress: () =>
+                                    router.push("/(admin)/team/create"),
+                            },
+                            {
+                                key: "filter",
+                                title: "Filter & Sort",
+                                sfSymbol: "line.3.horizontal.decrease.circle",
+                                icon: <Funnel size={18} color={colors.text} />,
+                                onPress: () => setShowFilterModal(true),
+                            },
+                        ]}
+                    />
                 )}
                 headerLeft={() => null}
             />
@@ -175,9 +185,9 @@ export default function TeamIndex() {
                 ListHeaderComponent={
                     <View className="mb-3">
                         {/* Search */}
-                        <View className="h-14 w-full flex-row items-center rounded-2xl border border-gray-200 bg-white px-4">
+                        <View className="h-14 w-full flex-row items-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                             <View className="mr-3">
-                                <Search size={18} color="#6B7280" />
+                                <Search size={18} color={colors.iconMuted} />
                             </View>
                             <CustomTextInput
                                 value={query}
@@ -190,9 +200,9 @@ export default function TeamIndex() {
                                 <Pressable
                                     onPress={() => setQuery("")}
                                     hitSlop={8}
-                                    className="ml-2 h-7 w-7 rounded-full bg-[#F3F4F6] items-center justify-center"
+                                    className="ml-2 h-7 w-7 rounded-full bg-[#F3F4F6] dark:bg-[#1D263B] items-center justify-center"
                                 >
-                                    <X size={14} color="#6B7280" />
+                                    <X size={14} color={colors.iconMuted} />
                                 </Pressable>
                             ) : null}
                         </View>
@@ -202,17 +212,17 @@ export default function TeamIndex() {
                             onPress={() =>
                                 router.push("/(admin)/team/sanctions")
                             }
-                            className="mt-3 rounded-[24px] flex-row justify-between items-center bg-white p-4 border border-gray-100"
+                            className="mt-3 rounded-[24px] flex-row justify-between items-center bg-white dark:bg-[#151D30] p-4 border border-gray-100 dark:border-[#243049]"
                         >
                             <View className="flex-row items-center flex-1 mr-3">
-                                <View className="h-12 w-12 rounded-2xl bg-[#EEF2FF] items-center justify-center mr-3.5">
+                                <View className="h-12 w-12 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mr-3.5">
                                     <ShieldAlert size={22} color="#4C5FAB" />
                                 </View>
                                 <View className="flex-1">
-                                    <Text className="text-[16px] font-kumbhBold text-[#111827]">
+                                    <Text className="text-[16px] font-kumbhBold text-[#111827] dark:text-slate-50">
                                         Sanction Grid
                                     </Text>
-                                    <Text className="mt-0.5 text-[13px] text-[#6B7280] font-kumbh">
+                                    <Text className="mt-0.5 text-[13px] text-[#6B7280] dark:text-slate-400 font-kumbh">
                                         {totalSanctions} recorded{" "}
                                         {totalSanctions === 1
                                             ? "sanction"
@@ -220,16 +230,16 @@ export default function TeamIndex() {
                                     </Text>
                                 </View>
                             </View>
-                            <View className="h-9 w-9 rounded-full bg-[#F5F7FB] items-center justify-center">
+                            <View className="h-9 w-9 rounded-full bg-[#F5F7FB] dark:bg-[#1D263B] items-center justify-center">
                                 <ChevronRight size={18} color="#4C5FAB" />
                             </View>
                         </Pressable>
 
                         <View className="mt-5 mb-1 flex-row items-center justify-between px-1">
-                            <Text className="text-xs font-kumbhBold uppercase tracking-wider text-[#6B7280]">
+                            <Text className="text-xs font-kumbhBold uppercase tracking-wider text-[#6B7280] dark:text-slate-400">
                                 Members ({data.length})
                             </Text>
-                            <Text className="text-xs font-kumbh text-[#9CA3AF]">
+                            <Text className="text-xs font-kumbh text-[#9CA3AF] dark:text-slate-400">
                                 {sortBy === "name" ? "Name" : "Joined"} •{" "}
                                 {sortOrder === "asc" ? "Asc" : "Desc"}
                             </Text>
@@ -254,7 +264,7 @@ export default function TeamIndex() {
                                     params: { id: item._id },
                                 })
                             }
-                            className="rounded-[24px] bg-white border border-gray-100 p-4"
+                            className="rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-4"
                         >
                             <View className="flex-row items-center">
                                 <TeamAvatar
@@ -264,13 +274,13 @@ export default function TeamIndex() {
 
                                 <View className="flex-1 mr-2">
                                     <Text
-                                        className="text-[16px] font-kumbhBold text-[#111827]"
+                                        className="text-[16px] font-kumbhBold text-[#111827] dark:text-slate-50"
                                         numberOfLines={1}
                                     >
                                         {displayName}
                                     </Text>
                                     <Text
-                                        className="text-[13px] font-kumbh text-[#6B7280] mt-0.5"
+                                        className="text-[13px] font-kumbh text-[#6B7280] dark:text-slate-400 mt-0.5"
                                         numberOfLines={1}
                                     >
                                         {secondaryLine}
@@ -280,15 +290,15 @@ export default function TeamIndex() {
                                 <View
                                     className={`px-2.5 py-1 rounded-full border ${
                                         isSuspended
-                                            ? "bg-red-50 border-red-100"
-                                            : "bg-emerald-50 border-emerald-100"
+                                            ? "bg-red-50 dark:bg-red-950/50 border-red-100 dark:border-red-900/60"
+                                            : "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-100 dark:border-emerald-900/60"
                                     }`}
                                 >
                                     <Text
                                         className={`font-kumbhBold text-[11px] ${
                                             isSuspended
-                                                ? "text-red-700"
-                                                : "text-emerald-700"
+                                                ? "text-red-700 dark:text-red-300"
+                                                : "text-emerald-700 dark:text-emerald-300"
                                         }`}
                                     >
                                         {isSuspended ? "Suspended" : "Active"}
@@ -296,16 +306,16 @@ export default function TeamIndex() {
                                 </View>
                             </View>
 
-                            <View className="mt-3.5 pt-3 border-t border-gray-100 flex-row items-center justify-between">
+                            <View className="mt-3.5 pt-3 border-t border-gray-100 dark:border-[#243049] flex-row items-center justify-between">
                                 <View className="flex-row items-center gap-2 flex-1 mr-2">
-                                    <View className="px-2.5 py-1 rounded-full bg-[#EEF2FF]">
-                                        <Text className="font-kumbhBold text-[11px] text-primary">
+                                    <View className="px-2.5 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949]">
+                                        <Text className="font-kumbhBold text-[11px] text-primary dark:text-[#93A8FF]">
                                             {formatRole(item.role)}
                                         </Text>
                                     </View>
                                     {item.username ? (
                                         <Text
-                                            className="font-kumbh text-[12px] text-[#6B7280]"
+                                            className="font-kumbh text-[12px] text-[#6B7280] dark:text-slate-400"
                                             numberOfLines={1}
                                         >
                                             @{item.username}
@@ -314,7 +324,7 @@ export default function TeamIndex() {
                                 </View>
 
                                 <View className="flex-row items-center gap-1">
-                                    <Text className="font-kumbh text-[12px] text-[#6B7280]">
+                                    <Text className="font-kumbh text-[12px] text-[#6B7280] dark:text-slate-400">
                                         {formatDate(item.createdAt)}
                                     </Text>
                                     <ChevronRight size={16} color="#9CA3AF" />
@@ -327,13 +337,13 @@ export default function TeamIndex() {
                     initialLoading ? (
                         <View className="items-center justify-center py-16">
                             <ActivityIndicator color={PRIMARY} />
-                            <Text className="mt-2 text-[#6B7280] font-kumbh">
+                            <Text className="mt-2 text-[#6B7280] dark:text-slate-400 font-kumbh">
                                 Loading team members…
                             </Text>
                         </View>
                     ) : !loading ? (
-                        <View className="mt-2 rounded-[24px] bg-white border border-gray-100 px-5 py-12">
-                            <Text className="text-center text-[#6B7280] font-kumbh">
+                        <View className="mt-2 rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-5 py-12">
+                            <Text className="text-center text-[#6B7280] dark:text-slate-400 font-kumbh">
                                 {error
                                     ? `Error: ${error}`
                                     : "No team members found."}
@@ -355,23 +365,23 @@ export default function TeamIndex() {
                 >
                     <Pressable
                         onPress={(e: any) => e?.stopPropagation?.()}
-                        className="mt-auto rounded-t-[28px] bg-white px-5 pb-8 pt-3"
+                        className="mt-auto rounded-t-[28px] bg-white dark:bg-[#151D30] px-5 pb-8 pt-3"
                     >
-                        <View className="w-10 h-1 bg-gray-200 rounded-full self-center mb-4" />
+                        <View className="w-10 h-1 bg-gray-200 dark:bg-[#27344E] rounded-full self-center mb-4" />
                         <View className="mb-4 flex-row items-center justify-between">
-                            <Text className="text-[19px] font-kumbhBold text-[#111827]">
+                            <Text className="text-[19px] font-kumbhBold text-[#111827] dark:text-slate-50">
                                 Filters
                             </Text>
                             <Pressable
                                 onPress={() => setShowFilterModal(false)}
-                                className="h-9 w-9 items-center justify-center rounded-full bg-[#F3F4F6]"
+                                className="h-9 w-9 items-center justify-center rounded-full bg-[#F3F4F6] dark:bg-[#1D263B]"
                             >
-                                <X size={18} color="#111827" />
+                                <X size={18} color={colors.text} />
                             </Pressable>
                         </View>
 
                         <View className="mb-4">
-                            <Text className="mb-2 text-[13px] text-[#374151] font-kumbhBold">
+                            <Text className="mb-2 text-[13px] text-[#374151] dark:text-slate-200 font-kumbhBold">
                                 Sort by
                             </Text>
                             <View className="flex-row flex-wrap gap-2">
@@ -385,14 +395,14 @@ export default function TeamIndex() {
                                                 className={`rounded-full px-4 py-2 border ${
                                                     active
                                                         ? "bg-primary border-primary"
-                                                        : "bg-[#F9FAFB] border-gray-200"
+                                                        : "bg-[#F9FAFB] dark:bg-[#1D263B] border-gray-200 dark:border-[#27344E]"
                                                 }`}
                                             >
                                                 <Text
                                                     className={`font-kumbhBold text-[13px] ${
                                                         active
                                                             ? "text-white"
-                                                            : "text-[#374151]"
+                                                            : "text-[#374151] dark:text-slate-200"
                                                     }`}
                                                 >
                                                     {value === "name"
@@ -407,7 +417,7 @@ export default function TeamIndex() {
                         </View>
 
                         <View>
-                            <Text className="mb-2 text-[13px] text-[#374151] font-kumbhBold">
+                            <Text className="mb-2 text-[13px] text-[#374151] dark:text-slate-200 font-kumbhBold">
                                 Order
                             </Text>
                             <View className="flex-row flex-wrap gap-2">
@@ -420,14 +430,14 @@ export default function TeamIndex() {
                                             className={`rounded-full px-4 py-2 border ${
                                                 active
                                                     ? "bg-primary border-primary"
-                                                    : "bg-[#F9FAFB] border-gray-200"
+                                                    : "bg-[#F9FAFB] dark:bg-[#1D263B] border-gray-200 dark:border-[#27344E]"
                                             }`}
                                         >
                                             <Text
                                                 className={`font-kumbhBold text-[13px] ${
                                                     active
                                                         ? "text-white"
-                                                        : "text-[#374151]"
+                                                        : "text-[#374151] dark:text-slate-200"
                                                 }`}
                                             >
                                                 {value === "asc"
@@ -466,15 +476,15 @@ function TeamAvatar({ uri, name }: { uri?: string; name: string }) {
             <Image
                 source={{ uri }}
                 onError={() => setFailed(true)}
-                className="h-11 w-11 rounded-full mr-3 bg-[#EEF2FF]"
+                className="h-11 w-11 rounded-full mr-3 bg-[#EEF2FF] dark:bg-[#1E2949]"
                 resizeMode="cover"
             />
         );
     }
 
     return (
-        <View className="h-11 w-11 rounded-full bg-[#EEF2FF] items-center justify-center mr-3">
-            <Text className="font-kumbhBold text-[14px] text-primary">
+        <View className="h-11 w-11 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mr-3">
+            <Text className="font-kumbhBold text-[14px] text-primary dark:text-[#93A8FF]">
                 {getInitials(name)}
             </Text>
         </View>

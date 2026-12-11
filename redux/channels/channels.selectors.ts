@@ -182,6 +182,11 @@ export type ChannelTask = {
         name?: string;
         email?: string;
     };
+    assignees?: Array<{
+        id?: string;
+        name?: string;
+        email?: string;
+    }>;
 };
 
 // All Channel tasks for a channel (normalized)

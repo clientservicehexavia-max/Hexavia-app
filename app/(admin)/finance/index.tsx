@@ -6,7 +6,6 @@ import { useRouter } from "expo-router";
 import {
   ArrowDown,
   ArrowUp,
-  Check,
   Eye,
   EyeOff,
   Filter,
@@ -32,6 +31,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useAppTheme } from "@/hooks/useAppTheme";
 import { STORAGE_KEYS } from "@/storage/keys";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 
@@ -50,6 +50,7 @@ import {
 import { fetchFinance } from "@/redux/finance/finance.thunks";
 
 /* ───────── Clients (for Receivables) ───────── */
+import HeaderOverflowMenu from "@/components/common/HeaderOverflowMenu";
 import PlatformAdaptiveHeader from "@/components/common/PlatformAdaptiveHeader";
 import { CustomTextInput } from "@/components/ui/CustomInput";
 import { SwipeableTabView } from "@/components/ui/SwipeableTabView";
@@ -135,7 +136,10 @@ function getReceivableActivityDate(client: any) {
   }
 
   // 2. Fallback to direct inspection of rows (for instant optimistic updates or legacy data)
-  if (Array.isArray(client?.installmentalPayment) && client.installmentalPayment.length > 0) {
+  if (
+    Array.isArray(client?.installmentalPayment) &&
+    client.installmentalPayment.length > 0
+  ) {
     let latestPaidTs = 0;
     for (const payment of client.installmentalPayment) {
       if (payment?.isPaid === false) continue;
@@ -295,32 +299,6 @@ function monthLabel(iso?: string) {
   return `${month} ${year}`;
 }
 
-const ENGAGEMENT_BADGES: Record<string, string> = {
-  BWE: "bg-amber-500",
-  "Inner Circle": "bg-violet-500",
-  Consulting: "bg-emerald-500",
-  Partnerships: "bg-rose-500",
-  Retreat: "bg-cyan-500",
-  Books: "bg-sky-500",
-};
-
-function getEngagementBadge(engagement?: string) {
-  return ENGAGEMENT_BADGES[engagement || ""] || "bg-[#4C5FAB]";
-}
-
-const ENGAGEMENT_TEXT_COLORS: Record<string, string> = {
-  BWE: "text-amber-500",
-  "Inner Circle": "text-violet-500",
-  Consulting: "text-emerald-500",
-  Partnerships: "text-rose-500",
-  Retreat: "text-cyan-500",
-  Books: "text-sky-500",
-};
-
-function getEngagementTextColor(engagement?: string) {
-  return ENGAGEMENT_TEXT_COLORS[engagement || ""] || "text-[#4C5FAB]";
-}
-
 const RECEIVABLE_SOURCE_FILTER_OPTIONS = [
   "All",
   "BWE",
@@ -373,6 +351,7 @@ const ADMIN_FINANCE_PIN = "1473695";
 export default function FinanceIndex() {
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const { colors } = useAppTheme();
 
   const [pinLocked, setPinLocked] = useState(true);
   const [isPasswordCheckInitialized, setIsPasswordCheckInitialized] =
@@ -455,7 +434,6 @@ export default function FinanceIndex() {
   const [financeSearch, setFinanceSearch] = useState("");
   const [showFinanceSearch, setShowFinanceSearch] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [showFilterModal, setShowFilterModal] = useState(false);
 
   // client picker modal
   const [showClientPicker, setShowClientPicker] = useState(false);
@@ -810,7 +788,7 @@ export default function FinanceIndex() {
   return (
     <SafeAreaView
       edges={isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]}
-      className="flex-1 bg-[#F5F7FB]"
+      className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
     >
       {isPasswordCheckInitialized && (
         <Modal
@@ -821,18 +799,18 @@ export default function FinanceIndex() {
           onRequestClose={() => {}}
         >
           <View className="flex-1 bg-black/60 px-5 justify-center">
-            <View className="bg-white rounded-[28px] p-6 border border-gray-100">
-              <View className="h-12 w-12 rounded-2xl bg-[#EEF2FF] items-center justify-center mb-4">
+            <View className="bg-white dark:bg-[#151D30] rounded-[28px] p-6 border border-gray-100 dark:border-[#243049]">
+              <View className="h-12 w-12 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mb-4">
                 <Lock size={22} color="#4C5FAB" />
               </View>
-              <Text className="text-xl font-kumbhBold text-[#111827] mb-1">
+              <Text className="text-xl font-kumbhBold text-[#111827] dark:text-slate-50 mb-1">
                 Finance Access
               </Text>
-              <Text className="text-sm text-[#6B7280] font-kumbh mb-4">
+              <Text className="text-sm text-[#6B7280] dark:text-slate-400 font-kumbh mb-4">
                 Enter the admin PIN to view financial records.
               </Text>
 
-              <View className="h-14 justify-center rounded-2xl border border-gray-200 bg-[#F9FAFB] px-4 mb-2">
+              <View className="h-14 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-4 mb-2">
                 <CustomTextInput
                   value={pinInput}
                   onChangeText={(text) => setPinInput(text.replace(/\s+/g, ""))}
@@ -844,11 +822,11 @@ export default function FinanceIndex() {
                 />
               </View>
               {pinError ? (
-                <Text className="text-xs text-red-600 font-kumbhBold mb-3">
+                <Text className="text-xs text-red-600 dark:text-red-300 font-kumbhBold mb-3">
                   {pinError}
                 </Text>
               ) : (
-                <Text className="text-xs text-[#9CA3AF] font-kumbh mb-4">
+                <Text className="text-xs text-[#9CA3AF] dark:text-slate-400 font-kumbh mb-4">
                   PIN is 7 digits long.
                 </Text>
               )}
@@ -858,13 +836,17 @@ export default function FinanceIndex() {
                 disabled={!pinInput}
                 className={clsx(
                   "h-12 rounded-2xl items-center justify-center",
-                  pinInput ? "bg-[#4C5FAB] active:opacity-90" : "bg-gray-200",
+                  pinInput
+                    ? "bg-[#4C5FAB] active:opacity-90"
+                    : "bg-gray-200 dark:bg-[#27344E]",
                 )}
               >
                 <Text
                   className={clsx(
                     "font-kumbhBold text-[15px]",
-                    pinInput ? "text-white" : "text-gray-400",
+                    pinInput
+                      ? "text-white"
+                      : "text-gray-400 dark:text-slate-400",
                   )}
                 >
                   Unlock Finance
@@ -873,9 +855,9 @@ export default function FinanceIndex() {
 
               <Pressable
                 onPress={() => router.back()}
-                className="h-12 rounded-2xl items-center justify-center mt-2.5 bg-gray-100 active:opacity-90"
+                className="h-12 rounded-2xl items-center justify-center mt-2.5 bg-gray-100 dark:bg-[#1D263B] active:opacity-90"
               >
-                <Text className="text-[#374151] font-kumbhBold text-[14px]">
+                <Text className="text-[#374151] dark:text-slate-200 font-kumbhBold text-[14px]">
                   Go Back
                 </Text>
               </Pressable>
@@ -888,42 +870,60 @@ export default function FinanceIndex() {
       <PlatformAdaptiveHeader
         title="Finance"
         backgroundColor="#F5F7FB"
-        headerRight={() => (
-          <View className="flex-row items-center gap-2">
-            <Pressable
-              onPress={() => setShowFilterModal(true)}
-              className={clsx(
-                "w-9 h-9 rounded-full items-center justify-center border",
-                hasActiveFilter
-                  ? "bg-[#EEF2FF] border-primary/20"
-                  : "bg-white border-gray-200",
-              )}
-              accessibilityRole="button"
-              accessibilityLabel="Open finance filters"
-            >
-              <Filter
-                size={17}
-                color={hasActiveFilter ? "#4C5FAB" : "#111827"}
-              />
-            </Pressable>
-
-            <Pressable
-              onPress={() => setShowFinanceSearch((current) => !current)}
-              className={clsx(
-                "w-9 h-9 rounded-full items-center justify-center border",
-                showFinanceSearch
-                  ? "bg-[#EEF2FF] border-primary/20"
-                  : "bg-white border-gray-200",
-              )}
-              accessibilityRole="button"
-              accessibilityLabel="Toggle finance search"
-            >
-              <Search
-                size={17}
-                color={showFinanceSearch ? "#4C5FAB" : "#111827"}
-              />
-            </Pressable>
-          </View>
+        headerRight={({ tintColor }) => (
+          <HeaderOverflowMenu
+            tintColor={tintColor}
+            items={[
+              {
+                key: "filters",
+                title: hasActiveFilter ? "Filter (Active)" : "Filter",
+                sfSymbol: "line.3.horizontal.decrease.circle",
+                icon: (
+                  <Filter
+                    size={18}
+                    color={hasActiveFilter ? colors.primary : colors.text}
+                  />
+                ),
+                children: [
+                  {
+                    key: "group-daily",
+                    title: "Daily",
+                    section: "Sectioning",
+                    checked: groupingMode === "daily",
+                    onPress: () => setGroupingMode("daily"),
+                  },
+                  {
+                    key: "group-monthly",
+                    title: "Monthly",
+                    section: "Sectioning",
+                    checked: groupingMode === "monthly",
+                    onPress: () => setGroupingMode("monthly"),
+                  },
+                  ...(tab === "Receivables"
+                    ? RECEIVABLE_SOURCE_FILTER_OPTIONS.map((option) => ({
+                        key: `source-${option}`,
+                        title: option,
+                        section: "Receivable Source",
+                        checked: selectedReceivableSource === option,
+                        onPress: () => setSelectedReceivableSource(option),
+                      }))
+                    : []),
+                ],
+              },
+              {
+                key: "search",
+                title: showFinanceSearch ? "Hide Search" : "Search",
+                sfSymbol: "magnifyingglass",
+                icon: (
+                  <Search
+                    size={18}
+                    color={showFinanceSearch ? colors.primary : colors.text}
+                  />
+                ),
+                onPress: () => setShowFinanceSearch((current) => !current),
+              },
+            ]}
+          />
         )}
       />
 
@@ -940,8 +940,7 @@ export default function FinanceIndex() {
               {hasActiveFilter ? (
                 <View className="rounded-full bg-white/15 px-2.5 py-1">
                   <Text className="text-white/90 text-[11px] font-kumbh">
-                    {tab === "Receivables" &&
-                    selectedReceivableSource !== "All"
+                    {tab === "Receivables" && selectedReceivableSource !== "All"
                       ? selectedReceivableSource
                       : groupingMode === "daily"
                         ? "Daily"
@@ -968,9 +967,7 @@ export default function FinanceIndex() {
             {hidden ? "••••••••" : NGN(total).replace("NGN", "₦")}
           </Text>
           <Text className="mt-1 text-white/75 text-[12px] font-kumbh">
-            {groupingMode === "monthly"
-              ? "Grouped by month"
-              : "Grouped by day"}
+            {groupingMode === "monthly" ? "Grouped by month" : "Grouped by day"}
             {tab === "Receivables" && selectedReceivableSource !== "All"
               ? ` • ${selectedReceivableSource}`
               : ""}
@@ -981,7 +978,7 @@ export default function FinanceIndex() {
       {/* Search bar */}
       {showFinanceSearch ? (
         <View className="px-4 mt-3">
-          <View className="h-12 flex-row items-center rounded-2xl border border-gray-200 bg-white px-3.5">
+          <View className="h-12 flex-row items-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-3.5">
             <Search size={16} color="#9CA3AF" />
             <CustomTextInput
               value={financeSearch}
@@ -997,9 +994,9 @@ export default function FinanceIndex() {
               <Pressable
                 onPress={() => setFinanceSearch("")}
                 hitSlop={8}
-                className="h-7 w-7 rounded-full bg-gray-100 items-center justify-center"
+                className="h-7 w-7 rounded-full bg-gray-100 dark:bg-[#1D263B] items-center justify-center"
               >
-                <X size={14} color="#6B7280" />
+                <X size={14} color={colors.iconMuted} />
               </Pressable>
             ) : null}
           </View>
@@ -1039,15 +1036,16 @@ export default function FinanceIndex() {
                 onEndReachedThreshold={0.2}
                 onEndReached={loadMore}
                 renderSectionHeader={({ section }) => (
-                  <View className="bg-[#F5F7FB] px-4 pt-4 pb-2 flex-row items-center justify-between">
-                    <Text className="text-[12px] text-[#6B7280] font-kumbhBold uppercase tracking-wider">
+                  <View className="bg-[#F5F7FB] dark:bg-[#0B1120] px-4 pt-3.5 pb-1.5 flex-row items-center justify-between">
+                    <Text className="text-[11px] text-[#6B7280] dark:text-slate-400 font-kumbhBold uppercase tracking-wider">
                       {section.title}
                     </Text>
-                    <View className="rounded-full bg-white border border-gray-100 px-3 py-1">
-                      <Text className="text-[12px] text-[#111827] font-kumbhBold">
-                        {NGN(section.bucketTotal)}
-                      </Text>
-                    </View>
+                    <Text
+                      className="text-[12px] text-[#374151] dark:text-slate-300 font-kumbhBold"
+                      style={{ fontVariant: ["tabular-nums"] }}
+                    >
+                      {NGN(section.bucketTotal)}
+                    </Text>
                   </View>
                 )}
                 renderItem={({ item }) => (
@@ -1066,16 +1064,16 @@ export default function FinanceIndex() {
                   />
                 )}
                 ListEmptyComponent={
-                  <View className="mx-4 mt-4 rounded-[28px] bg-white border border-gray-100 px-6 py-12 items-center">
-                    <View className="h-14 w-14 rounded-2xl bg-[#EEF2FF] items-center justify-center mb-3.5">
+                  <View className="mx-4 mt-4 rounded-[28px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-6 py-12 items-center">
+                    <View className="h-14 w-14 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mb-3.5">
                       <Receipt size={24} color="#4C5FAB" />
                     </View>
-                    <Text className="text-[#111827] font-kumbhBold text-[16px]">
+                    <Text className="text-[#111827] dark:text-slate-50 font-kumbhBold text-[16px]">
                       {tab === "Receivables"
                         ? "No receivables found"
                         : "No expenses found"}
                     </Text>
-                    <Text className="text-[#6B7280] font-kumbh text-[13px] mt-1 text-center">
+                    <Text className="text-[#6B7280] dark:text-slate-400 font-kumbh text-[13px] mt-1 text-center">
                       {financeSearch.trim()
                         ? "Try clearing your search or switching filters."
                         : tab === "Receivables"
@@ -1097,12 +1095,12 @@ export default function FinanceIndex() {
           )
         }
         tabBarProps={{
-          activeColor: "#4C5FAB",
-          inactiveColor: "#6B7280",
+          activeColor: colors.primary,
+          inactiveColor: colors.iconMuted,
           style: {
-            backgroundColor: "#F5F7FB",
+            backgroundColor: colors.canvas,
             borderBottomWidth: 1,
-            borderBottomColor: "#E5E7EB",
+            borderBottomColor: colors.border,
             marginTop: 6,
           },
           renderTabLabel: ({ route, focused, color }) => (
@@ -1122,14 +1120,14 @@ export default function FinanceIndex() {
       {/* Floating Statement Import Button */}
       <Pressable
         onPress={() => router.push("/(admin)/finance/import-statement")}
-        className="absolute right-5 h-12 w-12 items-center justify-center rounded-full bg-white border border-gray-200 shadow-md"
+        className="absolute right-5 h-12 w-12 items-center justify-center rounded-full bg-white dark:bg-[#151D30] border border-gray-200 dark:border-[#27344E] shadow-md"
         style={{
           bottom: (isIOS ? 34 : 24) + 66,
         }}
         accessibilityRole="button"
         accessibilityLabel="Import Bank Statement"
       >
-        <Upload size={20} color="#4C5FAB" />
+        <Upload size={20} color={colors.primary} />
       </Pressable>
 
       <Pressable
@@ -1152,102 +1150,6 @@ export default function FinanceIndex() {
         <Plus size={24} color="#FFFFFF" />
       </Pressable>
 
-      <Modal
-        visible={showFilterModal}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setShowFilterModal(false)}
-      >
-        <Pressable
-          className="flex-1 bg-black/40 justify-end"
-          onPress={() => setShowFilterModal(false)}
-        >
-          <Pressable
-            onPress={(e) => e.stopPropagation()}
-            className="bg-white rounded-t-[28px] px-5 pt-3 pb-8"
-          >
-            <View className="w-10 h-1 rounded-full bg-gray-200 self-center mb-4" />
-            <Text className="text-[18px] font-kumbhBold text-[#111827] mb-4">
-              Filters
-            </Text>
-
-            <Text className="text-[12px] font-kumbhBold uppercase tracking-wider text-[#6B7280] mb-2">
-              Sectioning
-            </Text>
-            {(
-              [
-                ["daily", "Daily"],
-                ["monthly", "Monthly"],
-              ] as const
-            ).map(([value, label]) => {
-              const active = groupingMode === value;
-              return (
-                <Pressable
-                  key={value}
-                  onPress={() => {
-                    setGroupingMode(value);
-                    setShowFilterModal(false);
-                  }}
-                  className={clsx(
-                    "h-12 rounded-2xl px-4 mb-2 flex-row items-center justify-between border",
-                    active
-                      ? "bg-[#EEF2FF] border-primary/20"
-                      : "bg-[#F9FAFB] border-gray-200",
-                  )}
-                >
-                  <Text
-                    className={clsx(
-                      "font-kumbhBold text-[14px]",
-                      active ? "text-[#4C5FAB]" : "text-[#111827]",
-                    )}
-                  >
-                    {label}
-                  </Text>
-                  {active ? <Check size={16} color="#4C5FAB" /> : null}
-                </Pressable>
-              );
-            })}
-
-            {tab === "Receivables" ? (
-              <View className="mt-4">
-                <Text className="text-[12px] font-kumbhBold uppercase tracking-wider text-[#6B7280] mb-2.5">
-                  Receivable Source
-                </Text>
-                <View className="flex-row flex-wrap gap-2">
-                  {RECEIVABLE_SOURCE_FILTER_OPTIONS.map((option) => {
-                    const active = selectedReceivableSource === option;
-                    return (
-                      <Pressable
-                        key={option}
-                        onPress={() => {
-                          setSelectedReceivableSource(option);
-                          setShowFilterModal(false);
-                        }}
-                        className={clsx(
-                          "px-3.5 py-2 rounded-full border",
-                          active
-                            ? "bg-[#4C5FAB] border-[#4C5FAB]"
-                            : "bg-[#F9FAFB] border-gray-200",
-                        )}
-                      >
-                        <Text
-                          className={clsx(
-                            "font-kumbhBold text-[12px]",
-                            active ? "text-white" : "text-[#374151]",
-                          )}
-                        >
-                          {option}
-                        </Text>
-                      </Pressable>
-                    );
-                  })}
-                </View>
-              </View>
-            ) : null}
-          </Pressable>
-        </Pressable>
-      </Modal>
-
       {/* ───────── Client Picker Modal ───────── */}
       <Modal
         visible={showClientPicker}
@@ -1256,15 +1158,15 @@ export default function FinanceIndex() {
         onRequestClose={() => setShowClientPicker(false)}
       >
         <View className="flex-1 bg-black/40 justify-end">
-          <View className="bg-white rounded-t-[28px] px-5 pt-3 pb-7">
+          <View className="bg-white dark:bg-[#151D30] rounded-t-[28px] px-5 pt-3 pb-7">
             <View className="items-center mb-4">
-              <View className="w-10 h-1 rounded-full bg-gray-200" />
+              <View className="w-10 h-1 rounded-full bg-gray-200 dark:bg-[#27344E]" />
             </View>
 
-            <Text className="text-xl font-kumbhBold text-[#111827] mb-1">
+            <Text className="text-xl font-kumbhBold text-[#111827] dark:text-slate-50 mb-1">
               Record Receivable
             </Text>
-            <Text className="text-[13px] text-[#6B7280] font-kumbh mb-4">
+            <Text className="text-[13px] text-[#6B7280] dark:text-slate-400 font-kumbh mb-4">
               Select the client to create an installment plan for, or add a
               manual receivable.
             </Text>
@@ -1282,7 +1184,7 @@ export default function FinanceIndex() {
             </Pressable>
 
             {/* Search */}
-            <View className="h-12 flex-row items-center rounded-2xl border border-gray-200 bg-[#F9FAFB] px-3.5 mb-3">
+            <View className="h-12 flex-row items-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-3.5 mb-3">
               <Search size={16} color="#9CA3AF" />
               <CustomTextInput
                 placeholder="Search clients by name…"
@@ -1302,12 +1204,12 @@ export default function FinanceIndex() {
                 )}
                 keyExtractor={(c: any) => c._id}
                 ListEmptyComponent={
-                  <Text className="text-center text-gray-400 font-kumbh py-6">
+                  <Text className="text-center text-gray-400 dark:text-slate-400 font-kumbh py-6">
                     {clientsLoading ? "Loading clients…" : "No clients found"}
                   </Text>
                 }
                 ItemSeparatorComponent={() => (
-                  <View className="h-[1px] bg-gray-100 mx-1" />
+                  <View className="h-[1px] bg-gray-100 dark:bg-[#1D263B] mx-1" />
                 )}
                 renderItem={({ item: c }: any) => {
                   const isSelected = selectedClientId === c._id;
@@ -1327,13 +1229,15 @@ export default function FinanceIndex() {
                         <Text
                           className={clsx(
                             "font-kumbhBold text-[15px]",
-                            isSelected ? "text-[#4C5FAB]" : "text-[#111827]",
+                            isSelected
+                              ? "text-[#4C5FAB] dark:text-[#93A8FF]"
+                              : "text-[#111827] dark:text-slate-50",
                           )}
                           numberOfLines={1}
                         >
                           {c?.name || "Unnamed client"}
                         </Text>
-                        <Text className="font-kumbh text-[12px] text-[#6B7280] mt-0.5">
+                        <Text className="font-kumbh text-[12px] text-[#6B7280] dark:text-slate-400 mt-0.5">
                           Receivable:{" "}
                           {new Intl.NumberFormat("en-NG", {
                             style: "currency",
@@ -1347,11 +1251,11 @@ export default function FinanceIndex() {
                           "w-5 h-5 rounded-full border items-center justify-center",
                           isSelected
                             ? "bg-[#4C5FAB] border-[#4C5FAB]"
-                            : "border-gray-300",
+                            : "border-gray-300 dark:border-[#334155]",
                         )}
                       >
                         {isSelected ? (
-                          <View className="w-2.5 h-2.5 rounded-full bg-white" />
+                          <View className="w-2.5 h-2.5 rounded-full bg-white dark:bg-[#151D30]" />
                         ) : null}
                       </View>
                     </Pressable>
@@ -1364,9 +1268,11 @@ export default function FinanceIndex() {
             <View className="flex-row mt-5 gap-3">
               <Pressable
                 onPress={() => setShowClientPicker(false)}
-                className="flex-1 h-12 rounded-2xl bg-gray-100 items-center justify-center active:opacity-90"
+                className="flex-1 h-12 rounded-2xl bg-gray-100 dark:bg-[#1D263B] items-center justify-center active:opacity-90"
               >
-                <Text className="font-kumbhBold text-[#374151]">Cancel</Text>
+                <Text className="font-kumbhBold text-[#374151] dark:text-slate-200">
+                  Cancel
+                </Text>
               </Pressable>
 
               <Pressable
@@ -1381,13 +1287,17 @@ export default function FinanceIndex() {
                 }}
                 className={clsx(
                   "flex-1 h-12 rounded-2xl items-center justify-center active:opacity-90",
-                  selectedClientId ? "bg-[#4C5FAB]" : "bg-gray-200",
+                  selectedClientId
+                    ? "bg-[#4C5FAB]"
+                    : "bg-gray-200 dark:bg-[#27344E]",
                 )}
               >
                 <Text
                   className={clsx(
                     "font-kumbhBold",
-                    selectedClientId ? "text-white" : "text-gray-400",
+                    selectedClientId
+                      ? "text-white"
+                      : "text-gray-400 dark:text-slate-400",
                   )}
                 >
                   Continue
@@ -1404,84 +1314,85 @@ export default function FinanceIndex() {
 /* ───────── UI bits ───────── */
 
 function TxnRow({ item, onPress }: { item: Txn; onPress: () => void }) {
-  const iconBg =
-    item.kind === "expense"
-      ? "bg-rose-500"
-      : item.engagement
-        ? getEngagementBadge(item.engagement)
-        : "bg-[#4C5FAB]";
+  const { isDark } = useAppTheme();
+  const isExpense = item.kind === "expense";
   const isPending = item.status === "Pending";
+
+  const subtitle =
+    item.projectName && item.clientName
+      ? `${item.projectName} • ${item.clientName}`
+      : item.description || (isExpense ? "Expense" : "Receivable");
 
   return (
     <Pressable
       onPress={onPress}
-      className="mx-4 mb-2.5 rounded-[22px] bg-white border border-gray-100 px-4 py-3.5 flex-row items-center active:opacity-85"
+      className="mx-4 mb-2 rounded-[18px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-3.5 py-3 flex-row items-center active:opacity-85"
     >
       <View
         className={clsx(
-          "w-11 h-11 rounded-2xl items-center justify-center mr-3.5",
-          iconBg,
+          "w-10 h-10 rounded-xl items-center justify-center mr-3",
+          isExpense
+            ? "bg-rose-50 dark:bg-rose-950/50"
+            : item.isFullyPaid
+              ? "bg-emerald-50 dark:bg-emerald-950/50"
+              : "bg-[#EEF2FF] dark:bg-[#1E2949]",
         )}
       >
         {item.dir === "up" ? (
-          <ArrowUp size={18} color="#fff" />
+          <ArrowUp
+            size={17}
+            color={
+              item.isFullyPaid
+                ? isDark
+                  ? "#34D399"
+                  : "#059669"
+                : isDark
+                  ? "#93A8FF"
+                  : "#4C5FAB"
+            }
+          />
         ) : (
-          <ArrowDown size={18} color="#fff" />
+          <ArrowDown size={17} color={isDark ? "#FDA4AF" : "#E11D48"} />
         )}
       </View>
 
       <View className="flex-1 mr-3">
-        <Text
-          className={clsx(
-            "text-[14px] font-kumbhBold",
-            item.engagement
-              ? getEngagementTextColor(item.engagement)
-              : "text-[#111827]",
-          )}
-          numberOfLines={1}
-        >
-          {item.title}
-        </Text>
-        {item.projectName && item.clientName ? (
-          <View>
-            <Text
-              className="text-[13px] font-kumbh text-[#4B5563] mt-0.5"
-              numberOfLines={1}
-            >
-              {item.projectName}
-            </Text>
-            <Text
-              className={clsx(
-                "text-[12px] font-kumbh mt-0.5",
-                isPending ? "text-amber-600" : "text-emerald-600",
-              )}
-              numberOfLines={1}
-            >
-              {item.clientName}
-            </Text>
-          </View>
-        ) : (
+        <View className="flex-row items-center gap-1.5">
           <Text
-            className="text-[13px] font-kumbh text-[#6B7280] mt-0.5"
+            className="text-[14px] font-kumbhBold text-[#111827] dark:text-slate-50 flex-shrink"
             numberOfLines={1}
           >
-            {item.description || "Expense"}
+            {item.title}
           </Text>
-        )}
+          {isPending ? (
+            <View className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+          ) : null}
+        </View>
+        <Text
+          className="text-[12px] font-kumbh text-[#6B7280] dark:text-slate-400 mt-0.5"
+          numberOfLines={1}
+        >
+          {subtitle}
+        </Text>
       </View>
 
-      <View className="items-end shrink-0 min-w-[90px]">
+      <View className="items-end shrink-0">
         <Text
           className={clsx(
             "text-[14px] font-kumbhBold",
-            item.isFullyPaid ? "text-emerald-600" : "text-[#111827]",
+            isExpense
+              ? "text-[#111827] dark:text-slate-50"
+              : item.isFullyPaid
+                ? "text-emerald-600 dark:text-emerald-400"
+                : "text-[#111827] dark:text-slate-50",
           )}
+          style={{ fontVariant: ["tabular-nums"] }}
           numberOfLines={1}
         >
           {NGN(item.amount)}
         </Text>
         <Text
-          className="text-[11px] text-[#6B7280] font-kumbh mt-1"
+          className="text-[11px] text-[#9CA3AF] dark:text-slate-400 font-kumbh mt-0.5"
           numberOfLines={1}
           style={{ includeFontPadding: false }}
         >

@@ -23,6 +23,7 @@ import { StatusBar } from "expo-status-bar";
 import { useToast } from "react-native-toast-notifications";
 import CustomTextInput from "@/components/ui/CustomInput";
 import HexButton from "@/components/ui/HexButton";
+import { useAppTheme } from "@/hooks/useAppTheme";
 import {
   Mail,
   User,
@@ -103,6 +104,7 @@ const FALLBACK_COUNTRIES: Country[] = [
 export default function SignupScreen() {
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const { isDark, colors } = useAppTheme();
 
   const {
     control,
@@ -128,7 +130,7 @@ export default function SignupScreen() {
     (async () => {
       try {
         const res = await axios.get(
-          "https://restcountries.com/v3.1/all?fields=name,idd,cca2,flags"
+          "https://restcountries.com/v3.1/all?fields=name,idd,cca2,flags",
         );
         if (!isMounted) return;
 
@@ -176,7 +178,7 @@ export default function SignupScreen() {
     const q = search.toLowerCase();
     if (!q) return countries;
     return countries.filter(
-      (c) => c.name.toLowerCase().includes(q) || c.dialCode.includes(q)
+      (c) => c.name.toLowerCase().includes(q) || c.dialCode.includes(q),
     );
   }, [countries, search]);
 
@@ -187,7 +189,7 @@ export default function SignupScreen() {
           fullname: values.fullname,
           username: values.username,
           email: values.email,
-        })
+        }),
       ).unwrap();
 
       router.push({
@@ -207,9 +209,9 @@ export default function SignupScreen() {
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
       <SafeAreaView
         edges={["top", "left", "right", "bottom"]}
-        className="flex-1 bg-[#F5F7FB]"
+        className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
       >
-        <StatusBar style="dark" />
+        <StatusBar style={isDark ? "light" : "dark"} />
         <KeyboardAwareScrollView
           enableOnAndroid
           keyboardShouldPersistTaps="handled"
@@ -221,15 +223,15 @@ export default function SignupScreen() {
         >
           <View className="flex-row justify-between gap-2">
             <View className="h-1.5 flex-1 rounded-full bg-primary" />
-            <View className="h-1.5 flex-1 rounded-full bg-gray-200" />
-            <View className="h-1.5 flex-1 rounded-full bg-gray-200" />
+            <View className="h-1.5 flex-1 rounded-full bg-gray-200 dark:bg-[#27344E]" />
+            <View className="h-1.5 flex-1 rounded-full bg-gray-200 dark:bg-[#27344E]" />
           </View>
           {/* Title + subtitle */}
           <View className="mt-6 mb-7">
-            <Text className="font-kumbhBold text-3xl text-[#111827]">
+            <Text className="font-kumbhBold text-3xl text-[#111827] dark:text-slate-50">
               Create an Account
             </Text>
-            <Text className="mt-2 font-kumbh text-[15px] leading-6 text-gray-500">
+            <Text className="mt-2 font-kumbh text-[15px] leading-6 text-gray-500 dark:text-slate-400">
               Manage projects, oversee finances, and stay connected with your
               team all within Hexavian ERP.
             </Text>
@@ -237,7 +239,7 @@ export default function SignupScreen() {
 
           {/* Full Name */}
           <View>
-            <Text className="mb-2 font-kumbhBold text-sm text-[#374151]">
+            <Text className="mb-2 font-kumbhBold text-sm text-[#374151] dark:text-slate-200">
               Full Name
             </Text>
             <Controller
@@ -247,13 +249,15 @@ export default function SignupScreen() {
                 const isFocused = focusedField === "fullname";
                 return (
                   <View
-                    className={`h-14 w-full flex-row items-center rounded-2xl border bg-white px-4 ${
-                      isFocused ? "border-primary" : "border-gray-200"
+                    className={`h-14 w-full flex-row items-center rounded-2xl border bg-white dark:bg-[#151D30] px-4 ${
+                      isFocused
+                        ? "border-primary dark:border-[#93A8FF]"
+                        : "border-gray-200 dark:border-[#27344E]"
                     }`}
                   >
                     <User
                       size={18}
-                      color={isFocused ? "#4C5FAB" : "#6B7280"}
+                      color={isFocused ? colors.primary : colors.iconMuted}
                     />
                     <CustomTextInput
                       placeholder="Enter Full Name"
@@ -273,7 +277,7 @@ export default function SignupScreen() {
               }}
             />
             {errors.fullname && (
-              <Text className="mt-1.5 font-kumbh text-xs text-red-500">
+              <Text className="mt-1.5 font-kumbh text-xs text-red-500 dark:text-red-400">
                 {errors.fullname.message}
               </Text>
             )}
@@ -281,7 +285,7 @@ export default function SignupScreen() {
 
           {/* Username */}
           <View className="mt-4">
-            <Text className="mb-2 font-kumbhBold text-sm text-[#374151]">
+            <Text className="mb-2 font-kumbhBold text-sm text-[#374151] dark:text-slate-200">
               Username
             </Text>
             <Controller
@@ -291,13 +295,15 @@ export default function SignupScreen() {
                 const isFocused = focusedField === "username";
                 return (
                   <View
-                    className={`h-14 w-full flex-row items-center rounded-2xl border bg-white px-4 ${
-                      isFocused ? "border-primary" : "border-gray-200"
+                    className={`h-14 w-full flex-row items-center rounded-2xl border bg-white dark:bg-[#151D30] px-4 ${
+                      isFocused
+                        ? "border-primary dark:border-[#93A8FF]"
+                        : "border-gray-200 dark:border-[#27344E]"
                     }`}
                   >
                     <AtSign
                       size={18}
-                      color={isFocused ? "#4C5FAB" : "#6B7280"}
+                      color={isFocused ? colors.primary : colors.iconMuted}
                     />
                     <CustomTextInput
                       placeholder="Enter Username"
@@ -318,7 +324,7 @@ export default function SignupScreen() {
               }}
             />
             {errors.username && (
-              <Text className="mt-1.5 font-kumbh text-xs text-red-500">
+              <Text className="mt-1.5 font-kumbh text-xs text-red-500 dark:text-red-400">
                 {errors.username.message}
               </Text>
             )}
@@ -326,7 +332,7 @@ export default function SignupScreen() {
 
           {/* Email */}
           <View className="mt-4">
-            <Text className="mb-2 font-kumbhBold text-sm text-[#374151]">
+            <Text className="mb-2 font-kumbhBold text-sm text-[#374151] dark:text-slate-200">
               Email Address
             </Text>
             <Controller
@@ -336,13 +342,15 @@ export default function SignupScreen() {
                 const isFocused = focusedField === "email";
                 return (
                   <View
-                    className={`h-14 w-full flex-row items-center rounded-2xl border bg-white px-4 ${
-                      isFocused ? "border-primary" : "border-gray-200"
+                    className={`h-14 w-full flex-row items-center rounded-2xl border bg-white dark:bg-[#151D30] px-4 ${
+                      isFocused
+                        ? "border-primary dark:border-[#93A8FF]"
+                        : "border-gray-200 dark:border-[#27344E]"
                     }`}
                   >
                     <Mail
                       size={18}
-                      color={isFocused ? "#4C5FAB" : "#6B7280"}
+                      color={isFocused ? colors.primary : colors.iconMuted}
                     />
                     <CustomTextInput
                       placeholder="Enter Email Address"
@@ -364,7 +372,7 @@ export default function SignupScreen() {
               }}
             />
             {errors.email && (
-              <Text className="mt-1.5 font-kumbh text-xs text-red-500">
+              <Text className="mt-1.5 font-kumbh text-xs text-red-500 dark:text-red-400">
                 {errors.email.message}
               </Text>
             )}
@@ -372,7 +380,7 @@ export default function SignupScreen() {
 
           {/* Phone Number */}
           <View className="mt-4">
-            <Text className="mb-2 font-kumbhBold text-sm text-[#374151]">
+            <Text className="mb-2 font-kumbhBold text-sm text-[#374151] dark:text-slate-200">
               Phone Number
             </Text>
             <Controller
@@ -382,8 +390,10 @@ export default function SignupScreen() {
                 const isFocused = focusedField === "phoneNumber";
                 return (
                   <View
-                    className={`h-14 w-full flex-row items-center rounded-2xl border bg-white px-3 ${
-                      isFocused ? "border-primary" : "border-gray-200"
+                    className={`h-14 w-full flex-row items-center rounded-2xl border bg-white dark:bg-[#151D30] px-3 ${
+                      isFocused
+                        ? "border-primary dark:border-[#93A8FF]"
+                        : "border-gray-200 dark:border-[#27344E]"
                     }`}
                   >
                     {/* Code/flag trigger */}
@@ -397,15 +407,15 @@ export default function SignupScreen() {
                           className="mr-2 h-6 w-6 rounded-sm"
                         />
                       ) : (
-                        <Phone size={18} color="#6B7280" />
+                        <Phone size={18} color={colors.iconMuted} />
                       )}
-                      <Text className="mr-1 font-kumbh text-[#111827]">
+                      <Text className="mr-1 font-kumbh text-[#111827] dark:text-slate-50">
                         {selectedCountry?.dialCode ?? ""}
                       </Text>
-                      <ChevronDown size={16} color="#6B7280" />
+                      <ChevronDown size={16} color={colors.iconMuted} />
                     </Pressable>
 
-                    <View className="mx-3 h-7 w-px bg-gray-200" />
+                    <View className="mx-3 h-7 w-px bg-gray-200 dark:bg-[#27344E]" />
 
                     {/* Local phone input */}
                     <CustomTextInput
@@ -427,7 +437,7 @@ export default function SignupScreen() {
               }}
             />
             {errors.phoneNumber && (
-              <Text className="mt-1.5 font-kumbh text-xs text-red-500">
+              <Text className="mt-1.5 font-kumbh text-xs text-red-500 dark:text-red-400">
                 {errors.phoneNumber.message}
               </Text>
             )}
@@ -445,10 +455,10 @@ export default function SignupScreen() {
           </View>
 
           <View className="mt-6 items-center">
-            <Text className="font-kumbh text-gray-600">
+            <Text className="font-kumbh text-gray-600 dark:text-slate-300">
               Already have an account?{" "}
               <Text
-                className="font-kumbhBold text-primary"
+                className="font-kumbhBold text-primary dark:text-[#93A8FF]"
                 onPress={() => router.push("/(auth)/login")}
               >
                 Log in
@@ -465,22 +475,22 @@ export default function SignupScreen() {
           onRequestClose={() => setPickerOpen(false)}
         >
           <View className="flex-1 justify-end bg-black/40">
-            <View className="max-h-[75%] rounded-t-[28px] border-t border-gray-100 bg-white p-5">
+            <View className="max-h-[75%] rounded-t-[28px] border-t border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-5">
               <View className="mb-3 items-center">
-                <View className="h-1.5 w-11 rounded-full bg-gray-200" />
+                <View className="h-1.5 w-11 rounded-full bg-gray-200 dark:bg-[#27344E]" />
               </View>
               <View className="mb-3 flex-row items-center justify-between">
-                <Text className="font-kumbhBold text-lg text-[#111827]">
+                <Text className="font-kumbhBold text-lg text-[#111827] dark:text-slate-50">
                   Select your country
                 </Text>
                 <Pressable onPress={() => setPickerOpen(false)} className="p-2">
-                  <X size={20} color="#111827" />
+                  <X size={20} color={colors.text} />
                 </Pressable>
               </View>
 
               {/* Search */}
-              <View className="mb-3 h-12 flex-row items-center rounded-2xl border border-gray-200 bg-[#F5F7FB] px-3.5">
-                <Search size={18} color="#6B7280" />
+              <View className="mb-3 h-12 flex-row items-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-3.5">
+                <Search size={18} color={colors.iconMuted} />
                 <CustomTextInput
                   placeholder="Search country or code"
                   className="ml-2 h-full flex-1"
@@ -492,7 +502,7 @@ export default function SignupScreen() {
               {loadingCountries ? (
                 <View className="items-center py-6">
                   <ActivityIndicator />
-                  <Text className="mt-2 font-kumbh text-gray-500">
+                  <Text className="mt-2 font-kumbh text-gray-500 dark:text-slate-400">
                     Loading countries…
                   </Text>
                 </View>
@@ -513,16 +523,16 @@ export default function SignupScreen() {
                         source={{ uri: item.flagPng }}
                         className="mr-3 h-6 w-6 rounded-sm"
                       />
-                      <Text className="flex-1 font-kumbh text-[#111827]">
+                      <Text className="flex-1 font-kumbh text-[#111827] dark:text-slate-50">
                         {item.name}
                       </Text>
-                      <Text className="font-kumbhBold text-gray-600">
+                      <Text className="font-kumbhBold text-gray-600 dark:text-slate-300">
                         {item.dialCode}
                       </Text>
                     </Pressable>
                   )}
                   ItemSeparatorComponent={() => (
-                    <View className="h-px bg-gray-100" />
+                    <View className="h-px bg-gray-100 dark:bg-[#1D263B]" />
                   )}
                 />
               )}

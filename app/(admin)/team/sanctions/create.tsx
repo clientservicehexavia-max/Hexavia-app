@@ -133,7 +133,7 @@ export default function CreateSanction() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             <PlatformAdaptiveHeader
                 title="Add Sanction"
@@ -160,13 +160,13 @@ export default function CreateSanction() {
                         <View>
                             <Pressable
                                 onPress={() => setShowRecipientSheet(true)}
-                                className="h-14 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-white px-4"
+                                className="h-14 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4"
                             >
                                 <Text
                                     className={`font-kumbh text-[15px] ${
                                         recipientIds.length === 0
-                                            ? "text-[#9CA3AF]"
-                                            : "text-[#111827]"
+                                            ? "text-[#9CA3AF] dark:text-slate-400"
+                                            : "text-[#111827] dark:text-slate-50"
                                     }`}
                                 >
                                     {recipientLabel}
@@ -179,9 +179,9 @@ export default function CreateSanction() {
                                     {selectedRecipientOptions.map((option) => (
                                         <View
                                             key={String(option.value)}
-                                            className="bg-[#EEF2FF] rounded-full px-3 py-1"
+                                            className="bg-[#EEF2FF] dark:bg-[#1E2949] rounded-full px-3 py-1"
                                         >
-                                            <Text className="text-primary text-xs font-kumbhBold">
+                                            <Text className="text-primary dark:text-[#93A8FF] text-xs font-kumbhBold">
                                                 {option.label}
                                             </Text>
                                         </View>
@@ -192,7 +192,7 @@ export default function CreateSanction() {
                     </Field>
 
                     <Field label="Reason">
-                        <View className="rounded-2xl border border-gray-200 bg-white px-4 py-3">
+                        <View className="rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4 py-3">
                             <CustomTextInput
                                 placeholder="Enter reason"
                                 value={reason}
@@ -207,9 +207,9 @@ export default function CreateSanction() {
                     <View className="mt-4 flex-row gap-3">
                         <Pressable
                             onPress={() => router.back()}
-                            className="h-14 flex-1 rounded-2xl border border-gray-200 bg-white items-center justify-center"
+                            className="h-14 flex-1 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] items-center justify-center"
                         >
-                            <Text className="text-[#374151] font-kumbhBold text-[15px]">
+                            <Text className="text-[#374151] dark:text-slate-200 font-kumbhBold text-[15px]">
                                 Cancel
                             </Text>
                         </Pressable>

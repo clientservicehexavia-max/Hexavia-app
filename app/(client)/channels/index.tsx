@@ -26,6 +26,7 @@ import { selectUser } from "@/redux/user/user.slice";
 import { fetchProfile } from "@/redux/user/user.thunks";
 import type { AppDispatch, RootState } from "@/store";
 import { useAppSelector } from "@/store/hooks";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 const PALETTE = [
     // "#37CC86",
@@ -54,6 +55,7 @@ const normalizeCodeLoose = (s: string) =>
         .toLowerCase();
 
 export default function AllChannelsScreen() {
+    const { isDark } = useAppTheme();
     const router = useRouter();
     const dispatch = useDispatch<AppDispatch>();
 
@@ -242,8 +244,8 @@ export default function AllChannelsScreen() {
     );
 
     return (
-        <View className="flex-1 bg-[#F5F7FB]">
-            <StatusBar style="dark" />
+        <View className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]">
+            <StatusBar style={isDark ? "light" : "dark"} />
             <View style={viewStyle}>
                 <BackHeader title="All Projects" />
                 <SearchBar
@@ -257,8 +259,8 @@ export default function AllChannelsScreen() {
                     normalizeCodeLoose(debouncedQuery).length === 4 && (
                         <View>
                             {codeSearchStatus === "loading" ? (
-                                <View className="mx-4 mt-4 px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200">
-                                    <Text className="text-gray-700 font-kumbh">
+                                <View className="mx-4 mt-4 px-4 py-3 rounded-2xl bg-gray-50 dark:bg-[#1D263B] border border-gray-200 dark:border-[#27344E]">
+                                    <Text className="text-gray-700 dark:text-slate-200 font-kumbh">
                                         Searching for project...
                                     </Text>
                                 </View>
@@ -278,11 +280,11 @@ export default function AllChannelsScreen() {
                                     disabled={alreadyMember}
                                 />
                             ) : codeSearchStatus === "failed" ? (
-                                <View className="mx-4 mt-4 px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200">
-                                    <Text className="text-gray-700 font-kumbh">
+                                <View className="mx-4 mt-4 px-4 py-3 rounded-2xl bg-gray-50 dark:bg-[#1D263B] border border-gray-200 dark:border-[#27344E]">
+                                    <Text className="text-gray-700 dark:text-slate-200 font-kumbh">
                                         No Project found with that code.
                                     </Text>
-                                    <Text className="text-gray-500 mt-1 text-[12px] font-kumbh">
+                                    <Text className="text-gray-500 dark:text-slate-400 mt-1 text-[12px] font-kumbh">
                                         Tip: Try pasting the exact code (with or
                                         without #, any case).
                                     </Text>
@@ -319,7 +321,7 @@ export default function AllChannelsScreen() {
                                 size={28}
                                 color={INACTIVE}
                             />
-                            <Text className="mt-2 text-gray-500 font-kumbh">
+                            <Text className="mt-2 text-gray-500 dark:text-slate-400 font-kumbh">
                                 {status === "loading"
                                     ? "Loading channels…"
                                     : "No channels found"}

@@ -23,6 +23,7 @@ import PlatformAdaptiveHeader from "@/components/common/PlatformAdaptiveHeader";
 import { CustomTextInput } from "@/components/ui/CustomInput";
 import HexButton from "@/components/ui/HexButton";
 import { showError } from "@/components/ui/toast";
+import { useAppTheme } from "@/hooks/useAppTheme";
 import {
     selectChannelsState,
     selectLastGeneratedCode,
@@ -36,6 +37,7 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 export default function CreateChannel() {
     const router = useRouter();
     const dispatch = useAppDispatch();
+    const { isDark, colors } = useAppTheme();
     const isIOS = Platform.OS === "ios";
 
     const { status, error } = useAppSelector(selectChannelsState);
@@ -88,7 +90,7 @@ export default function CreateChannel() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             <PlatformAdaptiveHeader
                 title="Create New Project"
@@ -112,16 +114,16 @@ export default function CreateChannel() {
                     keyboardShouldPersistTaps="handled"
                 >
                     {!!error && (
-                        <View className="mb-4 rounded-2xl bg-red-50 border border-red-100 px-4 py-3">
-                            <Text className="text-red-700 text-xs font-kumbh">
+                        <View className="mb-4 rounded-2xl bg-red-50 dark:bg-red-950/50 border border-red-100 dark:border-red-900/60 px-4 py-3">
+                            <Text className="text-red-700 dark:text-red-300 text-xs font-kumbh">
                                 {error}
                             </Text>
                         </View>
                     )}
 
                     <Field label="Name of Project">
-                        <View className="h-14 flex-row items-center rounded-2xl border border-gray-200 bg-white px-4">
-                            <FolderKanban size={18} color="#6B7280" />
+                        <View className="h-14 flex-row items-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
+                            <FolderKanban size={18} color={colors.iconMuted} />
                             <CustomTextInput
                                 placeholder="Enter Project Name"
                                 value={name}
@@ -133,7 +135,7 @@ export default function CreateChannel() {
                     </Field>
 
                     <Field label="Description">
-                        <View className="rounded-2xl border border-gray-200 bg-white px-4 py-3.5">
+                        <View className="rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4 py-3.5">
                             <CustomTextInput
                                 placeholder="Enter Description"
                                 value={desc}
@@ -145,16 +147,16 @@ export default function CreateChannel() {
                         </View>
                     </Field>
 
-                    <View className="mb-4 flex-row items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3.5">
+                    <View className="mb-4 flex-row items-center justify-between gap-3 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4 py-3.5">
                         <View className="flex-1 flex-row items-center gap-3">
-                            <View className="h-10 w-10 rounded-xl bg-[#EEF2FF] items-center justify-center">
+                            <View className="h-10 w-10 rounded-xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center">
                                 <Shield size={18} color="#4C5FAB" />
                             </View>
                             <View className="flex-1">
-                                <Text className="text-[14px] font-kumbhBold text-[#111827]">
+                                <Text className="text-[14px] font-kumbhBold text-[#111827] dark:text-slate-50">
                                     Staff only channel
                                 </Text>
-                                <Text className="mt-0.5 text-[12px] leading-[16px] font-kumbh text-[#6B7280]">
+                                <Text className="mt-0.5 text-[12px] leading-[16px] font-kumbh text-[#6B7280] dark:text-slate-400">
                                     Toggle on if this project should be
                                     restricted to staff.
                                 </Text>
@@ -168,29 +170,29 @@ export default function CreateChannel() {
                                 true: "#4C5FAB",
                             }}
                             thumbColor="#FFFFFF"
-                            ios_backgroundColor="#D1D5DB"
+                            ios_backgroundColor={isDark ? "#334155" : "#D1D5DB"}
                         />
                     </View>
 
                     <Field label="Project Code" className="mb-6">
-                        <View className="flex-row items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3">
+                        <View className="flex-row items-center justify-between gap-3 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4 py-3">
                             <View className="flex-1 flex-row items-center gap-3">
-                                <View className="h-10 w-10 rounded-xl bg-[#EEF2FF] items-center justify-center">
-                                    <Hash size={18} color="#4C5FAB" />
+                                <View className="h-10 w-10 rounded-xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center">
+                                    <Hash size={18} color={colors.primary} />
                                 </View>
                                 <View className="flex-1">
-                                    <Text className="text-[11px] font-kumbh text-[#6B7280]">
+                                    <Text className="text-[11px] font-kumbh text-[#6B7280] dark:text-slate-400">
                                         Auto-generated code
                                     </Text>
                                     <TextInput
                                         placeholder="Auto-generated"
-                                        placeholderTextColor="#9CA3AF"
+                                        placeholderTextColor={colors.placeholder}
                                         value={code}
                                         onChangeText={setCode}
                                         editable={false}
                                         selectTextOnFocus={false}
                                         autoCapitalize="characters"
-                                        className="mt-0.5 p-0 font-kumbhBold text-[16px] tracking-widest text-[#111827]"
+                                        className="mt-0.5 p-0 font-kumbhBold text-[16px] tracking-widest text-[#111827] dark:text-slate-50"
                                     />
                                 </View>
                             </View>
@@ -198,10 +200,10 @@ export default function CreateChannel() {
                                 onPress={onGenerateCode}
                                 disabled={creating}
                                 hitSlop={6}
-                                className="flex-row items-center gap-1.5 rounded-xl bg-[#EEF2FF] px-3.5 py-2.5 active:opacity-80"
+                                className="flex-row items-center gap-1.5 rounded-xl bg-[#EEF2FF] dark:bg-[#1E2949] px-3.5 py-2.5 active:opacity-80"
                             >
-                                <RefreshCcw size={14} color="#4C5FAB" />
-                                <Text className="text-[13px] font-kumbhBold text-primary">
+                                <RefreshCcw size={14} color={colors.primary} />
+                                <Text className="text-[13px] font-kumbhBold text-primary dark:text-[#93A8FF]">
                                     Generate
                                 </Text>
                             </Pressable>

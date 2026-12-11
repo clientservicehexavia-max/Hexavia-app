@@ -33,6 +33,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as yup from "yup";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 /* ───────── types ───────── */
 type Channel = {
@@ -120,6 +121,7 @@ function yyyymmdd(d: Date) {
 
 /* ───────── component ───────── */
 export default function CreateReportScreen() {
+    const { colors } = useAppTheme();
     const dispatch = useAppDispatch();
 
     const router = useRouter();
@@ -277,7 +279,7 @@ export default function CreateReportScreen() {
     /* ───────── UI ───────── */
     return (
         <SafeAreaView
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
@@ -303,7 +305,7 @@ export default function CreateReportScreen() {
                     keyboardShouldPersistTaps="handled"
                     showsVerticalScrollIndicator={false}
                 >
-                    <Text className="mb-5 font-kumbh text-sm leading-5 text-[#6B7280]">
+                    <Text className="mb-5 font-kumbh text-sm leading-5 text-[#6B7280] dark:text-slate-400">
                         Generate and export an AI summary PDF for a project
                         channel.
                     </Text>
@@ -318,11 +320,11 @@ export default function CreateReportScreen() {
                                     render={({ field: { value } }) => (
                                         <Pressable
                                             onPress={() => setChannelOpen(true)}
-                                            className="min-h-14 w-full flex-row items-center justify-between rounded-2xl border border-gray-200 bg-white px-4 py-3"
+                                            className="min-h-14 w-full flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4 py-3"
                                         >
                                             <View className="flex-1 pr-2">
                                                 {value.length === 0 ? (
-                                                    <Text className="font-kumbh text-base text-[#9CA3AF]">
+                                                    <Text className="font-kumbh text-base text-[#9CA3AF] dark:text-slate-400">
                                                         Select Project
                                                     </Text>
                                                 ) : (
@@ -331,9 +333,9 @@ export default function CreateReportScreen() {
                                                             (n) => (
                                                                 <View
                                                                     key={n}
-                                                                    className="rounded-full bg-[#EEF2FF] px-3 py-1"
+                                                                    className="rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-3 py-1"
                                                                 >
-                                                                    <Text className="font-kumbhBold text-xs text-[#4C5FAB]">
+                                                                    <Text className="font-kumbhBold text-xs text-[#4C5FAB] dark:text-[#93A8FF]">
                                                                         {n}
                                                                     </Text>
                                                                 </View>
@@ -344,14 +346,14 @@ export default function CreateReportScreen() {
                                             </View>
                                             <ChevronDown
                                                 size={18}
-                                                color="#6B7280"
+                                                color={colors.iconMuted}
                                             />
                                         </Pressable>
                                     )}
                                 />
                             </Field>
                             {errors.channelIds && (
-                                <Text className="mt-1.5 font-kumbh text-xs text-red-500">
+                                <Text className="mt-1.5 font-kumbh text-xs text-red-500 dark:text-red-400">
                                     {String(errors.channelIds.message)}
                                 </Text>
                             )}
@@ -359,13 +361,13 @@ export default function CreateReportScreen() {
 
                         {/* Date Range */}
                         <View>
-                            <Text className="mb-2 font-kumbhBold text-sm text-[#374151]">
+                            <Text className="mb-2 font-kumbhBold text-sm text-[#374151] dark:text-slate-200">
                                 Report Period
                             </Text>
                             <View className="flex-row gap-3">
                                 {/* Start Date */}
                                 <View className="flex-1">
-                                    <Text className="mb-1.5 font-kumbh text-xs text-[#6B7280]">
+                                    <Text className="mb-1.5 font-kumbh text-xs text-[#6B7280] dark:text-slate-400">
                                         Start Date
                                     </Text>
                                     <Controller
@@ -379,13 +381,13 @@ export default function CreateReportScreen() {
                                                         startDateValue,
                                                     )
                                                 }
-                                                className="h-14 w-full flex-row items-center justify-between rounded-2xl border border-gray-200 bg-white px-4"
+                                                className="h-14 w-full flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4"
                                             >
                                                 <Text
                                                     className={`font-kumbh text-sm ${
                                                         startDateValue
-                                                            ? "text-[#111827]"
-                                                            : "text-[#9CA3AF]"
+                                                            ? "text-[#111827] dark:text-slate-50"
+                                                            : "text-[#9CA3AF] dark:text-slate-400"
                                                     }`}
                                                 >
                                                     {formatDate(startDateValue)}
@@ -398,7 +400,7 @@ export default function CreateReportScreen() {
                                         )}
                                     />
                                     {errors.startDate && (
-                                        <Text className="mt-1.5 font-kumbh text-xs text-red-500">
+                                        <Text className="mt-1.5 font-kumbh text-xs text-red-500 dark:text-red-400">
                                             {
                                                 errors.startDate
                                                     .message as string
@@ -409,7 +411,7 @@ export default function CreateReportScreen() {
 
                                 {/* End Date */}
                                 <View className="flex-1">
-                                    <Text className="mb-1.5 font-kumbh text-xs text-[#6B7280]">
+                                    <Text className="mb-1.5 font-kumbh text-xs text-[#6B7280] dark:text-slate-400">
                                         End Date
                                     </Text>
                                     <Controller
@@ -423,13 +425,13 @@ export default function CreateReportScreen() {
                                                         endDateValue,
                                                     )
                                                 }
-                                                className="h-14 w-full flex-row items-center justify-between rounded-2xl border border-gray-200 bg-white px-4"
+                                                className="h-14 w-full flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4"
                                             >
                                                 <Text
                                                     className={`font-kumbh text-sm ${
                                                         endDateValue
-                                                            ? "text-[#111827]"
-                                                            : "text-[#9CA3AF]"
+                                                            ? "text-[#111827] dark:text-slate-50"
+                                                            : "text-[#9CA3AF] dark:text-slate-400"
                                                     }`}
                                                 >
                                                     {formatDate(endDateValue)}
@@ -442,7 +444,7 @@ export default function CreateReportScreen() {
                                         )}
                                     />
                                     {errors.endDate && (
-                                        <Text className="mt-1.5 font-kumbh text-xs text-red-500">
+                                        <Text className="mt-1.5 font-kumbh text-xs text-red-500 dark:text-red-400">
                                             {errors.endDate.message as string}
                                         </Text>
                                     )}
@@ -468,17 +470,17 @@ export default function CreateReportScreen() {
                             onPress={() =>
                                 router.push("/(admin)/report/saved-reports")
                             }
-                            className="flex-row items-center justify-between rounded-[22px] border border-gray-100 bg-white p-4 active:opacity-90"
+                            className="flex-row items-center justify-between rounded-[22px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4 active:opacity-90"
                         >
                             <View className="flex-row items-center gap-3">
-                                <View className="h-10 w-10 items-center justify-center rounded-2xl bg-[#EEF2FF]">
+                                <View className="h-10 w-10 items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]">
                                     <FileText size={18} color="#4C5FAB" />
                                 </View>
                                 <View>
-                                    <Text className="font-kumbhBold text-sm text-[#111827]">
+                                    <Text className="font-kumbhBold text-sm text-[#111827] dark:text-slate-50">
                                         View Saved Reports
                                     </Text>
-                                    <Text className="mt-0.5 font-kumbh text-xs text-[#6B7280]">
+                                    <Text className="mt-0.5 font-kumbh text-xs text-[#6B7280] dark:text-slate-400">
                                         Browse previously generated summaries
                                     </Text>
                                 </View>
@@ -497,10 +499,10 @@ export default function CreateReportScreen() {
             >
                 <View className="mb-4 flex-row items-center justify-between">
                     <View>
-                        <Text className="text-xl font-kumbhBold text-[#111827]">
+                        <Text className="text-xl font-kumbhBold text-[#111827] dark:text-slate-50">
                             Select Project
                         </Text>
-                        <Text className="mt-1 font-kumbh text-xs text-[#6B7280]">
+                        <Text className="mt-1 font-kumbh text-xs text-[#6B7280] dark:text-slate-400">
                             Choose a project channel for this report
                         </Text>
                     </View>
@@ -508,18 +510,18 @@ export default function CreateReportScreen() {
                         {selectedIds.length > 0 ? (
                             <Pressable
                                 onPress={clearAll}
-                                className="rounded-full bg-[#EEF2FF] px-3 py-1.5"
+                                className="rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-3 py-1.5"
                             >
-                                <Text className="font-kumbhBold text-xs text-[#4C5FAB]">
+                                <Text className="font-kumbhBold text-xs text-[#4C5FAB] dark:text-[#93A8FF]">
                                     Clear
                                 </Text>
                             </Pressable>
                         ) : null}
                         <Pressable
                             onPress={() => setChannelOpen(false)}
-                            className="h-9 w-9 items-center justify-center rounded-full bg-[#F5F7FB]"
+                            className="h-9 w-9 items-center justify-center rounded-full bg-[#F5F7FB] dark:bg-[#1D263B]"
                         >
-                            <X size={17} color="#374151" />
+                            <X size={17} color={colors.textSecondary} />
                         </Pressable>
                     </View>
                 </View>
@@ -536,15 +538,15 @@ export default function CreateReportScreen() {
                                 onPress={() => toggleId(item._id)}
                                 className={`flex-row items-center justify-between rounded-2xl border px-4 py-3.5 ${
                                     checked
-                                        ? "border-[#4C5FAB] bg-[#EEF2FF]"
-                                        : "border-gray-100 bg-[#F5F7FB]"
+                                        ? "border-[#4C5FAB] dark:border-[#93A8FF] bg-[#EEF2FF] dark:bg-[#1E2949]"
+                                        : "border-gray-100 dark:border-[#243049] bg-[#F5F7FB] dark:bg-[#1D263B]"
                                 }`}
                             >
                                 <Text
                                     className={`flex-1 pr-3 font-kumbhBold text-sm ${
                                         checked
-                                            ? "text-[#4C5FAB]"
-                                            : "text-[#111827]"
+                                            ? "text-[#4C5FAB] dark:text-[#93A8FF]"
+                                            : "text-[#111827] dark:text-slate-50"
                                     }`}
                                 >
                                     {item.name}
@@ -553,7 +555,7 @@ export default function CreateReportScreen() {
                                     className={`h-6 w-6 items-center justify-center rounded-full border ${
                                         checked
                                             ? "border-[#4C5FAB] bg-[#4C5FAB]"
-                                            : "border-gray-300 bg-white"
+                                            : "border-gray-300 dark:border-[#334155] bg-white dark:bg-[#151D30]"
                                     }`}
                                 >
                                     {checked ? (
@@ -589,14 +591,14 @@ export default function CreateReportScreen() {
             {/* Generating overlay */}
             <Modal visible={isGenerating} transparent animationType="fade">
                 <View className="flex-1 items-center justify-center bg-black/40 px-6">
-                    <View className="items-center rounded-[24px] border border-gray-100 bg-white px-7 py-6">
-                        <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF]">
+                    <View className="items-center rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] px-7 py-6">
+                        <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]">
                             <ActivityIndicator size="small" color="#4C5FAB" />
                         </View>
-                        <Text className="font-kumbhBold text-base text-[#111827]">
+                        <Text className="font-kumbhBold text-base text-[#111827] dark:text-slate-50">
                             Generating summary...
                         </Text>
-                        <Text className="mt-1 font-kumbh text-xs text-[#6B7280]">
+                        <Text className="mt-1 font-kumbh text-xs text-[#6B7280] dark:text-slate-400">
                             Preparing your AI report PDF
                         </Text>
                     </View>

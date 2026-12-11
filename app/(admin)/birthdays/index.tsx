@@ -31,13 +31,13 @@ const KIND_STYLES: Record<
     BirthdayPerson["kind"],
     { bg: string; text: string; label: string }
 > = {
-    client: { bg: "bg-[#EEF2FF]", text: "text-primary", label: "Client" },
+    client: { bg: "bg-[#EEF2FF] dark:bg-[#1E2949]", text: "text-primary dark:text-[#93A8FF]", label: "Client" },
     partner: {
-        bg: "bg-emerald-50",
-        text: "text-emerald-700",
+        bg: "bg-emerald-50 dark:bg-emerald-950/50",
+        text: "text-emerald-700 dark:text-emerald-300",
         label: "Partner",
     },
-    team: { bg: "bg-amber-50", text: "text-amber-800", label: "Team" },
+    team: { bg: "bg-amber-50 dark:bg-amber-950/50", text: "text-amber-800 dark:text-amber-300", label: "Team" },
 };
 
 function countdownLabel(daysUntil: number) {
@@ -60,18 +60,18 @@ function BirthdayRow({
         <View
             className={`flex-row items-center rounded-[22px] border p-3.5 ${
                 isToday
-                    ? "border-amber-200 bg-white"
-                    : "border-gray-100 bg-white"
+                    ? "border-amber-200 dark:border-amber-800/70 bg-white dark:bg-[#151D30]"
+                    : "border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30]"
             }`}
         >
             <View
                 className={`mr-3.5 h-12 w-14 items-center justify-center rounded-2xl px-1 ${
-                    isToday ? "bg-amber-100" : "bg-[#EEF2FF]"
+                    isToday ? "bg-amber-100 dark:bg-amber-900/50" : "bg-[#EEF2FF] dark:bg-[#1E2949]"
                 }`}
             >
                 <Text
                     className={`text-center text-[11px] font-kumbhBold ${
-                        isToday ? "text-amber-900" : "text-primary"
+                        isToday ? "text-amber-900 dark:text-amber-200" : "text-primary dark:text-[#93A8FF]"
                     }`}
                     numberOfLines={2}
                 >
@@ -81,7 +81,7 @@ function BirthdayRow({
 
             <View className="flex-1 mr-2">
                 <Text
-                    className="font-kumbhBold text-[15px] text-[#111827]"
+                    className="font-kumbhBold text-[15px] text-[#111827] dark:text-slate-50"
                     numberOfLines={1}
                 >
                     {person.name}
@@ -100,19 +100,19 @@ function BirthdayRow({
             <View
                 className={`rounded-full px-3 py-1 ${
                     isToday
-                        ? "bg-amber-100 border border-amber-200"
+                        ? "bg-amber-100 dark:bg-amber-900/50 border border-amber-200 dark:border-amber-800/70"
                         : person.daysUntil === 1
-                          ? "bg-[#EEF2FF]"
-                          : "bg-[#F5F7FB]"
+                          ? "bg-[#EEF2FF] dark:bg-[#1E2949]"
+                          : "bg-[#F5F7FB] dark:bg-[#1D263B]"
                 }`}
             >
                 <Text
                     className={`text-[11px] font-kumbhBold ${
                         isToday
-                            ? "text-amber-800"
+                            ? "text-amber-800 dark:text-amber-300"
                             : person.daysUntil === 1
-                              ? "text-primary"
-                              : "text-[#6B7280]"
+                              ? "text-primary dark:text-[#93A8FF]"
+                              : "text-[#6B7280] dark:text-slate-400"
                     }`}
                 >
                     {countdownLabel(person.daysUntil)}
@@ -140,22 +140,22 @@ function BirthdaySection({
                 <Text
                     className={`text-xs font-kumbhBold uppercase tracking-wider ${
                         highlighted || isToday
-                            ? "text-amber-700"
-                            : "text-[#6B7280]"
+                            ? "text-amber-700 dark:text-amber-300"
+                            : "text-[#6B7280] dark:text-slate-400"
                     }`}
                 >
                     {title}
                 </Text>
                 <View
                     className={`rounded-full px-2.5 py-0.5 ${
-                        highlighted || isToday ? "bg-amber-100" : "bg-[#EEF2FF]"
+                        highlighted || isToday ? "bg-amber-100 dark:bg-amber-900/50" : "bg-[#EEF2FF] dark:bg-[#1E2949]"
                     }`}
                 >
                     <Text
                         className={`text-[11px] font-kumbhBold ${
                             highlighted || isToday
-                                ? "text-amber-800"
-                                : "text-primary"
+                                ? "text-amber-800 dark:text-amber-300"
+                                : "text-primary dark:text-[#93A8FF]"
                         }`}
                     >
                         {people.length}
@@ -223,7 +223,7 @@ export default function BirthdayCentreScreen() {
 
     return (
         <SafeAreaView
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
             edges={isIOS ? ["left", "right"] : ["top", "left", "right"]}
         >
             <PlatformAdaptiveHeader
@@ -292,7 +292,7 @@ export default function BirthdayCentreScreen() {
                 </View>
 
                 {/* Scope Segmented Control */}
-                <View className="mb-5 h-11 flex-row rounded-2xl border border-gray-200 bg-white p-1">
+                <View className="mb-5 h-11 flex-row rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] p-1">
                     {scopes.map((item) => {
                         const active = scope === item.key;
                         return (
@@ -305,7 +305,7 @@ export default function BirthdayCentreScreen() {
                             >
                                 <Text
                                     className={`text-xs font-kumbhBold ${
-                                        active ? "text-white" : "text-[#6B7280]"
+                                        active ? "text-white" : "text-[#6B7280] dark:text-slate-400"
                                     }`}
                                 >
                                     {item.label}
@@ -318,7 +318,7 @@ export default function BirthdayCentreScreen() {
                 {loading && !refreshing ? (
                     <View className="py-20 items-center">
                         <ActivityIndicator color="#4C5FAB" />
-                        <Text className="mt-2 font-kumbh text-sm text-[#6B7280]">
+                        <Text className="mt-2 font-kumbh text-sm text-[#6B7280] dark:text-slate-400">
                             Loading birthdays…
                         </Text>
                     </View>
@@ -343,14 +343,14 @@ export default function BirthdayCentreScreen() {
                         />
                     </>
                 ) : (
-                    <View className="mt-4 items-center rounded-[28px] border border-gray-100 bg-white px-6 py-12">
-                        <View className="mb-3 h-14 w-14 items-center justify-center rounded-2xl bg-amber-50">
+                    <View className="mt-4 items-center rounded-[28px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] px-6 py-12">
+                        <View className="mb-3 h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 dark:bg-amber-950/50">
                             <Gift size={24} color="#D97706" />
                         </View>
-                        <Text className="font-kumbhBold text-base text-[#111827]">
+                        <Text className="font-kumbhBold text-base text-[#111827] dark:text-slate-50">
                             No birthdays coming up
                         </Text>
-                        <Text className="mt-1 text-center font-kumbh text-sm text-[#6B7280] leading-5">
+                        <Text className="mt-1 text-center font-kumbh text-sm text-[#6B7280] dark:text-slate-400 leading-5">
                             Birthdays appear here once clients, partners, or
                             team members have a date of birth.
                         </Text>

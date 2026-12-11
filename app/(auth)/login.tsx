@@ -1,5 +1,6 @@
 import CustomTextInput from "@/components/ui/CustomInput";
 import HexButton from "@/components/ui/HexButton";
+import { useAppTheme } from "@/hooks/useAppTheme";
 import { login } from "@/redux/auth/auth.thunks";
 import { useAppDispatch } from "@/store/hooks";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -49,6 +50,7 @@ const maskEmail = (v: string) => {
 export default function LoginScreen() {
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const { isDark, colors } = useAppTheme();
   const toast = useToast();
   const [showPassword, setShowPassword] = useState(false);
   const [focusedField, setFocusedField] = useState<"email" | "password" | null>(
@@ -114,9 +116,9 @@ export default function LoginScreen() {
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
       <SafeAreaView
         edges={["top", "left", "right", "bottom"]}
-        className="flex-1 bg-[#F5F7FB]"
+        className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
       >
-        <StatusBar style="dark" />
+        <StatusBar style={isDark ? "light" : "dark"} />
 
         <KeyboardAwareScrollView
           enableOnAndroid
@@ -137,16 +139,16 @@ export default function LoginScreen() {
                 style={{
                   width: 250,
                   height: 70,
-                  tintColor: "#4C5FAB",
+                  tintColor: colors.primary,
                 }}
               />
             </View>
 
             <View className="mb-8">
-              <Text className="font-kumbhBold text-[28px] leading-9 text-[#111827]">
+              <Text className="font-kumbhBold text-[28px] leading-9 text-[#111827] dark:text-slate-50">
                 Good to see you again!
               </Text>
-              <Text className="mt-2 font-kumbh text-[15px] leading-6 text-gray-500">
+              <Text className="mt-2 font-kumbh text-[15px] leading-6 text-gray-500 dark:text-slate-400">
                 Access your Hexavian account and stay on top of your projects,
                 finances, and updates.
               </Text>
@@ -154,7 +156,7 @@ export default function LoginScreen() {
 
             {/* Email */}
             <View>
-              <Text className="mb-2 font-kumbhBold text-sm text-[#374151]">
+              <Text className="mb-2 font-kumbhBold text-sm text-[#374151] dark:text-slate-200">
                 Email Address
               </Text>
               <Controller
@@ -164,14 +166,16 @@ export default function LoginScreen() {
                   const isFocused = focusedField === "email";
                   return (
                     <View
-                      className={`h-14 w-full flex-row items-center rounded-2xl border bg-white px-4 ${
-                        isFocused ? "border-primary" : "border-gray-200"
+                      className={`h-14 w-full flex-row items-center rounded-2xl border bg-white dark:bg-[#151D30] px-4 ${
+                        isFocused
+                          ? "border-primary dark:border-[#93A8FF]"
+                          : "border-gray-200 dark:border-[#27344E]"
                       }`}
                     >
                       <View className="mr-3">
                         <Mail
                           size={18}
-                          color={isFocused ? "#4C5FAB" : "#6B7280"}
+                          color={isFocused ? colors.primary : colors.iconMuted}
                         />
                       </View>
                       <CustomTextInput
@@ -194,7 +198,7 @@ export default function LoginScreen() {
                 }}
               />
               {errors.email && (
-                <Text className="mt-1.5 font-kumbh text-xs text-red-500">
+                <Text className="mt-1.5 font-kumbh text-xs text-red-500 dark:text-red-400">
                   {errors.email.message}
                 </Text>
               )}
@@ -202,7 +206,7 @@ export default function LoginScreen() {
 
             {/* Password */}
             <View className="mt-4">
-              <Text className="mb-2 font-kumbhBold text-sm text-[#374151]">
+              <Text className="mb-2 font-kumbhBold text-sm text-[#374151] dark:text-slate-200">
                 Password
               </Text>
               <Controller
@@ -212,14 +216,16 @@ export default function LoginScreen() {
                   const isFocused = focusedField === "password";
                   return (
                     <View
-                      className={`h-14 w-full flex-row items-center rounded-2xl border bg-white px-4 ${
-                        isFocused ? "border-primary" : "border-gray-200"
+                      className={`h-14 w-full flex-row items-center rounded-2xl border bg-white dark:bg-[#151D30] px-4 ${
+                        isFocused
+                          ? "border-primary dark:border-[#93A8FF]"
+                          : "border-gray-200 dark:border-[#27344E]"
                       }`}
                     >
                       <View className="mr-3">
                         <Lock
                           size={18}
-                          color={isFocused ? "#4C5FAB" : "#6B7280"}
+                          color={isFocused ? colors.primary : colors.iconMuted}
                         />
                       </View>
                       <CustomTextInput
@@ -241,9 +247,9 @@ export default function LoginScreen() {
                         hitSlop={8}
                       >
                         {showPassword ? (
-                          <EyeOff size={20} color="#6B7280" />
+                          <EyeOff size={20} color={colors.iconMuted} />
                         ) : (
-                          <Eye size={20} color="#6B7280" />
+                          <Eye size={20} color={colors.iconMuted} />
                         )}
                       </Pressable>
                     </View>
@@ -251,7 +257,7 @@ export default function LoginScreen() {
                 }}
               />
               {errors.password && (
-                <Text className="mt-1.5 font-kumbh text-xs text-red-500">
+                <Text className="mt-1.5 font-kumbh text-xs text-red-500 dark:text-red-400">
                   {errors.password.message}
                 </Text>
               )}
@@ -261,8 +267,10 @@ export default function LoginScreen() {
             <View className="mt-3.5 items-end">
               <Pressable onPress={() => router.push("/(auth)/forgot-password")}>
                 <Text className="font-kumbh text-sm">
-                  <Text className="text-gray-500">Forgot Password? </Text>
-                  <Text className="font-kumbhBold text-primary">
+                  <Text className="text-gray-500 dark:text-slate-400">
+                    Forgot Password?{" "}
+                  </Text>
+                  <Text className="font-kumbhBold text-primary dark:text-[#93A8FF]">
                     Reset Password
                   </Text>
                 </Text>
@@ -281,10 +289,10 @@ export default function LoginScreen() {
 
           {/* Sign up */}
           <View className="mt-8 items-center">
-            <Text className="font-kumbh text-sm text-gray-600">
+            <Text className="font-kumbh text-sm text-gray-600 dark:text-slate-300">
               Don’t have an account?{" "}
               <Text
-                className="font-kumbhBold text-primary"
+                className="font-kumbhBold text-primary dark:text-[#93A8FF]"
                 onPress={() => router.push("/(auth)/signup")}
               >
                 Sign Up

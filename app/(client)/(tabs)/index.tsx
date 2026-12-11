@@ -146,7 +146,7 @@ export default function ClientHome() {
 
     return (
         <SafeAreaView
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
             edges={["top", "left", "right"]}
         >
             <ScrollView
@@ -164,11 +164,11 @@ export default function ClientHome() {
                 <ClientHeader />
 
                 {!activeProject ? (
-                    <View className="mt-4 rounded-[24px] border border-gray-100 bg-white p-5">
-                        <Text className="font-kumbhBold text-lg text-[#111827]">
+                    <View className="mt-4 rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-5">
+                        <Text className="font-kumbhBold text-lg text-[#111827] dark:text-slate-50">
                             No project connected
                         </Text>
-                        <Text className="mt-2 font-kumbh text-sm leading-5 text-gray-500">
+                        <Text className="mt-2 font-kumbh text-sm leading-5 text-gray-500 dark:text-slate-400">
                             Enter the project code shared by Hexavia. The first
                             client to connect becomes the project owner.
                         </Text>
@@ -197,17 +197,17 @@ export default function ClientHome() {
                             </Text>
                         </View>
 
-                        <View className="rounded-[24px] border border-gray-100 bg-white p-5">
+                        <View className="rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-5">
                             <View className="mb-3 flex-row items-center justify-between">
-                                <Text className="font-kumbh text-sm text-gray-500">
+                                <Text className="font-kumbh text-sm text-gray-500 dark:text-slate-400">
                                     Client tasks
                                 </Text>
-                                <Text className="font-kumbhBold text-sm text-[#111827]">
+                                <Text className="font-kumbhBold text-sm text-[#111827] dark:text-slate-50">
                                     {completedTasks} /{" "}
                                     {activeProjectTasks.length}
                                 </Text>
                             </View>
-                            <View className="h-2.5 overflow-hidden rounded-full bg-[#EEF2FF]">
+                            <View className="h-2.5 overflow-hidden rounded-full bg-[#EEF2FF] dark:bg-[#1E2949]">
                                 <View
                                     className="h-full rounded-full bg-primary"
                                     style={{
@@ -218,9 +218,9 @@ export default function ClientHome() {
                         </View>
 
                         {activeProjectMembers.length ? (
-                            <View className="rounded-[24px] border border-gray-100 bg-white p-4">
+                            <View className="rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4">
                                 <View className="mb-3 flex-row items-center justify-between">
-                                    <Text className="font-kumbhBold text-xs uppercase tracking-[1.5px] text-gray-500">
+                                    <Text className="font-kumbhBold text-xs uppercase tracking-[1.5px] text-gray-500 dark:text-slate-400">
                                         Members
                                     </Text>
                                     <Pressable
@@ -228,7 +228,7 @@ export default function ClientHome() {
                                             setInviteEmail("");
                                             setInviteModalOpen(true);
                                         }}
-                                        className="h-9 w-9 items-center justify-center rounded-xl bg-[#EEF2FF]"
+                                        className="h-9 w-9 items-center justify-center rounded-xl bg-[#EEF2FF] dark:bg-[#1E2949]"
                                     >
                                         <Plus size={18} color="#4C5FAB" />
                                     </Pressable>
@@ -255,15 +255,15 @@ export default function ClientHome() {
                                                         idx <
                                                         activeProjectMembers.length -
                                                             1
-                                                            ? "border-b border-gray-100"
+                                                            ? "border-b border-gray-100 dark:border-[#243049]"
                                                             : ""
                                                     }`}
                                                 >
                                                     <View className="flex-1 pr-2">
-                                                        <Text className="font-kumbhBold text-[#111827]">
+                                                        <Text className="font-kumbhBold text-[#111827] dark:text-slate-50">
                                                             {name}
                                                         </Text>
-                                                        <Text className="mt-0.5 font-kumbhBold text-[11px] uppercase tracking-[0.08em] text-primary">
+                                                        <Text className="mt-0.5 font-kumbhBold text-[11px] uppercase tracking-[0.08em] text-primary dark:text-[#93A8FF]">
                                                             {isOwner
                                                                 ? "Owner"
                                                                 : "Member"}
@@ -279,7 +279,7 @@ export default function ClientHome() {
                                                             }
                                                             className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-3 py-1.5"
                                                         >
-                                                            <Text className="font-kumbhBold text-[11px] text-[#B91C1C]">
+                                                            <Text className="font-kumbhBold text-[11px] text-[#B91C1C] dark:text-red-300">
                                                                 Remove
                                                             </Text>
                                                         </Pressable>
@@ -302,16 +302,16 @@ export default function ClientHome() {
                 onRequestClose={() => setInviteModalOpen(false)}
             >
                 <View className="flex-1 items-center justify-center bg-black/40 px-5">
-                    <View className="w-full rounded-[28px] border border-gray-100 bg-white p-6">
-                        <Text className="font-kumbhBold text-xl text-[#111827]">
+                    <View className="w-full rounded-[28px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-6">
+                        <Text className="font-kumbhBold text-xl text-[#111827] dark:text-slate-50">
                             Invite member
                         </Text>
-                        <Text className="mt-2 font-kumbh text-sm text-gray-500">
+                        <Text className="mt-2 font-kumbh text-sm text-gray-500 dark:text-slate-400">
                             Enter the email address of the person to add to this
                             project.
                         </Text>
 
-                        <View className="mt-4 h-14 justify-center rounded-2xl border border-gray-200 bg-[#F9FAFB] px-4">
+                        <View className="mt-4 h-14 justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-4">
                             <CustomTextInput
                                 value={inviteEmail}
                                 onChangeText={setInviteEmail}
@@ -326,9 +326,9 @@ export default function ClientHome() {
                         <View className="mt-5 flex-row justify-end gap-2.5">
                             <Pressable
                                 onPress={() => setInviteModalOpen(false)}
-                                className="rounded-2xl border border-gray-200 bg-[#F5F7FB] px-4 py-2.5"
+                                className="rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F5F7FB] dark:bg-[#1D263B] px-4 py-2.5"
                             >
-                                <Text className="font-kumbhBold text-gray-700">
+                                <Text className="font-kumbhBold text-gray-700 dark:text-slate-200">
                                     Cancel
                                 </Text>
                             </Pressable>

@@ -1,4 +1,5 @@
 import AuthGate from "@/components/AuthGate";
+import { useAppTheme } from "@/hooks/useAppTheme";
 import { RootState } from "@/store";
 import { useAppSelector } from "@/store/hooks";
 import {
@@ -13,6 +14,7 @@ import React, { useEffect } from "react";
 import { View } from "react-native";
 
 export default function AdminLayout() {
+    const { isDark, colors } = useAppTheme();
     const role = useAppSelector((s: RootState) => s.auth.user?.role);
     const pathname = usePathname();
 
@@ -48,13 +50,13 @@ export default function AdminLayout() {
 
     return (
         <>
-            <StatusBar style="dark" />
+            <StatusBar style={isDark ? "light" : "dark"} />
             <AuthGate>
-                <View style={{ flex: 1 }}>
+                <View style={{ flex: 1, backgroundColor: colors.canvas }}>
                     <Stack
                         screenOptions={{
                             headerShown: false,
-                            contentStyle: { backgroundColor: "#F5F7FB" }, // tailwind surface
+                            contentStyle: { backgroundColor: colors.canvas },
                             animation: "ios_from_right",
                         }}
                     />

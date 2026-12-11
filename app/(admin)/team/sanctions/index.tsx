@@ -188,7 +188,7 @@ export default function SanctionsView() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             {/* Header */}
             <PlatformAdaptiveHeader
@@ -223,39 +223,39 @@ export default function SanctionsView() {
                         <RangeTabs value={range} onChange={setRange} />
 
                         <View className="mt-3 flex-row gap-3">
-                            <View className="flex-1 rounded-[24px] bg-white border border-gray-100 p-4">
-                                <Text className="font-kumbh text-xs text-[#6B7280]">
+                            <View className="flex-1 rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-4">
+                                <Text className="font-kumbh text-xs text-[#6B7280] dark:text-slate-400">
                                     Total ({range})
                                 </Text>
-                                <Text className="mt-1 font-kumbhBold text-2xl text-[#111827]">
+                                <Text className="mt-1 font-kumbhBold text-2xl text-[#111827] dark:text-slate-50">
                                     {totalInRange}
                                 </Text>
                             </View>
-                            <View className="flex-1 rounded-[24px] bg-white border border-gray-100 p-4">
-                                <Text className="font-kumbh text-xs text-[#6B7280]">
+                            <View className="flex-1 rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-4">
+                                <Text className="font-kumbh text-xs text-[#6B7280] dark:text-slate-400">
                                     Active
                                 </Text>
                                 <Text
                                     className={`mt-1 font-kumbhBold text-2xl ${
                                         activeInRange > 0
-                                            ? "text-red-600"
-                                            : "text-emerald-600"
+                                            ? "text-red-600 dark:text-red-300"
+                                            : "text-emerald-600 dark:text-emerald-400"
                                     }`}
                                 >
                                     {activeInRange}
                                 </Text>
                             </View>
-                            <View className="flex-1 rounded-[24px] bg-white border border-gray-100 p-4">
-                                <Text className="font-kumbh text-xs text-[#6B7280]">
+                            <View className="flex-1 rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-4">
+                                <Text className="font-kumbh text-xs text-[#6B7280] dark:text-slate-400">
                                     Members
                                 </Text>
-                                <Text className="mt-1 font-kumbhBold text-2xl text-primary">
+                                <Text className="mt-1 font-kumbhBold text-2xl text-primary dark:text-[#93A8FF]">
                                     {staffs.length}
                                 </Text>
                             </View>
                         </View>
 
-                        <Text className="mt-5 mb-1 px-1 text-xs font-kumbhBold uppercase tracking-wider text-[#6B7280]">
+                        <Text className="mt-5 mb-1 px-1 text-xs font-kumbhBold uppercase tracking-wider text-[#6B7280] dark:text-slate-400">
                             Sanctioned Staff ({staffs.length})
                         </Text>
                     </View>
@@ -266,21 +266,21 @@ export default function SanctionsView() {
                     initialLoading ? (
                         <View className="items-center justify-center py-16">
                             <ActivityIndicator color={PRIMARY} />
-                            <Text className="mt-2 text-[#6B7280] font-kumbh">
+                            <Text className="mt-2 text-[#6B7280] dark:text-slate-400 font-kumbh">
                                 Loading sanctions…
                             </Text>
                         </View>
                     ) : !loading ? (
-                        <View className="rounded-[24px] bg-white border border-gray-100 px-5 py-12 items-center">
-                            <View className="h-12 w-12 rounded-2xl bg-[#EEF2FF] items-center justify-center mb-3">
+                        <View className="rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-5 py-12 items-center">
+                            <View className="h-12 w-12 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mb-3">
                                 <ShieldAlert size={22} color="#4C5FAB" />
                             </View>
-                            <Text className="text-center text-[#111827] font-kumbhBold text-base">
+                            <Text className="text-center text-[#111827] dark:text-slate-50 font-kumbhBold text-base">
                                 {error
                                     ? "Unable to load sanctions"
                                     : "No sanctions recorded"}
                             </Text>
-                            <Text className="mt-1 text-center text-[#6B7280] font-kumbh text-sm">
+                            <Text className="mt-1 text-center text-[#6B7280] dark:text-slate-400 font-kumbh text-sm">
                                 {error
                                     ? error
                                     : `No staff sanctions found in the ${range} window.`}
@@ -314,15 +314,15 @@ function StaffAvatar({ uri, name }: { uri?: string; name: string }) {
             <Image
                 source={{ uri }}
                 onError={() => setFailed(true)}
-                className="h-11 w-11 rounded-full mr-3 bg-[#EEF2FF]"
+                className="h-11 w-11 rounded-full mr-3 bg-[#EEF2FF] dark:bg-[#1E2949]"
                 resizeMode="cover"
             />
         );
     }
 
     return (
-        <View className="h-11 w-11 rounded-full bg-[#EEF2FF] items-center justify-center mr-3">
-            <Text className="font-kumbhBold text-[14px] text-primary">
+        <View className="h-11 w-11 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mr-3">
+            <Text className="font-kumbhBold text-[14px] text-primary dark:text-[#93A8FF]">
                 {getInitials(name)}
             </Text>
         </View>
@@ -341,18 +341,18 @@ function StaffCard({ item }: { item: StaffRow }) {
                     params: { staffId: item.id, name: item.name },
                 } as any)
             }
-            className="rounded-[24px] bg-white border border-gray-100 p-4"
+            className="rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-4"
         >
             <View className="flex-row items-center">
                 <StaffAvatar uri={item.avatarUri} name={item.name} />
                 <View className="flex-1 mr-2">
                     <Text
-                        className="text-[#111827] font-kumbhBold text-[16px]"
+                        className="text-[#111827] dark:text-slate-50 font-kumbhBold text-[16px]"
                         numberOfLines={1}
                     >
                         {item.name}
                     </Text>
-                    <Text className="text-[#6B7280] font-kumbh text-[13px] mt-0.5">
+                    <Text className="text-[#6B7280] dark:text-slate-400 font-kumbh text-[13px] mt-0.5">
                         {item.totalCount}{" "}
                         {item.totalCount === 1 ? "sanction" : "sanctions"}
                     </Text>
@@ -362,13 +362,13 @@ function StaffCard({ item }: { item: StaffRow }) {
                     <View
                         className={`px-2.5 py-1 rounded-full border ${
                             hasActive
-                                ? "bg-red-50 border-red-100"
-                                : "bg-emerald-50 border-emerald-100"
+                                ? "bg-red-50 dark:bg-red-950/50 border-red-100 dark:border-red-900/60"
+                                : "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-100 dark:border-emerald-900/60"
                         }`}
                     >
                         <Text
                             className={`font-kumbhBold text-[11px] ${
-                                hasActive ? "text-red-700" : "text-emerald-700"
+                                hasActive ? "text-red-700 dark:text-red-300" : "text-emerald-700 dark:text-emerald-300"
                             }`}
                         >
                             {item.activeCount} active
@@ -391,7 +391,7 @@ function RangeTabs({
     const options: RangeKey[] = ["24H", "7D", "30D", "1Y"];
 
     return (
-        <View className="flex-row bg-white border border-gray-200 rounded-2xl p-1">
+        <View className="flex-row bg-white dark:bg-[#151D30] border border-gray-200 dark:border-[#27344E] rounded-2xl p-1">
             {options.map((opt) => {
                 const active = opt === value;
                 return (
@@ -406,7 +406,7 @@ function RangeTabs({
                         <Text
                             className={clsx(
                                 "font-kumbhBold text-xs",
-                                active ? "text-white" : "text-[#6B7280]",
+                                active ? "text-white" : "text-[#6B7280] dark:text-slate-400",
                             )}
                         >
                             {opt}

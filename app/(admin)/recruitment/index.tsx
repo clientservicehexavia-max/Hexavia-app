@@ -44,10 +44,10 @@ function SummaryCard({
             onPress={onPress}
             className={`w-[48%] rounded-xl border p-3 ${tone}`}
         >
-            <Text className="text-sm font-kumbhBold text-gray-500">
+            <Text className="text-sm font-kumbhBold text-gray-500 dark:text-slate-400">
                 {label}
             </Text>
-            <Text className="mt-2 text-lg font-kumbhBold text-gray-900">
+            <Text className="mt-2 text-lg font-kumbhBold text-gray-900 dark:text-slate-50">
                 {value}
             </Text>
         </Container>
@@ -64,7 +64,7 @@ function Section({
     return (
         <View className="mb-6">
             <View className="mb-3 flex-row items-center justify-between">
-                <Text className="text-lg font-kumbhBold text-gray-900">
+                <Text className="text-lg font-kumbhBold text-gray-900 dark:text-slate-50">
                     {title}
                 </Text>
             </View>
@@ -352,7 +352,7 @@ export default function RecruitmentHomeScreen() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             <PlatformAdaptiveHeader
                 title="Recruitment Dashboard"
@@ -375,8 +375,8 @@ export default function RecruitmentHomeScreen() {
                 }
             >
                 {error ? (
-                    <View className="mb-4 rounded-2xl border border-red-100 bg-red-50 p-3.5">
-                        <Text className="text-sm font-kumbh text-red-700">
+                    <View className="mb-4 rounded-2xl border border-red-100 dark:border-red-900/60 bg-red-50 dark:bg-red-950/50 p-3.5">
+                        <Text className="text-sm font-kumbh text-red-700 dark:text-red-300">
                             {error}
                         </Text>
                     </View>
@@ -385,18 +385,18 @@ export default function RecruitmentHomeScreen() {
                 <View className="mb-6 flex-row gap-3">
                     <Pressable
                         onPress={() => router.push("/(admin)/recruitment/list")}
-                        className="flex-1 rounded-[24px] border border-gray-100 bg-white p-4 active:opacity-90"
+                        className="flex-1 rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4 active:opacity-90"
                     >
                         <View className="mb-3 flex-row items-center justify-between">
-                            <View className="h-11 w-11 items-center justify-center rounded-2xl bg-[#EEF2FF]">
+                            <View className="h-11 w-11 items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]">
                                 <BriefcaseBusiness size={20} color="#4C5FAB" />
                             </View>
                             <ChevronRight size={16} color="#9CA3AF" />
                         </View>
-                        <Text className="text-[15px] font-kumbhBold text-[#111827]">
+                        <Text className="text-[15px] font-kumbhBold text-[#111827] dark:text-slate-50">
                             Campaigns
                         </Text>
-                        <Text className="mt-0.5 text-xs font-kumbh text-[#6B7280]">
+                        <Text className="mt-0.5 text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                             Open & closed roles
                         </Text>
                     </Pressable>
@@ -405,25 +405,25 @@ export default function RecruitmentHomeScreen() {
                         onPress={() =>
                             router.push("/(admin)/recruitment/candidates")
                         }
-                        className="flex-1 rounded-[24px] border border-gray-100 bg-white p-4 active:opacity-90"
+                        className="flex-1 rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4 active:opacity-90"
                     >
                         <View className="mb-3 flex-row items-center justify-between">
-                            <View className="h-11 w-11 items-center justify-center rounded-2xl bg-[#EEF2FF]">
+                            <View className="h-11 w-11 items-center justify-center rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949]">
                                 <Users size={20} color="#4C5FAB" />
                             </View>
                             <ChevronRight size={16} color="#9CA3AF" />
                         </View>
-                        <Text className="text-[15px] font-kumbhBold text-[#111827]">
+                        <Text className="text-[15px] font-kumbhBold text-[#111827] dark:text-slate-50">
                             Candidates
                         </Text>
-                        <Text className="mt-0.5 text-xs font-kumbh text-[#6B7280]">
+                        <Text className="mt-0.5 text-xs font-kumbh text-[#6B7280] dark:text-slate-400">
                             Pipeline & reviews
                         </Text>
                     </Pressable>
                 </View>
 
                 <View className="mb-6">
-                    <Text className="mb-3 text-base font-kumbhBold text-[#111827]">
+                    <Text className="mb-3 text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                         Summary
                     </Text>
                     <View className="flex-row flex-wrap justify-between gap-y-3">
@@ -432,7 +432,7 @@ export default function RecruitmentHomeScreen() {
                                 key={card.label}
                                 onPress={card.onPress}
                                 style={{ width: "48.5%" }}
-                                className="rounded-[22px] border border-gray-100 bg-white p-4 active:opacity-90"
+                                className="rounded-[22px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4 active:opacity-90"
                             >
                                 <View className="mb-2 flex-row items-center justify-between">
                                     <View
@@ -440,11 +440,11 @@ export default function RecruitmentHomeScreen() {
                                     />
                                     <ChevronRight size={14} color="#9CA3AF" />
                                 </View>
-                                <Text className="text-2xl font-kumbhBold text-[#111827]">
+                                <Text className="text-2xl font-kumbhBold text-[#111827] dark:text-slate-50">
                                     {card.value}
                                 </Text>
                                 <Text
-                                    className="mt-1 text-xs font-kumbh text-[#6B7280]"
+                                    className="mt-1 text-xs font-kumbh text-[#6B7280] dark:text-slate-400"
                                     numberOfLines={1}
                                 >
                                     {card.label}
@@ -455,7 +455,7 @@ export default function RecruitmentHomeScreen() {
                 </View>
 
                 <View className="mb-4">
-                    <Text className="mb-3 text-base font-kumbhBold text-[#111827]">
+                    <Text className="mb-3 text-base font-kumbhBold text-[#111827] dark:text-slate-50">
                         Interview Operations
                     </Text>
                     <View className="flex-row flex-wrap justify-between gap-y-3">
@@ -463,16 +463,16 @@ export default function RecruitmentHomeScreen() {
                             <View
                                 key={card.label}
                                 style={{ width: "48.5%" }}
-                                className="rounded-[22px] border border-gray-100 bg-white p-4"
+                                className="rounded-[22px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4"
                             >
                                 <View
                                     className={`mb-2 h-2.5 w-2.5 rounded-full ${card.dotClass}`}
                                 />
-                                <Text className="text-2xl font-kumbhBold text-[#111827]">
+                                <Text className="text-2xl font-kumbhBold text-[#111827] dark:text-slate-50">
                                     {card.value}
                                 </Text>
                                 <Text
-                                    className="mt-1 text-xs font-kumbh text-[#6B7280]"
+                                    className="mt-1 text-xs font-kumbh text-[#6B7280] dark:text-slate-400"
                                     numberOfLines={2}
                                 >
                                     {card.label}

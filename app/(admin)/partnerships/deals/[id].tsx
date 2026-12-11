@@ -42,6 +42,7 @@ import {
     View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 type TabKey =
     | "Overview"
@@ -157,7 +158,7 @@ const hasValue = (value: unknown) =>
 
 function Card({ children }: { children: React.ReactNode }) {
     return (
-        <View className="bg-white border border-gray-100 rounded-[24px] p-4 mb-3">
+        <View className="bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] rounded-[24px] p-4 mb-3">
             {children}
         </View>
     );
@@ -171,11 +172,11 @@ function FieldRow({
     value?: React.ReactNode;
 }) {
     return (
-        <View className="py-2.5 border-b border-gray-100 last:border-b-0">
-            <Text className="text-[11px] font-kumbh text-[#6B7280] mb-0.5 capitalize">
+        <View className="py-2.5 border-b border-gray-100 dark:border-[#243049] last:border-b-0">
+            <Text className="text-[11px] font-kumbh text-[#6B7280] dark:text-slate-400 mb-0.5 capitalize">
                 {label}
             </Text>
-            <Text className="text-[14px] font-kumbhBold text-[#111827] capitalize">
+            <Text className="text-[14px] font-kumbhBold text-[#111827] dark:text-slate-50 capitalize">
                 {value || "—"}
             </Text>
         </View>
@@ -199,14 +200,14 @@ function ActionButton({
         variant === "primary"
             ? "bg-[#4C5FAB]"
             : variant === "danger"
-              ? "bg-red-50 border border-red-100"
-              : "bg-[#F9FAFB] border border-gray-200";
+              ? "bg-red-50 dark:bg-red-950/50 border border-red-100 dark:border-red-900/60"
+              : "bg-[#F9FAFB] dark:bg-[#1D263B] border border-gray-200 dark:border-[#27344E]";
     const textStyles =
         variant === "primary"
             ? "text-white"
             : variant === "danger"
-              ? "text-red-700"
-              : "text-[#111827]";
+              ? "text-red-700 dark:text-red-300"
+              : "text-[#111827] dark:text-slate-50";
 
     return (
         <Pressable
@@ -239,12 +240,12 @@ function Pill({
             className={`px-3.5 py-2 rounded-full border ${
                 active
                     ? "bg-[#4C5FAB] border-[#4C5FAB]"
-                    : "bg-white border-gray-200"
+                    : "bg-white dark:bg-[#151D30] border-gray-200 dark:border-[#27344E]"
             }`}
         >
             <Text
                 className={`text-xs font-kumbhBold capitalize ${
-                    active ? "text-white" : "text-[#4B5563]"
+                    active ? "text-white" : "text-[#4B5563] dark:text-slate-300"
                 }`}
             >
                 {label}
@@ -264,23 +265,24 @@ function FormModal({
     onClose: () => void;
     children: React.ReactNode;
 }) {
+    const { colors } = useAppTheme();
     return (
         <Modal visible={visible} animationType="slide" transparent>
             <KeyboardAvoidingView
                 className="flex-1 bg-black/40 justify-end"
                 behavior={Platform.OS === "ios" ? "padding" : "height"}
             >
-                <View className="bg-white rounded-t-[28px] pt-3 max-h-[88%]">
-                    <View className="w-10 h-1 rounded-full bg-gray-200 self-center mb-3" />
-                    <View className="px-5 pb-3.5 border-b border-gray-100 flex-row items-center justify-between">
-                        <Text className="text-[18px] font-kumbhBold text-[#111827]">
+                <View className="bg-white dark:bg-[#151D30] rounded-t-[28px] pt-3 max-h-[88%]">
+                    <View className="w-10 h-1 rounded-full bg-gray-200 dark:bg-[#27344E] self-center mb-3" />
+                    <View className="px-5 pb-3.5 border-b border-gray-100 dark:border-[#243049] flex-row items-center justify-between">
+                        <Text className="text-[18px] font-kumbhBold text-[#111827] dark:text-slate-50">
                             {title}
                         </Text>
                         <Pressable
                             onPress={onClose}
-                            className="w-9 h-9 rounded-full bg-gray-100 items-center justify-center"
+                            className="w-9 h-9 rounded-full bg-gray-100 dark:bg-[#1D263B] items-center justify-center"
                         >
-                            <X size={17} color="#374151" />
+                            <X size={17} color={colors.textSecondary} />
                         </Pressable>
                     </View>
                     <ScrollView
@@ -312,11 +314,11 @@ function LabeledInput({
 }) {
     return (
         <View className="mb-4">
-            <Text className="text-[#374151] font-kumbhBold text-sm mb-2">
+            <Text className="text-[#374151] dark:text-slate-200 font-kumbhBold text-sm mb-2">
                 {label}
             </Text>
             <View
-                className={`border border-gray-200 bg-[#F9FAFB] rounded-2xl px-4 ${
+                className={`border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] rounded-2xl px-4 ${
                     multiline ? "py-3" : "h-12 justify-center"
                 }`}
             >
@@ -335,6 +337,7 @@ function LabeledInput({
 }
 
 export default function DealDetails() {
+    const { colors } = useAppTheme();
     const { id } = useLocalSearchParams<{ id: string }>();
     const router = useRouter();
     const dispatch = useAppDispatch();
@@ -511,15 +514,15 @@ export default function DealDetails() {
                     </Text>
                 </View>
                 {deal.agreementType && (
-                    <View className="px-3 py-1 rounded-full bg-gray-100">
-                        <Text className="text-sm font-medium text-gray-800">
+                    <View className="px-3 py-1 rounded-full bg-gray-100 dark:bg-[#1D263B]">
+                        <Text className="text-sm font-medium text-gray-800 dark:text-slate-100">
                             {deal.agreementType}
                         </Text>
                     </View>
                 )}
                 {deal.recurringRevenue && (
-                    <View className="px-3 py-1 rounded-full bg-green-100">
-                        <Text className="text-sm font-medium text-green-800">
+                    <View className="px-3 py-1 rounded-full bg-green-100 dark:bg-emerald-900/50">
+                        <Text className="text-sm font-medium text-green-800 dark:text-emerald-300">
                             Recurring
                         </Text>
                     </View>
@@ -1334,7 +1337,7 @@ export default function DealDetails() {
 
     if (loading && !deal) {
         return (
-            <SafeAreaView className="flex-1 bg-[#F5F7FB] justify-center items-center">
+            <SafeAreaView className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120] justify-center items-center">
                 <ActivityIndicator size="large" color="#4C5FAB" />
             </SafeAreaView>
         );
@@ -1342,8 +1345,8 @@ export default function DealDetails() {
 
     if (!deal) {
         return (
-            <SafeAreaView className="flex-1 bg-[#F5F7FB] justify-center items-center">
-                <Text className="text-[#6B7280] font-kumbh">
+            <SafeAreaView className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120] justify-center items-center">
+                <Text className="text-[#6B7280] dark:text-slate-400 font-kumbh">
                     Deal not found
                 </Text>
             </SafeAreaView>
@@ -1377,7 +1380,7 @@ export default function DealDetails() {
             </Card>
 
             <Card>
-                <Text className="text-base font-bold text-gray-900 mb-3">
+                <Text className="text-base font-bold text-gray-900 dark:text-slate-50 mb-3">
                     Recurring Revenue
                 </Text>
                 <FieldRow
@@ -1415,20 +1418,20 @@ export default function DealDetails() {
                     )
                     .map((activity, index) => (
                         <Card key={`${activity.date}-${index}`}>
-                            <Text className="text-base font-bold text-gray-900">
+                            <Text className="text-base font-bold text-gray-900 dark:text-slate-50">
                                 {activity.activityType}
                             </Text>
-                            <Text className="text-sm text-gray-500 mt-1">
+                            <Text className="text-sm text-gray-500 dark:text-slate-400 mt-1">
                                 {formatDate(activity.date)} •{" "}
                                 {activity.createdBy || "Unassigned"}
                             </Text>
-                            <Text className="text-gray-700 mt-3">
+                            <Text className="text-gray-700 dark:text-slate-200 mt-3">
                                 {activity.note}
                             </Text>
                         </Card>
                     ))
             ) : (
-                <Text className="text-gray-500">No activities logged.</Text>
+                <Text className="text-gray-500 dark:text-slate-400">No activities logged.</Text>
             )}
         </View>
     );
@@ -1519,7 +1522,7 @@ export default function DealDetails() {
 
             {isRevenueShare ? (
                 <>
-                    <Text className="text-base font-bold text-gray-900 mb-2">
+                    <Text className="text-base font-bold text-gray-900 dark:text-slate-50 mb-2">
                         Revenue Entries
                     </Text>
                     {normalizedRevenueEntries.length ? (
@@ -1532,14 +1535,14 @@ export default function DealDetails() {
                             >
                                 <Card>
                                     <View className="flex-row items-center justify-between">
-                                        <Text className="text-gray-900 font-bold text-base">
+                                        <Text className="text-gray-900 dark:text-slate-50 font-bold text-base">
                                             {entry.investorName}
                                         </Text>
-                                        <Text className="text-xs font-medium text-blue-700">
+                                        <Text className="text-xs font-medium text-blue-700 dark:text-blue-300">
                                             {entry.commissionPercentage}%
                                         </Text>
                                     </View>
-                                    <Text className="text-gray-500 mt-1">
+                                    <Text className="text-gray-500 dark:text-slate-400 mt-1">
                                         {formatDate(entry.investmentDate)}
                                     </Text>
                                     <View className="mt-3">
@@ -1564,14 +1567,14 @@ export default function DealDetails() {
                             </Pressable>
                         ))
                     ) : (
-                        <Text className="text-gray-500 mb-4">
+                        <Text className="text-gray-500 dark:text-slate-400 mb-4">
                             No revenue entries yet.
                         </Text>
                     )}
                 </>
             ) : null}
 
-            <Text className="text-base font-bold text-gray-900 mb-2">
+            <Text className="text-base font-bold text-gray-900 dark:text-slate-50 mb-2">
                 Payment History
             </Text>
             {financial?.payments?.length ? (
@@ -1579,17 +1582,17 @@ export default function DealDetails() {
                     <Card key={`${payment.paymentDate}-${index}`}>
                         <View className="flex-row items-start justify-between gap-3">
                             <View className="flex-1">
-                                <Text className="text-gray-900 font-bold">
+                                <Text className="text-gray-900 dark:text-slate-50 font-bold">
                                     {formatAmount(payment.amount)}
                                 </Text>
-                                <Text className="text-gray-500 mt-1">
+                                <Text className="text-gray-500 dark:text-slate-400 mt-1">
                                     {formatDate(payment.paymentDate)}
                                     {payment.paymentReference
                                         ? ` • ${payment.paymentReference}`
                                         : ""}
                                 </Text>
                                 {payment.notes ? (
-                                    <Text className="text-gray-700 mt-2">
+                                    <Text className="text-gray-700 dark:text-slate-200 mt-2">
                                         {payment.notes}
                                     </Text>
                                 ) : null}
@@ -1608,7 +1611,7 @@ export default function DealDetails() {
                     </Card>
                 ))
             ) : (
-                <Text className="text-gray-500">No payments added.</Text>
+                <Text className="text-gray-500 dark:text-slate-400">No payments added.</Text>
             )}
         </View>
     );
@@ -1662,31 +1665,31 @@ export default function DealDetails() {
                 />
             </Card>
 
-            <Text className="text-base font-bold text-gray-900 mb-2">
+            <Text className="text-base font-bold text-gray-900 dark:text-slate-50 mb-2">
                 Contribution Log
             </Text>
             {deal.contributionLogs?.length ? (
                 deal.contributionLogs.map((item, index) => (
                     <Card key={`${item.date}-${index}`}>
-                        <Text className="text-gray-900 font-bold">
+                        <Text className="text-gray-900 dark:text-slate-50 font-bold">
                             {item.contributionType}
                         </Text>
-                        <Text className="text-gray-500 mt-1">
+                        <Text className="text-gray-500 dark:text-slate-400 mt-1">
                             {formatDate(item.date)}
                             {item.valueRating ? ` • ${item.valueRating}` : ""}
                         </Text>
-                        <Text className="text-gray-700 mt-2">
+                        <Text className="text-gray-700 dark:text-slate-200 mt-2">
                             {item.description}
                         </Text>
                         {item.notes ? (
-                            <Text className="text-gray-500 mt-2">
+                            <Text className="text-gray-500 dark:text-slate-400 mt-2">
                                 {item.notes}
                             </Text>
                         ) : null}
                     </Card>
                 ))
             ) : (
-                <Text className="text-gray-500">
+                <Text className="text-gray-500 dark:text-slate-400">
                     No contribution logs added.
                 </Text>
             )}
@@ -1770,15 +1773,15 @@ export default function DealDetails() {
                         <Pressable
                             key={key}
                             onPress={() => Linking.openURL(document.url)}
-                            className="bg-white border border-gray-100 rounded-[22px] p-4 mb-2.5 flex-row items-center justify-between gap-3"
+                            className="bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] rounded-[22px] p-4 mb-2.5 flex-row items-center justify-between gap-3"
                         >
                             <View className="flex-1">
-                                <Text className="text-[#111827] font-kumbhBold text-[14px]">
+                                <Text className="text-[#111827] dark:text-slate-50 font-kumbhBold text-[14px]">
                                     {document.name ||
                                         document.type ||
                                         "Document"}
                                 </Text>
-                                <Text className="text-[#6B7280] font-kumbh text-[12px] mt-0.5">
+                                <Text className="text-[#6B7280] dark:text-slate-400 font-kumbh text-[12px] mt-0.5">
                                     {document.type || "supporting"} •{" "}
                                     {formatDate(document.uploadedAt)}
                                 </Text>
@@ -1789,7 +1792,7 @@ export default function DealDetails() {
                                         handleDownloadDocument(document)
                                     }
                                     disabled={saving}
-                                    className="h-9 w-9 rounded-full bg-emerald-50 items-center justify-center"
+                                    className="h-9 w-9 rounded-full bg-emerald-50 dark:bg-emerald-950/50 items-center justify-center"
                                 >
                                     <Download
                                         size={16}
@@ -1803,7 +1806,7 @@ export default function DealDetails() {
                                             : handleDeletePayment(index)
                                     }
                                     disabled={saving}
-                                    className="h-9 w-9 rounded-full bg-red-50 items-center justify-center"
+                                    className="h-9 w-9 rounded-full bg-red-50 dark:bg-red-950/50 items-center justify-center"
                                 >
                                     <Trash2
                                         size={16}
@@ -1814,7 +1817,7 @@ export default function DealDetails() {
                                     onPress={() =>
                                         Linking.openURL(document.url)
                                     }
-                                    className="h-9 w-9 rounded-full bg-[#EEF2FF] items-center justify-center"
+                                    className="h-9 w-9 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center"
                                 >
                                     <ExternalLink size={16} color="#4C5FAB" />
                                 </Pressable>
@@ -1822,7 +1825,7 @@ export default function DealDetails() {
                         </Pressable>
                 ))
             ) : (
-                <Text className="text-gray-500">No documents uploaded.</Text>
+                <Text className="text-gray-500 dark:text-slate-400">No documents uploaded.</Text>
             )}
         </View>
     );
@@ -1837,7 +1840,7 @@ export default function DealDetails() {
 
     return (
         <SafeAreaView
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
@@ -1855,14 +1858,14 @@ export default function DealDetails() {
                                     params: { dealId: deal._id },
                                 })
                             }
-                            className="w-9 h-9 rounded-full bg-white border border-gray-200 items-center justify-center"
+                            className="w-9 h-9 rounded-full bg-white dark:bg-[#151D30] border border-gray-200 dark:border-[#27344E] items-center justify-center"
                         >
                             <Edit2 size={16} color="#4C5FAB" />
                         </Pressable>
                         <Pressable
                             onPress={handleDelete}
                             disabled={deleting}
-                            className="w-9 h-9 rounded-full items-center justify-center bg-red-50 border border-red-100"
+                            className="w-9 h-9 rounded-full items-center justify-center bg-red-50 dark:bg-red-950/50 border border-red-100 dark:border-red-900/60"
                         >
                             {deleting ? (
                                 <ActivityIndicator
@@ -1881,11 +1884,11 @@ export default function DealDetails() {
                 showsVerticalScrollIndicator={false}
                 contentContainerClassName="px-4 pt-3 pb-12"
             >
-                <View className="bg-white border border-gray-100 rounded-[28px] p-5 mb-4">
-                    <Text className="text-[22px] font-kumbhBold text-[#111827] mb-1">
+                <View className="bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] rounded-[28px] p-5 mb-4">
+                    <Text className="text-[22px] font-kumbhBold text-[#111827] dark:text-slate-50 mb-1">
                         {deal.title}
                     </Text>
-                    <Text className="text-[#6B7280] font-kumbh text-[14px]">
+                    <Text className="text-[#6B7280] dark:text-slate-400 font-kumbh text-[14px]">
                         Partner: {partner?.name || deal.partnerId}
                     </Text>
                     {headerBadges}
@@ -1901,7 +1904,7 @@ export default function DealDetails() {
                         <Pressable
                             disabled={isGeneratingReport}
                             onPress={handleGenerateDealReport}
-                            className="flex-1 h-12 rounded-2xl bg-[#EEF2FF] flex-row items-center justify-center px-3"
+                            className="flex-1 h-12 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] flex-row items-center justify-center px-3"
                             style={{ opacity: isGeneratingReport ? 0.6 : 1 }}
                         >
                             {isGeneratingReport ? (
@@ -1913,7 +1916,7 @@ export default function DealDetails() {
                                 <Share2 size={16} color="#4C5FAB" />
                             )}
                             <Text
-                                className="ml-1.5 text-[#4C5FAB] font-kumbhBold text-[13px]"
+                                className="ml-1.5 text-[#4C5FAB] dark:text-[#93A8FF] font-kumbhBold text-[13px]"
                                 numberOfLines={1}
                             >
                                 {isGeneratingReport
@@ -2059,7 +2062,7 @@ export default function DealDetails() {
                                 ? paymentFile.name
                                 : "Attach receipt/invoice"
                         }
-                        icon={<FileText size={18} color="#111827" />}
+                        icon={<FileText size={18} color={colors.text} />}
                         variant="secondary"
                         onPress={() => pickFile(setPaymentFile)}
                     />
@@ -2119,11 +2122,11 @@ export default function DealDetails() {
                     keyboardType="decimal-pad"
                     placeholder="Enter amount"
                 />
-                <View className="mb-4 rounded-lg bg-gray-50 px-4 py-3">
-                    <Text className="text-xs font-medium text-gray-500">
+                <View className="mb-4 rounded-lg bg-gray-50 dark:bg-[#1D263B] px-4 py-3">
+                    <Text className="text-xs font-medium text-gray-500 dark:text-slate-400">
                         Commission Percentage
                     </Text>
-                    <Text className="mt-1 text-base font-semibold text-gray-900">
+                    <Text className="mt-1 text-base font-semibold text-gray-900 dark:text-slate-50">
                         {revenueSharePercentage}%
                     </Text>
                 </View>
@@ -2149,7 +2152,7 @@ export default function DealDetails() {
                 visible={contributionModalVisible}
                 onClose={() => setContributionModalVisible(false)}
             >
-                <Text className="text-gray-700 font-semibold mb-2">
+                <Text className="text-gray-700 dark:text-slate-200 font-semibold mb-2">
                     Contribution type
                 </Text>
                 <View className="flex-row flex-wrap gap-2 mb-4">
@@ -2178,7 +2181,7 @@ export default function DealDetails() {
                     }
                     multiline
                 />
-                <Text className="text-gray-700 font-semibold mb-2">
+                <Text className="text-gray-700 dark:text-slate-200 font-semibold mb-2">
                     Value rating
                 </Text>
                 <View className="flex-row flex-wrap gap-2 mb-4">
@@ -2225,7 +2228,7 @@ export default function DealDetails() {
                 visible={documentModalVisible}
                 onClose={() => setDocumentModalVisible(false)}
             >
-                <Text className="text-gray-700 font-semibold mb-2">
+                <Text className="text-gray-700 dark:text-slate-200 font-semibold mb-2">
                     Document type
                 </Text>
                 <View className="flex-row flex-wrap gap-2 mb-4">
@@ -2250,7 +2253,7 @@ export default function DealDetails() {
                 <View className="mb-4">
                     <ActionButton
                         label={documentFile ? documentFile.name : "Choose file"}
-                        icon={<FileText size={18} color="#111827" />}
+                        icon={<FileText size={18} color={colors.text} />}
                         variant="secondary"
                         onPress={() => pickFile(setDocumentFile)}
                     />

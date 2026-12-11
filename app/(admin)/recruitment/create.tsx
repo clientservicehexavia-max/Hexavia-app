@@ -98,7 +98,7 @@ export default function RecruitmentCreateScreen() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             <PlatformAdaptiveHeader
                 title="New Recruitment"
@@ -171,14 +171,14 @@ export default function RecruitmentCreateScreen() {
                                             className={`rounded-full border px-3.5 py-2 ${
                                                 active
                                                     ? "border-[#4C5FAB] bg-[#4C5FAB]"
-                                                    : "border-gray-200 bg-white"
+                                                    : "border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                                             }`}
                                         >
                                             <Text
                                                 className={`text-xs font-kumbhBold ${
                                                     active
                                                         ? "text-white"
-                                                        : "text-[#374151]"
+                                                        : "text-[#374151] dark:text-slate-200"
                                                 }`}
                                             >
                                                 {type}
@@ -201,10 +201,10 @@ export default function RecruitmentCreateScreen() {
                         <Field label="Closing Date">
                             <Pressable
                                 onPress={openDatePicker}
-                                className="h-14 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-white px-4"
+                                className="h-14 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4"
                             >
                                 <Text
-                                    className={`font-kumbh text-base ${closingDate ? "text-[#111827]" : "text-[#9CA3AF]"}`}
+                                    className={`font-kumbh text-base ${closingDate ? "text-[#111827] dark:text-slate-50" : "text-[#9CA3AF] dark:text-slate-400"}`}
                                 >
                                     {closingDate || "YYYY-MM-DD"}
                                 </Text>
@@ -223,14 +223,14 @@ export default function RecruitmentCreateScreen() {
                                             className={`rounded-full border px-3.5 py-2 ${
                                                 active
                                                     ? "border-[#4C5FAB] bg-[#4C5FAB]"
-                                                    : "border-gray-200 bg-white"
+                                                    : "border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                                             }`}
                                         >
                                             <Text
                                                 className={`text-xs font-kumbhBold ${
                                                     active
                                                         ? "text-white"
-                                                        : "text-[#374151]"
+                                                        : "text-[#374151] dark:text-slate-200"
                                                 }`}
                                             >
                                                 {item}

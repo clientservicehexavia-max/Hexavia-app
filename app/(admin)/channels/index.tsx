@@ -1,10 +1,12 @@
 import { api } from "@/api/axios";
 import ChannelCard from "@/components/admin/ChannelCard";
 import EditChannelModal from "@/components/admin/EditChannelModal";
+import HeaderOverflowMenu from "@/components/common/HeaderOverflowMenu";
 import PlatformAdaptiveHeader from "@/components/common/PlatformAdaptiveHeader";
 import { CustomTextInput } from "@/components/ui/CustomInput";
 import { showSuccess } from "@/components/ui/toast";
 import { PRIMARY } from "@/constants/Colors";
+import { useAppTheme } from "@/hooks/useAppTheme";
 import { deleteChannelById } from "@/redux/channels/channels.thunks";
 import type { Channel } from "@/redux/channels/channels.types";
 import { useAppDispatch } from "@/store/hooks";
@@ -61,6 +63,7 @@ function getTint(item: { color?: string; _id?: string }, index: number) {
 export default function ChannelsIndex() {
     const router = useRouter();
     const dispatch = useAppDispatch();
+    const { colors } = useAppTheme();
     const isIOS = Platform.OS === "ios";
 
     const [allChannels, setAllChannels] = useState<Channel[]>([]);
@@ -236,29 +239,37 @@ export default function ChannelsIndex() {
     return (
         <SafeAreaView
             edges={isIOS ? ["left", "right"] : ["top", "left", "right"]}
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             <PlatformAdaptiveHeader
                 title="Projects"
                 headerLeft={() => null}
-                headerRight={() => (
-                    <View className="flex-row items-center gap-2 ios:mr-3">
-                        <Pressable
-                            onPress={openDeleted}
-                            className="h-10 w-10 items-center justify-center rounded-full bg-white border border-gray-200"
-                            hitSlop={8}
-                        >
-                            <Trash2 size={18} color="#111827" />
-                        </Pressable>
-                        <Pressable
-                            onPress={openCreate}
-                            className="h-10 w-10 items-center justify-center rounded-full"
-                            hitSlop={8}
-                            style={{ backgroundColor: PRIMARY }}
-                        >
-                            <Plus size={20} color="#FFFFFF" />
-                        </Pressable>
-                    </View>
+                headerRight={({ tintColor }) => (
+                    <HeaderOverflowMenu
+                        tintColor={tintColor}
+                        wrapperClassName="ios:mr-3"
+                        items={[
+                            {
+                                key: "create",
+                                title: "New Project",
+                                sfSymbol: "plus",
+                                icon: (
+                                    <Plus
+                                        size={18}
+                                        color={colors.primaryText}
+                                    />
+                                ),
+                                onPress: openCreate,
+                            },
+                            {
+                                key: "deleted",
+                                title: "Deleted Projects",
+                                sfSymbol: "trash",
+                                icon: <Trash2 size={18} color={colors.text} />,
+                                onPress: openDeleted,
+                            },
+                        ]}
+                    />
                 )}
                 backgroundColor="#F5F7FB"
             />
@@ -285,16 +296,16 @@ export default function ChannelsIndex() {
                 ListHeaderComponent={
                     <View className="px-4 pt-2 pb-3">
                         <View
-                            className={`h-14 w-full flex-row items-center rounded-2xl border bg-white px-4 ${
+                            className={`h-14 w-full flex-row items-center rounded-2xl border bg-white dark:bg-[#151D30] px-4 ${
                                 searchFocused
-                                    ? "border-primary"
-                                    : "border-gray-200"
+                                    ? "border-primary dark:border-[#93A8FF]"
+                                    : "border-gray-200 dark:border-[#27344E]"
                             }`}
                         >
                             <View className="mr-3">
                                 <Search
                                     size={18}
-                                    color={searchFocused ? "#4C5FAB" : "#6B7280"}
+                                    color={searchFocused ? colors.primary : colors.iconMuted}
                                 />
                             </View>
                             <CustomTextInput
@@ -310,9 +321,9 @@ export default function ChannelsIndex() {
                                 <Pressable
                                     onPress={() => setQuery("")}
                                     hitSlop={8}
-                                    className="ml-2 h-7 w-7 rounded-full bg-[#F3F4F6] items-center justify-center"
+                                    className="ml-2 h-7 w-7 rounded-full bg-[#F3F4F6] dark:bg-[#1D263B] items-center justify-center"
                                 >
-                                    <X size={14} color="#6B7280" />
+                                    <X size={14} color={colors.iconMuted} />
                                 </Pressable>
                             ) : null}
                         </View>
@@ -322,13 +333,13 @@ export default function ChannelsIndex() {
                     initialLoading && !refreshing ? (
                         <View className="items-center justify-center py-16">
                             <ActivityIndicator color={PRIMARY} />
-                            <Text className="mt-2 font-kumbh text-gray-500">
+                            <Text className="mt-2 font-kumbh text-gray-500 dark:text-slate-400">
                                 Loading Projects...
                             </Text>
                         </View>
                     ) : !initialLoading ? (
                         <View className="px-5 py-16">
-                            <Text className="text-center font-kumbh text-gray-500">
+                            <Text className="text-center font-kumbh text-gray-500 dark:text-slate-400">
                                 {status === "failed" && error
                                     ? `Error: ${error}`
                                     : "No Projects found."}
@@ -369,13 +380,13 @@ export default function ChannelsIndex() {
                 >
                     <View
                         style={{
-                            backgroundColor: "#fff",
+                            backgroundColor: colors.card,
                             padding: 16,
                             borderTopLeftRadius: 16,
                             borderTopRightRadius: 16,
                         }}
                     >
-                        <Text className="mb-3 text-center font-kumbhBold text-base">
+                        <Text className="mb-3 text-center font-kumbhBold text-base text-[#111827] dark:text-slate-50">
                             Chat Actions
                         </Text>
                         <Pressable
@@ -388,11 +399,11 @@ export default function ChannelsIndex() {
                             disabled={!actionTarget}
                             className="py-3"
                         >
-                            <Text className="text-center font-kumbh text-gray-700">
+                            <Text className="text-center font-kumbh text-gray-700 dark:text-slate-200">
                                 Edit Chat
                             </Text>
                         </Pressable>
-                        <View className="h-[1px] bg-gray-200" />
+                        <View className="h-[1px] bg-gray-200 dark:bg-[#27344E]" />
                         <Pressable
                             onPress={() =>
                                 actionTarget && copyCode(actionTarget.code)
@@ -400,11 +411,11 @@ export default function ChannelsIndex() {
                             disabled={!actionTarget}
                             className="py-3"
                         >
-                            <Text className="text-center font-kumbh text-gray-700">
+                            <Text className="text-center font-kumbh text-gray-700 dark:text-slate-200">
                                 Copy Code
                             </Text>
                         </Pressable>
-                        <View className="h-[1px] bg-gray-200" />
+                        <View className="h-[1px] bg-gray-200 dark:bg-[#27344E]" />
                         <Pressable
                             onPress={() =>
                                 actionTarget &&
@@ -419,15 +430,15 @@ export default function ChannelsIndex() {
                             }
                             className="py-3"
                         >
-                            <Text className="text-center font-kumbh text-red-600">
+                            <Text className="text-center font-kumbh text-red-600 dark:text-red-300">
                                 {deletingId === actionTarget?._id
                                     ? "Deleting..."
                                     : "Delete Chat"}
                             </Text>
                         </Pressable>
-                        <View className="h-[1px] bg-gray-200" />
+                        <View className="h-[1px] bg-gray-200 dark:bg-[#27344E]" />
                         <Pressable onPress={closeActions} className="py-3">
-                            <Text className="text-center font-kumbh text-gray-700">
+                            <Text className="text-center font-kumbh text-gray-700 dark:text-slate-200">
                                 Cancel
                             </Text>
                         </Pressable>

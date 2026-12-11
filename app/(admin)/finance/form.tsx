@@ -146,7 +146,7 @@ export default function FinanceForm() {
 
     return (
         <SafeAreaView
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
@@ -176,11 +176,11 @@ export default function FinanceForm() {
                     {/* Amount + Date */}
                     <View className="flex-row gap-3 mb-4">
                         <View className="flex-1">
-                            <Text className="mb-2 text-sm text-[#374151] font-kumbhBold">
+                            <Text className="mb-2 text-sm text-[#374151] dark:text-slate-200 font-kumbhBold">
                                 Amount
                             </Text>
-                            <View className="h-14 flex-row items-center rounded-2xl border border-gray-200 bg-white px-4">
-                                <Text className="font-kumbhBold text-[15px] text-[#6B7280] mr-1.5">
+                            <View className="h-14 flex-row items-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
+                                <Text className="font-kumbhBold text-[15px] text-[#6B7280] dark:text-slate-400 mr-1.5">
                                     ₦
                                 </Text>
                                 <CustomTextInput
@@ -194,19 +194,19 @@ export default function FinanceForm() {
                         </View>
 
                         <View className="flex-1">
-                            <Text className="mb-2 text-sm text-[#374151] font-kumbhBold">
+                            <Text className="mb-2 text-sm text-[#374151] dark:text-slate-200 font-kumbhBold">
                                 Date
                             </Text>
                             <Pressable
                                 onPress={openPicker}
-                                className="h-14 rounded-2xl border border-gray-200 bg-white px-4 flex-row items-center justify-between"
+                                className="h-14 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4 flex-row items-center justify-between"
                             >
                                 <Text
                                     className={clsx(
                                         "font-kumbh text-[15px]",
                                         date
-                                            ? "text-[#111827]"
-                                            : "text-[#9CA3AF]",
+                                            ? "text-[#111827] dark:text-slate-50"
+                                            : "text-[#9CA3AF] dark:text-slate-400",
                                     )}
                                 >
                                     {date || "DD/MM/YYYY"}
@@ -218,10 +218,10 @@ export default function FinanceForm() {
 
                     {/* Description */}
                     <View className="mb-6">
-                        <Text className="mb-2 text-sm text-[#374151] font-kumbhBold">
+                        <Text className="mb-2 text-sm text-[#374151] dark:text-slate-200 font-kumbhBold">
                             Description
                         </Text>
-                        <View className="rounded-2xl border border-gray-200 bg-white px-4 py-3.5">
+                        <View className="rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4 py-3.5">
                             <CustomTextInput
                                 value={desc}
                                 onChangeText={setDesc}
@@ -239,7 +239,7 @@ export default function FinanceForm() {
                         className={clsx(
                             "h-14 rounded-2xl items-center justify-center active:opacity-90",
                             creating || updating
-                                ? "bg-gray-300"
+                                ? "bg-gray-300 dark:bg-[#334155]"
                                 : "bg-[#4C5FAB]",
                         )}
                     >

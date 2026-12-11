@@ -227,7 +227,7 @@ export default function StaffSanctions() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             {/* Header */}
             <PlatformAdaptiveHeader
@@ -258,12 +258,12 @@ export default function StaffSanctions() {
                         className={`px-4 py-2 rounded-full border ${
                             filter === tab
                                 ? "bg-primary border-primary"
-                                : "bg-white border-gray-200"
+                                : "bg-white dark:bg-[#151D30] border-gray-200 dark:border-[#27344E]"
                         }`}
                     >
                         <Text
                             className={`text-sm font-kumbhBold ${
-                                filter === tab ? "text-white" : "text-[#374151]"
+                                filter === tab ? "text-white" : "text-[#374151] dark:text-slate-200"
                             }`}
                         >
                             {tab}
@@ -276,7 +276,7 @@ export default function StaffSanctions() {
             {loading && userSanctions.length === 0 ? (
                 <View className="flex-1 items-center justify-center">
                     <ActivityIndicator color={PRIMARY} />
-                    <Text className="mt-2 text-[#6B7280] font-kumbh">
+                    <Text className="mt-2 text-[#6B7280] dark:text-slate-400 font-kumbh">
                         Loading sanctions…
                     </Text>
                 </View>
@@ -301,11 +301,11 @@ export default function StaffSanctions() {
                                 <View className="flex-row items-center gap-2">
                                     <Pressable
                                         onPress={() => openEdit(item)}
-                                        className="px-3 py-1.5 rounded-full bg-[#EEF2FF]"
+                                        className="px-3 py-1.5 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949]"
                                     >
                                         <View className="flex-row items-center gap-1">
                                             <Pencil size={13} color="#4C5FAB" />
-                                            <Text className="text-primary font-kumbhBold text-xs">
+                                            <Text className="text-primary dark:text-[#93A8FF] font-kumbhBold text-xs">
                                                 Edit
                                             </Text>
                                         </View>
@@ -316,12 +316,12 @@ export default function StaffSanctions() {
                                         className={`px-3 py-1.5 rounded-full ${
                                             deletingId === item.id
                                                 ? "bg-red-100/60"
-                                                : "bg-red-50"
+                                                : "bg-red-50 dark:bg-red-950/50"
                                         }`}
                                     >
                                         <View className="flex-row items-center gap-1">
                                             <Trash2 size={13} color="#B91C1C" />
-                                            <Text className="text-red-700 font-kumbhBold text-xs">
+                                            <Text className="text-red-700 dark:text-red-300 font-kumbhBold text-xs">
                                                 {deletingId === item.id
                                                     ? "Deleting…"
                                                     : "Delete"}
@@ -347,8 +347,8 @@ export default function StaffSanctions() {
                         </Card>
                     )}
                     ListEmptyComponent={
-                        <View className="mt-2 rounded-[24px] bg-white border border-gray-100 px-5 py-12">
-                            <Text className="text-center text-[#6B7280] font-kumbh">
+                        <View className="mt-2 rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-5 py-12">
+                            <Text className="text-center text-[#6B7280] dark:text-slate-400 font-kumbh">
                                 {error
                                     ? `Error: ${error}`
                                     : "No sanctions found for this staff."}
@@ -381,19 +381,19 @@ export default function StaffSanctions() {
                                 justifyContent: "flex-end",
                             }}
                         >
-                            <View className="w-full rounded-t-[28px] bg-white px-5 pt-4 pb-8">
+                            <View className="w-full rounded-t-[28px] bg-white dark:bg-[#151D30] px-5 pt-4 pb-8">
                                 <View className="items-center mb-4">
-                                    <View className="w-10 h-1 rounded-full bg-gray-200" />
+                                    <View className="w-10 h-1 rounded-full bg-gray-200 dark:bg-[#27344E]" />
                                 </View>
 
-                                <Text className="text-[#111827] font-kumbhBold text-[19px] mb-4">
+                                <Text className="text-[#111827] dark:text-slate-50 font-kumbhBold text-[19px] mb-4">
                                     Create Sanction
                                 </Text>
 
-                                <Text className="text-[#374151] font-kumbhBold text-sm mb-2">
+                                <Text className="text-[#374151] dark:text-slate-200 font-kumbhBold text-sm mb-2">
                                     Reason
                                 </Text>
-                                <View className="rounded-2xl border border-gray-200 bg-[#F9FAFB] px-4 py-3 mb-6">
+                                <View className="rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-4 py-3 mb-6">
                                     <CustomTextInput
                                         placeholder="Enter reason"
                                         value={createReason}
@@ -417,9 +417,9 @@ export default function StaffSanctions() {
                                         onPress={() => {
                                             setCreateOpen(false);
                                         }}
-                                        className="flex-1 h-12 rounded-2xl border border-gray-200 bg-white items-center justify-center"
+                                        className="flex-1 h-12 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] items-center justify-center"
                                     >
-                                        <Text className="text-[#374151] font-kumbhBold">
+                                        <Text className="text-[#374151] dark:text-slate-200 font-kumbhBold">
                                             Cancel
                                         </Text>
                                     </Pressable>
@@ -465,19 +465,19 @@ export default function StaffSanctions() {
                                 justifyContent: "flex-end",
                             }}
                         >
-                            <View className="w-full rounded-t-[28px] bg-white px-5 pt-4 pb-8">
+                            <View className="w-full rounded-t-[28px] bg-white dark:bg-[#151D30] px-5 pt-4 pb-8">
                                 <View className="items-center mb-4">
-                                    <View className="w-10 h-1 rounded-full bg-gray-200" />
+                                    <View className="w-10 h-1 rounded-full bg-gray-200 dark:bg-[#27344E]" />
                                 </View>
 
-                                <Text className="text-[#111827] font-kumbhBold text-[19px] mb-4">
+                                <Text className="text-[#111827] dark:text-slate-50 font-kumbhBold text-[19px] mb-4">
                                     Update Sanction
                                 </Text>
 
-                                <Text className="text-[#374151] font-kumbhBold text-sm mb-2">
+                                <Text className="text-[#374151] dark:text-slate-200 font-kumbhBold text-sm mb-2">
                                     Reason
                                 </Text>
-                                <View className="rounded-2xl border border-gray-200 bg-[#F9FAFB] px-4 py-3 mb-4">
+                                <View className="rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-4 py-3 mb-4">
                                     <CustomTextInput
                                         placeholder="Enter reason"
                                         value={editReason}
@@ -488,8 +488,8 @@ export default function StaffSanctions() {
                                     />
                                 </View>
 
-                                <View className="flex-row items-center justify-between rounded-2xl border border-gray-200 bg-[#F9FAFB] px-4 py-3 mb-6">
-                                    <Text className="text-[#374151] font-kumbhBold">
+                                <View className="flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-4 py-3 mb-6">
+                                    <Text className="text-[#374151] dark:text-slate-200 font-kumbhBold">
                                         Active Sanction
                                     </Text>
                                     <Switch
@@ -505,9 +505,9 @@ export default function StaffSanctions() {
                                 <View className="flex-row gap-3">
                                     <Pressable
                                         onPress={closeEdit}
-                                        className="flex-1 h-12 rounded-2xl border border-gray-200 bg-white items-center justify-center"
+                                        className="flex-1 h-12 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] items-center justify-center"
                                     >
-                                        <Text className="text-[#374151] font-kumbhBold">
+                                        <Text className="text-[#374151] dark:text-slate-200 font-kumbhBold">
                                             Cancel
                                         </Text>
                                     </Pressable>
@@ -538,13 +538,13 @@ export default function StaffSanctions() {
 
 function Card({ children }: { children: React.ReactNode }) {
     return (
-        <View className="rounded-[24px] bg-white border border-gray-100 p-4">
+        <View className="rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-4">
             {children}
         </View>
     );
 }
 function Divider() {
-    return <View className="h-px bg-gray-100 my-3" />;
+    return <View className="h-px bg-gray-100 dark:bg-[#1D263B] my-3" />;
 }
 function Row({
     children,
@@ -563,7 +563,7 @@ function Row({
     );
 }
 function Label({ children }: { children: React.ReactNode }) {
-    return <Text className="text-gray-600 font-kumbh">{children}</Text>;
+    return <Text className="text-gray-600 dark:text-slate-300 font-kumbh">{children}</Text>;
 }
 function Value({
     children,
@@ -575,7 +575,7 @@ function Value({
     return (
         <Text
             numberOfLines={numberOfLines}
-            className="text-gray-900 font-kumbhBold ml-auto max-w-[60%] text-right"
+            className="text-gray-900 dark:text-slate-50 font-kumbhBold ml-auto max-w-[60%] text-right"
         >
             {children}
         </Text>
@@ -584,11 +584,11 @@ function Value({
 
 function ShieldBadge({ status }: { status: RowStatus }) {
     const map = {
-        Active: { bg: "bg-red-50", dot: "bg-red-500", text: "text-red-700" },
+        Active: { bg: "bg-red-50 dark:bg-red-950/50", dot: "bg-red-500", text: "text-red-700 dark:text-red-300" },
         Resolved: {
-            bg: "bg-green-50",
+            bg: "bg-green-50 dark:bg-emerald-950/50",
             dot: "bg-green-600",
-            text: "text-green-700",
+            text: "text-green-700 dark:text-emerald-300",
         },
     } as const;
     const s = map[status];

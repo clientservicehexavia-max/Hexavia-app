@@ -42,6 +42,7 @@ import {
 import { fetchPartners } from "@/redux/partner/partner.thunks";
 import type { Partner } from "@/redux/partner/partner.types";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 const PAGE_LIMIT = 20;
 
@@ -59,7 +60,7 @@ function PartnerMeta({ icon, text }: { icon: React.ReactNode; text: string }) {
         <View className="flex-row items-center mr-3 mb-1">
             {icon}
             <Text
-                className="ml-1 text-xs font-kumbh text-gray-500"
+                className="ml-1 text-xs font-kumbh text-gray-500 dark:text-slate-400"
                 numberOfLines={1}
             >
                 {text}
@@ -69,6 +70,7 @@ function PartnerMeta({ icon, text }: { icon: React.ReactNode; text: string }) {
 }
 
 export default function PartnersListScreen() {
+    const { colors } = useAppTheme();
     const router = useRouter();
     const dispatch = useAppDispatch();
     const isIOS = Platform.OS === "ios";
@@ -161,22 +163,22 @@ export default function PartnersListScreen() {
                     params: { id: item._id },
                 })
             }
-            className="bg-white p-4 mb-3 rounded-[24px] border border-gray-100 active:opacity-85"
+            className="bg-white dark:bg-[#151D30] p-4 mb-3 rounded-[24px] border border-gray-100 dark:border-[#243049] active:opacity-85"
         >
             <View className="flex-row items-start justify-between">
                 <View className="flex-row items-center flex-1 pr-3">
-                    <View className="h-11 w-11 rounded-2xl bg-[#EEF2FF] items-center justify-center mr-3">
+                    <View className="h-11 w-11 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mr-3">
                         <Landmark size={18} color="#4C5FAB" />
                     </View>
                     <View className="flex-1">
                         <Text
-                            className="text-[16px] font-kumbhBold text-[#111827]"
+                            className="text-[16px] font-kumbhBold text-[#111827] dark:text-slate-50"
                             numberOfLines={1}
                         >
                             {item.company || item.name || "No company added"}
                         </Text>
                         <Text
-                            className="mt-0.5 text-[13px] font-kumbh text-[#6B7280]"
+                            className="mt-0.5 text-[13px] font-kumbh text-[#6B7280] dark:text-slate-400"
                             numberOfLines={1}
                         >
                             {item.name}
@@ -187,15 +189,15 @@ export default function PartnersListScreen() {
                 <View
                     className={`px-2.5 py-1 rounded-full ${
                         item.status === "active"
-                            ? "bg-emerald-50"
-                            : "bg-slate-100"
+                            ? "bg-emerald-50 dark:bg-emerald-950/50"
+                            : "bg-slate-100 dark:bg-[#1D263B]"
                     }`}
                 >
                     <Text
                         className={`text-[11px] font-kumbhBold capitalize ${
                             item.status === "active"
-                                ? "text-emerald-700"
-                                : "text-slate-700"
+                                ? "text-emerald-700 dark:text-emerald-300"
+                                : "text-slate-700 dark:text-slate-200"
                         }`}
                     >
                         {item.status}
@@ -207,13 +209,13 @@ export default function PartnersListScreen() {
             item.industry ||
             item.contactEmail ||
             item.contactPhone ? (
-                <View className="mt-3 rounded-2xl bg-[#F5F7FB] px-3.5 py-2.5 flex-row flex-wrap">
+                <View className="mt-3 rounded-2xl bg-[#F5F7FB] dark:bg-[#1D263B] px-3.5 py-2.5 flex-row flex-wrap">
                     {item.partnerType ? (
                         <PartnerMeta
                             icon={
                                 <BriefcaseBusiness
                                     size={13}
-                                    color="#6B7280"
+                                    color={colors.iconMuted}
                                 />
                             }
                             text={item.partnerType}
@@ -221,35 +223,35 @@ export default function PartnersListScreen() {
                     ) : null}
                     {item.industry ? (
                         <PartnerMeta
-                            icon={<Building2 size={13} color="#6B7280" />}
+                            icon={<Building2 size={13} color={colors.iconMuted} />}
                             text={item.industry}
                         />
                     ) : null}
                     {item.contactEmail ? (
                         <PartnerMeta
-                            icon={<Mail size={13} color="#6B7280" />}
+                            icon={<Mail size={13} color={colors.iconMuted} />}
                             text={item.contactEmail}
                         />
                     ) : null}
                     {item.contactPhone ? (
                         <PartnerMeta
-                            icon={<Phone size={13} color="#6B7280" />}
+                            icon={<Phone size={13} color={colors.iconMuted} />}
                             text={item.contactPhone}
                         />
                     ) : null}
                 </View>
             ) : null}
 
-            <View className="mt-3 pt-2.5 border-t border-gray-100 flex-row items-center justify-between">
-                <View className="px-2.5 py-1 rounded-full bg-[#EEF2FF]">
-                    <Text className="text-[11px] font-kumbhBold text-[#4C5FAB]">
+            <View className="mt-3 pt-2.5 border-t border-gray-100 dark:border-[#243049] flex-row items-center justify-between">
+                <View className="px-2.5 py-1 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949]">
+                    <Text className="text-[11px] font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF]">
                         {item.dealCount ?? 0}{" "}
                         {(item.dealCount ?? 0) === 1 ? "deal" : "deals"}
                     </Text>
                 </View>
 
                 <View className="flex-row items-center">
-                    <Text className="text-[12px] font-kumbhBold text-[#4C5FAB] mr-1">
+                    <Text className="text-[12px] font-kumbhBold text-[#4C5FAB] dark:text-[#93A8FF] mr-1">
                         View partner
                     </Text>
                     <ChevronRight size={14} color="#4C5FAB" />
@@ -260,7 +262,7 @@ export default function PartnersListScreen() {
 
     return (
         <SafeAreaView
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
@@ -278,10 +280,10 @@ export default function PartnersListScreen() {
                                         params: { filter: "partners" },
                                     })
                                 }
-                                className="h-10 w-10 items-center justify-center rounded-full bg-white border border-gray-200"
+                                className="h-10 w-10 items-center justify-center rounded-full bg-white dark:bg-[#151D30] border border-gray-200 dark:border-[#27344E]"
                                 hitSlop={8}
                             >
-                                <Gift size={18} color={tintColor ?? "#111827"} />
+                                <Gift size={18} color={tintColor ?? colors.text} />
                                 {birthdayCount > 0 ? (
                                     <View className="absolute -right-0.5 -top-0.5 min-w-4 h-4 rounded-full bg-amber-500 px-1 items-center justify-center">
                                         <Text className="text-[9px] leading-3 font-kumbhBold text-white">
@@ -308,8 +310,8 @@ export default function PartnersListScreen() {
                 />
 
                 <View className="px-4 pt-2 pb-3">
-                    <View className="h-14 w-full flex-row items-center rounded-2xl border border-gray-200 bg-white px-4">
-                        <Search size={18} color="#6B7280" />
+                    <View className="h-14 w-full flex-row items-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
+                        <Search size={18} color={colors.iconMuted} />
                         <CustomTextInput
                             placeholder="Search partners..."
                             value={query}
@@ -321,14 +323,14 @@ export default function PartnersListScreen() {
                             <Pressable
                                 onPress={() => setQuery("")}
                                 hitSlop={8}
-                                className="ml-2 h-7 w-7 rounded-full bg-[#F3F4F6] items-center justify-center"
+                                className="ml-2 h-7 w-7 rounded-full bg-[#F3F4F6] dark:bg-[#1D263B] items-center justify-center"
                             >
-                                <X size={14} color="#6B7280" />
+                                <X size={14} color={colors.iconMuted} />
                             </Pressable>
                         ) : null}
                     </View>
 
-                    <View className="mt-3 h-11 flex-row rounded-2xl border border-gray-200 bg-white p-1">
+                    <View className="mt-3 h-11 flex-row rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] p-1">
                         {["all", "active", "inactive"].map((s) => {
                             const active =
                                 (s === "all" && !status) ||
@@ -347,7 +349,7 @@ export default function PartnersListScreen() {
                                         className={`text-xs font-kumbhBold ${
                                             active
                                                 ? "text-white"
-                                                : "text-[#6B7280]"
+                                                : "text-[#6B7280] dark:text-slate-400"
                                         }`}
                                     >
                                         {s.charAt(0).toUpperCase() + s.slice(1)}
@@ -360,8 +362,8 @@ export default function PartnersListScreen() {
 
                 {/* Error Display */}
                 {error && (
-                    <View className="mx-4 bg-red-50 border border-red-100 rounded-2xl px-4 py-3 mb-3">
-                        <Text className="text-red-700 text-xs font-kumbh">
+                    <View className="mx-4 bg-red-50 dark:bg-red-950/50 border border-red-100 dark:border-red-900/60 rounded-2xl px-4 py-3 mb-3">
+                        <Text className="text-red-700 dark:text-red-300 text-xs font-kumbh">
                             {error}
                         </Text>
                     </View>
@@ -401,14 +403,14 @@ export default function PartnersListScreen() {
                             ) : null
                         }
                         ListEmptyComponent={
-                            <View className="mt-2 rounded-[24px] bg-white border border-gray-100 px-5 py-12 items-center">
-                                <View className="h-12 w-12 rounded-2xl bg-[#EEF2FF] items-center justify-center mb-3">
+                            <View className="mt-2 rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-5 py-12 items-center">
+                                <View className="h-12 w-12 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mb-3">
                                     <Users size={22} color="#4C5FAB" />
                                 </View>
-                                <Text className="text-[#111827] font-kumbhBold text-base">
+                                <Text className="text-[#111827] dark:text-slate-50 font-kumbhBold text-base">
                                     No partners found
                                 </Text>
-                                <Text className="mt-1 text-center text-[#6B7280] font-kumbh text-sm">
+                                <Text className="mt-1 text-center text-[#6B7280] dark:text-slate-400 font-kumbh text-sm">
                                     Try adjusting your search or status filter.
                                 </Text>
                             </View>

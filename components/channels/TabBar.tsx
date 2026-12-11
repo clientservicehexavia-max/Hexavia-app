@@ -14,7 +14,7 @@ type Props = {
 
 export default function TabBar({ tabs, activeTab, onChange }: Props) {
     return (
-        <View className="mx-4 mt-2 rounded-2xl bg-white border border-gray-200 p-1 flex-row">
+        <View className="mx-4 mt-2 rounded-2xl bg-white dark:bg-[#151D30] border border-gray-200 dark:border-[#27344E] p-1 flex-row">
             {tabs.map((tab) => {
                 const active = tab.id === activeTab;
                 return (
@@ -27,7 +27,7 @@ export default function TabBar({ tabs, activeTab, onChange }: Props) {
                     >
                         <Text
                             className={`font-kumbhBold text-sm ${
-                                active ? "text-white" : "text-[#6B7280]"
+                                active ? "text-white" : "text-[#6B7280] dark:text-slate-400"
                             }`}
                         >
                             {tab.label}

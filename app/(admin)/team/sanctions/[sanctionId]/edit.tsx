@@ -24,10 +24,12 @@ import { selectSanctionById } from "@/redux/sanctions/sanctions.slice";
 import { fetchSanctions, updateSanction } from "@/redux/sanctions/sanctions.thunks";
 import { getToken } from "@/storage/auth";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 type ApiType = "warning" ;
 
 export default function EditSanction() {
+  const { colors } = useAppTheme();
   const router = useRouter();
   const { sanctionId } = useLocalSearchParams<{ sanctionId: string }>();
   const dispatch = useAppDispatch();
@@ -93,15 +95,15 @@ export default function EditSanction() {
   // console.log(getToken())
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F5F7FB]">
+    <SafeAreaView className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]">
       <View className="px-5 pt-4 pb-3 flex-row items-center justify-between">
         <Pressable
           onPress={() => router.back()}
-          className="h-10 w-10 rounded-full bg-white border border-gray-100 items-center justify-center"
+          className="h-10 w-10 rounded-full bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] items-center justify-center"
         >
-          <ArrowLeft size={20} color="#111827" />
+          <ArrowLeft size={20} color={colors.text} />
         </Pressable>
-        <Text className="text-2xl font-kumbhBold text-[#111827]">
+        <Text className="text-2xl font-kumbhBold text-[#111827] dark:text-slate-50">
           Edit Sanction
         </Text>
         <View className="w-10" />
@@ -110,7 +112,7 @@ export default function EditSanction() {
       {loadingBootstrap ? (
         <View className="flex-1 items-center justify-center">
           <ActivityIndicator color="#4C5FAB" />
-          <Text className="mt-2 text-[#6B7280] font-kumbh">
+          <Text className="mt-2 text-[#6B7280] dark:text-slate-400 font-kumbh">
             Loading sanction…
           </Text>
         </View>
@@ -127,8 +129,8 @@ export default function EditSanction() {
           >
             {/* Read-only recipient */}
             <Field label="Recipient">
-              <View className="h-14 rounded-2xl border border-gray-200 bg-white px-4 justify-center">
-                <Text className="text-[15px] text-[#111827] font-kumbhBold">
+              <View className="h-14 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4 justify-center">
+                <Text className="text-[15px] text-[#111827] dark:text-slate-50 font-kumbhBold">
                   {sanction?.user?.username ||
                     sanction?.user?.fullname ||
                     sanction?.user?.email ||
@@ -138,7 +140,7 @@ export default function EditSanction() {
             </Field>
 
             <Field label="Reason">
-              <View className="rounded-2xl border border-gray-200 bg-white px-4 py-3">
+              <View className="rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4 py-3">
                 <CustomTextInput
                   placeholder="Enter reason"
                   value={reason}
@@ -177,8 +179,8 @@ export default function EditSanction() {
             </Field>
 
             <Field label="Active">
-              <View className="h-14 flex-row items-center justify-between bg-white border border-gray-200 rounded-2xl px-4">
-                <Text className="font-kumbhBold text-[#111827]">
+              <View className="h-14 flex-row items-center justify-between bg-white dark:bg-[#151D30] border border-gray-200 dark:border-[#27344E] rounded-2xl px-4">
+                <Text className="font-kumbhBold text-[#111827] dark:text-slate-50">
                   Is Active
                 </Text>
                 <Switch

@@ -45,18 +45,18 @@ export default function LinkList({
     const hasDescription = Boolean(item.description?.trim());
 
     return (
-      <View className="my-2 rounded-[24px] border border-gray-100 bg-white px-4 py-4">
+      <View className="my-2 rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] px-4 py-4">
         <Pressable onPress={() => onOpenLink(item)}>
-          <Text className="font-kumbhBold text-base text-[#111827]">{title}</Text>
+          <Text className="font-kumbhBold text-base text-[#111827] dark:text-slate-50">{title}</Text>
           <Text
             numberOfLines={1}
-            className="text-sm font-kumbh text-primary mt-0.5"
+            className="text-sm font-kumbh text-primary dark:text-[#93A8FF] mt-0.5"
             ellipsizeMode="tail"
           >
             {item.url}
           </Text>
           {hasDescription ? (
-            <Text className="text-xs font-kumbh text-[#6B7280] mt-2 leading-4" numberOfLines={2}>
+            <Text className="text-xs font-kumbh text-[#6B7280] dark:text-slate-400 mt-2 leading-4" numberOfLines={2}>
               {item.description}
             </Text>
           ) : null}
@@ -65,20 +65,20 @@ export default function LinkList({
           {onCopyLink ? (
             <Pressable
               onPress={() => onCopyLink(item)}
-              className="h-8 w-8 rounded-full bg-[#EEF2FF] items-center justify-center"
+              className="h-8 w-8 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center"
             >
               <Copy size={15} color="#4C5FAB" />
             </Pressable>
           ) : null}
           <Pressable
             onPress={() => onEditLink(item)}
-            className="h-8 w-8 rounded-full bg-[#EEF2FF] items-center justify-center"
+            className="h-8 w-8 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center"
           >
             <Edit3 size={15} color="#4C5FAB" />
           </Pressable>
           <Pressable
             onPress={() => onDeleteLink(item)}
-            className="h-8 w-8 rounded-full bg-red-50 items-center justify-center"
+            className="h-8 w-8 rounded-full bg-red-50 dark:bg-red-950/50 items-center justify-center"
           >
             <X size={15} color="#DC2626" />
           </Pressable>
@@ -106,14 +106,14 @@ export default function LinkList({
         ) : undefined
       }
       ListEmptyComponent={() => (
-        <View className="mt-4 rounded-[28px] bg-white border border-gray-100 px-6 py-12 items-center">
-          <View className="h-14 w-14 rounded-2xl bg-[#EEF2FF] items-center justify-center mb-4">
+        <View className="mt-4 rounded-[28px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-6 py-12 items-center">
+          <View className="h-14 w-14 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mb-4">
             <Link2 size={24} color="#4C5FAB" />
           </View>
-          <Text className="font-kumbhBold text-[#111827] text-lg">
+          <Text className="font-kumbhBold text-[#111827] dark:text-slate-50 text-lg">
             No links yet
           </Text>
-          <Text className="text-[13px] font-kumbh text-[#6B7280] mt-1.5 text-center">
+          <Text className="text-[13px] font-kumbh text-[#6B7280] dark:text-slate-400 mt-1.5 text-center">
             Add a link to get started.
           </Text>
         </View>

@@ -1,3 +1,4 @@
+import { useAppTheme } from "@/hooks/useAppTheme";
 import React, { type ComponentRef, forwardRef } from "react";
 import {
   Platform,
@@ -8,27 +9,18 @@ import {
 
 export interface CustomTextInputProps extends TextInputProps {}
 
-/**
- * CustomTextInput (AlignedTextInput)
- *
- * Universal, cross-platform aligned TextInput component for Custom.
- * Automatically resolves iOS and Android font baseline and placeholder alignment quirks:
- * - Resets asymmetrical platform vertical padding (paddingTop: 0, paddingBottom: 0).
- * - Enforces Android vertical centering (textAlignVertical: 'center', includeFontPadding: false).
- * - Avoids line-height conflicts on single-line inputs that cause text descenders ('g', 'j', 'p', 'q', 'y')
- *   to clip on iOS or placeholders to be pushed off-center.
- * - Defaults to Custom brand typography and primary text color.
- * - Supports forwardRef for seamless focus/blur management.
- */
 export const CustomTextInput = forwardRef<
   ComponentRef<typeof TextInput>,
   CustomTextInputProps
->(({ style, placeholderTextColor = "#9CA3AF", ...rest }, ref) => {
+>(({ style, placeholderTextColor, keyboardAppearance, ...rest }, ref) => {
+  const { isDark, colors } = useAppTheme();
+
   return (
     <TextInput
       ref={ref}
-      style={[styles.input, style]}
-      placeholderTextColor={placeholderTextColor}
+      style={[styles.input, { color: colors.text }, style]}
+      placeholderTextColor={placeholderTextColor ?? colors.placeholder}
+      keyboardAppearance={keyboardAppearance ?? (isDark ? "dark" : "light")}
       {...rest}
     />
   );

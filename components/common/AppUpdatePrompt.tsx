@@ -251,17 +251,27 @@ export default function AppUpdatePrompt() {
       console.log("[AppUpdatePrompt] Detected pending update on device");
       promptForRestart();
     } else if (isUpdateAvailable) {
-      console.log("[AppUpdatePrompt] Detected update available from native state");
+      console.log(
+        "[AppUpdatePrompt] Detected update available from native state",
+      );
       promptForDownload();
     }
-  }, [isUpdateAvailable, isUpdatePending, downloading, promptForRestart, promptForDownload]);
+  }, [
+    isUpdateAvailable,
+    isUpdatePending,
+    downloading,
+    promptForRestart,
+    promptForDownload,
+  ]);
 
   // Manual check function (runs on mount and when app returns to foreground)
   const checkManually = useCallback(async () => {
     try {
       if (Platform.OS === "web" || !Updates.checkForUpdateAsync) return;
       if (!Updates.isEnabled && !__DEV__) {
-        console.log("[AppUpdatePrompt] Updates not enabled in current environment");
+        console.log(
+          "[AppUpdatePrompt] Updates not enabled in current environment",
+        );
         return;
       }
 
@@ -286,7 +296,9 @@ export default function AppUpdatePrompt() {
     // Re-check whenever user returns to the app from background
     const sub = AppState.addEventListener("change", (nextState) => {
       if (nextState === "active") {
-        console.log("[AppUpdatePrompt] App foregrounded, re-checking for updates...");
+        console.log(
+          "[AppUpdatePrompt] App foregrounded, re-checking for updates...",
+        );
         checkManually();
       }
     });
@@ -322,7 +334,7 @@ export default function AppUpdatePrompt() {
           }}
         />
 
-        <View className="w-full max-w-sm rounded-[32px] bg-white p-7 items-center shadow-2xl border border-gray-100">
+        <View className="w-full max-w-sm rounded-[32px] bg-white dark:bg-[#151D30] p-7 items-center shadow-2xl border border-gray-100 dark:border-[#243049]">
           {/* Animated Icon Container */}
           <View className="relative items-center justify-center mb-5">
             {/* Outer Pulsing Glow */}
@@ -342,7 +354,9 @@ export default function AppUpdatePrompt() {
             {/* Middle Circle */}
             <View
               className={`w-20 h-20 rounded-full items-center justify-center ${
-                isComplete ? "bg-emerald-50" : "bg-[#4C5FAB]/10"
+                isComplete
+                  ? "bg-emerald-50 dark:bg-emerald-950/50"
+                  : "bg-[#4C5FAB]/10 dark:bg-[#1E2949]"
               }`}
             >
               {/* Core Badge */}
@@ -361,21 +375,17 @@ export default function AppUpdatePrompt() {
                 {isComplete ? (
                   <Check size={28} color="#FFFFFF" strokeWidth={2.8} />
                 ) : (
-                  <CloudDownload
-                    size={26}
-                    color="#FFFFFF"
-                    strokeWidth={2.2}
-                  />
+                  <CloudDownload size={26} color="#FFFFFF" strokeWidth={2.2} />
                 )}
               </Animated.View>
             </View>
           </View>
 
           {/* Title & Subtitle */}
-          <Text className="text-xl font-kumbhBold text-gray-900 text-center">
+          <Text className="text-xl font-kumbhBold text-gray-900 dark:text-slate-50 text-center">
             {isComplete ? "Update Ready!" : "Downloading Update"}
           </Text>
-          <Text className="text-xs font-kumbh text-gray-500 text-center mt-1.5 px-2">
+          <Text className="text-xs font-kumbh text-gray-500 dark:text-slate-400 text-center mt-1.5 px-2">
             {isComplete
               ? "Applying the latest changes and restarting..."
               : "Fetching the latest features and performance improvements..."}
@@ -383,7 +393,7 @@ export default function AppUpdatePrompt() {
 
           {/* Progress Track & Fill */}
           <View className="w-full mt-6">
-            <View className="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden p-0.5">
+            <View className="w-full h-2.5 bg-gray-100 dark:bg-[#1D263B] rounded-full overflow-hidden p-0.5">
               <Animated.View
                 style={{
                   width: progressAnim.interpolate({
@@ -399,12 +409,14 @@ export default function AppUpdatePrompt() {
 
             {/* Percent & Status row */}
             <View className="flex-row items-center justify-between mt-2.5 px-0.5">
-              <Text className="text-[11px] font-kumbh text-gray-400">
+              <Text className="text-[11px] font-kumbh text-gray-400 dark:text-slate-400">
                 {isComplete ? "Restarting..." : "Please keep app open"}
               </Text>
               <Text
                 className={`text-xs font-kumbhBold ${
-                  isComplete ? "text-emerald-600" : "text-[#4C5FAB]"
+                  isComplete
+                    ? "text-emerald-600 dark:text-emerald-400"
+                    : "text-[#4C5FAB] dark:text-[#93A8FF]"
                 }`}
               >
                 {percent}%

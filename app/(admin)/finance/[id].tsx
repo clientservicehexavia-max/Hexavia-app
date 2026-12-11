@@ -115,7 +115,7 @@ export default function FinanceDetail() {
 
     return (
         <SafeAreaView
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
@@ -134,7 +134,7 @@ export default function FinanceDetail() {
                                 })
                             }
                             hitSlop={8}
-                            className="w-9 h-9 rounded-full bg-white border border-gray-200 items-center justify-center"
+                            className="w-9 h-9 rounded-full bg-white dark:bg-[#151D30] border border-gray-200 dark:border-[#27344E] items-center justify-center"
                             accessibilityLabel="Edit expense"
                         >
                             <Edit2 size={16} color="#4C5FAB" />
@@ -143,7 +143,7 @@ export default function FinanceDetail() {
                             onPress={handleDelete}
                             disabled={isDeleting || deletingId === id}
                             hitSlop={8}
-                            className="w-9 h-9 rounded-full items-center justify-center bg-red-50 border border-red-100"
+                            className="w-9 h-9 rounded-full items-center justify-center bg-red-50 dark:bg-red-950/50 border border-red-100 dark:border-red-900/60"
                             accessibilityLabel="Delete expense"
                         >
                             <Trash2 size={16} color="#DC2626" />
@@ -155,17 +155,17 @@ export default function FinanceDetail() {
             {loading && !row ? (
                 <View className="flex-1 items-center justify-center">
                     <ActivityIndicator color="#4C5FAB" />
-                    <Text className="mt-2.5 text-[#6B7280] font-kumbh">
+                    <Text className="mt-2.5 text-[#6B7280] dark:text-slate-400 font-kumbh">
                         Loading expense…
                     </Text>
                 </View>
             ) : !row ? (
                 <View className="flex-1 items-center justify-center px-6">
-                    <View className="w-full rounded-[28px] bg-white border border-gray-100 px-6 py-12 items-center">
-                        <Text className="text-center text-[#111827] font-kumbhBold text-base">
+                    <View className="w-full rounded-[28px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-6 py-12 items-center">
+                        <Text className="text-center text-[#111827] dark:text-slate-50 font-kumbhBold text-base">
                             Record not found
                         </Text>
-                        <Text className="mt-1 text-center text-[#6B7280] font-kumbh text-sm">
+                        <Text className="mt-1 text-center text-[#6B7280] dark:text-slate-400 font-kumbh text-sm">
                             This expense record may have been removed.
                         </Text>
                     </View>
@@ -177,22 +177,22 @@ export default function FinanceDetail() {
                     showsVerticalScrollIndicator={false}
                 >
                     {/* Top card */}
-                    <View className="rounded-[28px] bg-white border border-gray-100 px-5 py-7 items-center mb-4">
-                        <View className="h-12 w-12 rounded-2xl bg-rose-50 items-center justify-center mb-3">
+                    <View className="rounded-[28px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-5 py-7 items-center mb-4">
+                        <View className="h-12 w-12 rounded-2xl bg-rose-50 dark:bg-rose-950/50 items-center justify-center mb-3">
                             <ArrowUpRight size={22} color="#E11D48" />
                         </View>
-                        <View className="rounded-full bg-rose-50 border border-rose-100 px-3 py-1 mb-2.5">
-                            <Text className="text-[11px] tracking-wider text-rose-700 font-kumbhBold">
+                        <View className="rounded-full bg-rose-50 dark:bg-rose-950/50 border border-rose-100 dark:border-rose-900/60 px-3 py-1 mb-2.5">
+                            <Text className="text-[11px] tracking-wider text-rose-700 dark:text-rose-300 font-kumbhBold">
                                 EXPENSE
                             </Text>
                         </View>
-                        <Text className="text-[28px] font-kumbhBold text-[#111827]">
+                        <Text className="text-[28px] font-kumbhBold text-[#111827] dark:text-slate-50">
                             {amountStr}
                         </Text>
                     </View>
 
                     {/* Details panel */}
-                    <View className="rounded-[28px] bg-white border border-gray-100 px-5 py-2">
+                    <View className="rounded-[28px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-5 py-2">
                         <KV label="Amount" value={amountStr} />
                         <KV label="Date" value={dateStr} />
                         <KV label="Description" value={descStr || "—"} isLast />
@@ -227,13 +227,13 @@ function KV({
     return (
         <View
             className={`flex-row items-start justify-between py-3.5 gap-8 ${
-                isLast ? "" : "border-b border-gray-100"
+                isLast ? "" : "border-b border-gray-100 dark:border-[#243049]"
             }`}
         >
-            <Text className="text-[13px] text-[#6B7280] font-kumbh shrink-0">
+            <Text className="text-[13px] text-[#6B7280] dark:text-slate-400 font-kumbh shrink-0">
                 {label}
             </Text>
-            <Text className="flex-1 text-right text-[14px] font-kumbhBold text-[#111827]">
+            <Text className="flex-1 text-right text-[14px] font-kumbhBold text-[#111827] dark:text-slate-50">
                 {value}
             </Text>
         </View>

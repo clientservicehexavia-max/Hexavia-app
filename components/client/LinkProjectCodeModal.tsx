@@ -71,17 +71,17 @@ export default function LinkProjectCodeModal({
             onRequestClose={handleClose}
         >
             <View className="flex-1 justify-center bg-black/45 px-5">
-                <View className="rounded-[28px] border border-gray-100 bg-white p-6">
-                    <Text className="font-kumbhBold text-xl text-[#111827]">
+                <View className="rounded-[28px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-6">
+                    <Text className="font-kumbhBold text-xl text-[#111827] dark:text-slate-50">
                         Link Your Project
                     </Text>
-                    <Text className="mt-2 font-kumbh text-sm leading-5 text-gray-500">
+                    <Text className="mt-2 font-kumbh text-sm leading-5 text-gray-500 dark:text-slate-400">
                         Enter your project code to connect your account to your
                         project chat.
                     </Text>
 
-                    <View className="mt-4 h-14 flex-row items-center rounded-2xl border border-gray-200 bg-[#F9FAFB] px-4">
-                        <Text className="font-kumbhBold text-base text-[#6B7280]">
+                    <View className="mt-4 h-14 flex-row items-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-4">
+                        <Text className="font-kumbhBold text-base text-[#6B7280] dark:text-slate-400">
                             #
                         </Text>
                         <CustomTextInput
@@ -100,7 +100,7 @@ export default function LinkProjectCodeModal({
                         disabled={submitting || !normalized}
                         className={`mt-5 h-12 items-center justify-center rounded-2xl ${
                             submitting || !normalized
-                                ? "bg-gray-200"
+                                ? "bg-gray-200 dark:bg-[#27344E]"
                                 : "bg-primary"
                         }`}
                     >
@@ -110,7 +110,7 @@ export default function LinkProjectCodeModal({
                             <Text
                                 className={`font-kumbhBold ${
                                     submitting || !normalized
-                                        ? "text-gray-400"
+                                        ? "text-gray-400 dark:text-slate-400"
                                         : "text-white"
                                 }`}
                             >
@@ -123,16 +123,16 @@ export default function LinkProjectCodeModal({
                         <Pressable
                             onPress={handleClose}
                             disabled={submitting}
-                            className="mt-3 h-11 rounded-2xl items-center justify-center border border-gray-200"
+                            className="mt-3 h-11 rounded-2xl items-center justify-center border border-gray-200 dark:border-[#27344E]"
                         >
-                            <Text className="text-[#111827] font-kumbh">
+                            <Text className="text-[#111827] dark:text-slate-50 font-kumbh">
                                 Not now
                             </Text>
                         </Pressable>
                     ) : null}
 
                     {Platform.OS === "ios" ? (
-                        <Text className="text-xs text-gray-400 font-kumbh mt-3 text-center">
+                        <Text className="text-xs text-gray-400 dark:text-slate-400 font-kumbh mt-3 text-center">
                             You can request the project code from your project
                             manager.
                         </Text>

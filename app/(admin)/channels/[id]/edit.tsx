@@ -19,8 +19,10 @@ import HexButton from "@/components/ui/HexButton";
 import { showError, showSuccess } from "@/components/ui/toast";
 import { selectChannelById } from "@/redux/channels/channels.slice";
 import { useAppSelector } from "@/store/hooks";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 export default function EditChannel() {
+    const { colors } = useAppTheme();
     const router = useRouter();
     const { id } = useLocalSearchParams<{ id: string }>();
     const channel = useAppSelector(selectChannelById(id as string));
@@ -46,16 +48,16 @@ export default function EditChannel() {
     };
 
     return (
-        <SafeAreaView className="flex-1 bg-[#F5F7FB]">
+        <SafeAreaView className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]">
             {/* Header */}
             <View className="px-5 pt-4 pb-3 flex-row items-center justify-between gap-4">
                 <Pressable
                     onPress={() => router.back()}
-                    className="w-10 h-10 rounded-full bg-white border border-gray-100 items-center justify-center"
+                    className="w-10 h-10 rounded-full bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] items-center justify-center"
                 >
-                    <ArrowLeft size={20} color="#111827" />
+                    <ArrowLeft size={20} color={colors.text} />
                 </Pressable>
-                <Text className="text-2xl font-kumbhBold text-[#111827]">
+                <Text className="text-2xl font-kumbhBold text-[#111827] dark:text-slate-50">
                     Edit Channel
                 </Text>
                 <View className="w-10" />
@@ -76,9 +78,9 @@ export default function EditChannel() {
                     contentContainerClassName="px-5 pb-10 pt-3"
                     keyboardShouldPersistTaps="handled"
                 >
-                    <View className="rounded-[28px] bg-white border border-gray-100 p-5">
+                    <View className="rounded-[28px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] p-5">
                         <Field label="Name of Channel">
-                            <View className="rounded-2xl border border-gray-200 bg-[#F9FAFB] px-4 h-12 justify-center">
+                            <View className="rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-4 h-12 justify-center">
                                 <CustomTextInput
                                     placeholder="Enter Channel Name"
                                     value={name}
@@ -90,7 +92,7 @@ export default function EditChannel() {
                         </Field>
 
                         <Field label="Descriptions">
-                            <View className="rounded-2xl border border-gray-200 bg-[#F9FAFB] px-4 py-3">
+                            <View className="rounded-2xl border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] px-4 py-3">
                                 <CustomTextInput
                                     placeholder="Enter Description"
                                     value={desc}

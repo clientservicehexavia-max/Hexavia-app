@@ -22,8 +22,10 @@ import { updateAdminUser } from "@/redux/admin/admin.thunks";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { birthdayInputFromDate, birthdayPickerDate } from "@/utils/birthday";
 import { AtSign, CalendarDays, Mail, User } from "lucide-react-native";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 export default function EditStaff() {
+    const { colors } = useAppTheme();
     const router = useRouter();
     const dispatch = useAppDispatch();
     const isIOS = Platform.OS === "ios";
@@ -87,7 +89,7 @@ export default function EditStaff() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             <PlatformAdaptiveHeader
                 title="Edit Member"
@@ -111,17 +113,17 @@ export default function EditStaff() {
                     showsVerticalScrollIndicator={false}
                 >
                     {/* Member Preview Card */}
-                    <View className="mb-6 flex-row items-center rounded-[24px] border border-gray-100 bg-white p-4">
+                    <View className="mb-6 flex-row items-center rounded-[24px] border border-gray-100 dark:border-[#243049] bg-white dark:bg-[#151D30] p-4">
                         <EditAvatar uri={avatarUri} name={displayName} />
                         <View className="flex-1">
                             <Text
-                                className="font-kumbhBold text-[17px] text-[#111827]"
+                                className="font-kumbhBold text-[17px] text-[#111827] dark:text-slate-50"
                                 numberOfLines={1}
                             >
                                 {displayName}
                             </Text>
                             <Text
-                                className="mt-0.5 font-kumbh text-[13px] text-[#6B7280]"
+                                className="mt-0.5 font-kumbh text-[13px] text-[#6B7280] dark:text-slate-400"
                                 numberOfLines={1}
                             >
                                 {existing?.email ||
@@ -131,8 +133,8 @@ export default function EditStaff() {
                             </Text>
                         </View>
                         {existing?.role ? (
-                            <View className="ml-2 rounded-full bg-[#EEF2FF] px-3 py-1">
-                                <Text className="font-kumbhBold text-[11px] text-primary">
+                            <View className="ml-2 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] px-3 py-1">
+                                <Text className="font-kumbhBold text-[11px] text-primary dark:text-[#93A8FF]">
                                     {formatRole(existing.role)}
                                 </Text>
                             </View>
@@ -141,9 +143,9 @@ export default function EditStaff() {
 
                     {/* Form Fields */}
                     <Field label="Full Name">
-                        <View className="h-14 flex-row items-center rounded-2xl border border-gray-200 bg-white px-4">
+                        <View className="h-14 flex-row items-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                             <View className="mr-3">
-                                <User size={18} color="#6B7280" />
+                                <User size={18} color={colors.iconMuted} />
                             </View>
                             <CustomTextInput
                                 placeholder="Enter full name"
@@ -156,9 +158,9 @@ export default function EditStaff() {
                     </Field>
 
                     <Field label="Username">
-                        <View className="h-14 flex-row items-center rounded-2xl border border-gray-200 bg-white px-4">
+                        <View className="h-14 flex-row items-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                             <View className="mr-3">
-                                <AtSign size={18} color="#6B7280" />
+                                <AtSign size={18} color={colors.iconMuted} />
                             </View>
                             <CustomTextInput
                                 placeholder="Enter username"
@@ -171,9 +173,9 @@ export default function EditStaff() {
                     </Field>
 
                     <Field label="Email Address">
-                        <View className="h-14 flex-row items-center rounded-2xl border border-gray-200 bg-white px-4">
+                        <View className="h-14 flex-row items-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                             <View className="mr-3">
-                                <Mail size={18} color="#6B7280" />
+                                <Mail size={18} color={colors.iconMuted} />
                             </View>
                             <CustomTextInput
                                 placeholder="Enter email"
@@ -189,17 +191,17 @@ export default function EditStaff() {
                     <Field label="Date of Birth">
                         <Pressable
                             onPress={() => setBirthdayPickerVisible(true)}
-                            className="h-14 flex-row items-center justify-between rounded-2xl border border-gray-200 bg-white px-4"
+                            className="h-14 flex-row items-center justify-between rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4"
                         >
                             <View className="flex-row items-center">
                                 <View className="mr-3">
-                                    <CalendarDays size={18} color="#6B7280" />
+                                    <CalendarDays size={18} color={colors.iconMuted} />
                                 </View>
                                 <Text
                                     className={`font-kumbh text-[15px] ${
                                         dateOfBirth.length === 0
-                                            ? "text-[#9CA3AF]"
-                                            : "text-[#111827]"
+                                            ? "text-[#9CA3AF] dark:text-slate-400"
+                                            : "text-[#111827] dark:text-slate-50"
                                     }`}
                                 >
                                     {dateOfBirth.length === 0
@@ -209,7 +211,7 @@ export default function EditStaff() {
                                           ).toLocaleDateString()}
                                 </Text>
                             </View>
-                            <Text className="font-kumbhBold text-xs text-primary">
+                            <Text className="font-kumbhBold text-xs text-primary dark:text-[#93A8FF]">
                                 Change
                             </Text>
                         </Pressable>
@@ -219,9 +221,9 @@ export default function EditStaff() {
                     <View className="mt-4 flex-row gap-3">
                         <Pressable
                             onPress={() => router.back()}
-                            className="h-14 flex-1 items-center justify-center rounded-2xl border border-gray-200 bg-white"
+                            className="h-14 flex-1 items-center justify-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30]"
                         >
-                            <Text className="font-kumbhBold text-[15px] text-[#374151]">
+                            <Text className="font-kumbhBold text-[15px] text-[#374151] dark:text-slate-200">
                                 Cancel
                             </Text>
                         </Pressable>
@@ -280,15 +282,15 @@ function EditAvatar({ uri, name }: { uri?: string; name: string }) {
             <Image
                 source={{ uri }}
                 onError={() => setFailed(true)}
-                className="mr-3.5 h-12 w-12 rounded-full bg-[#EEF2FF]"
+                className="mr-3.5 h-12 w-12 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949]"
                 resizeMode="cover"
             />
         );
     }
 
     return (
-        <View className="mr-3.5 h-12 w-12 items-center justify-center rounded-full bg-[#EEF2FF]">
-            <Text className="font-kumbhBold text-[15px] text-primary">
+        <View className="mr-3.5 h-12 w-12 items-center justify-center rounded-full bg-[#EEF2FF] dark:bg-[#1E2949]">
+            <Text className="font-kumbhBold text-[15px] text-primary dark:text-[#93A8FF]">
                 {getInitials(name)}
             </Text>
         </View>

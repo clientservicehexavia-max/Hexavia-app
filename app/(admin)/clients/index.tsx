@@ -3,6 +3,7 @@ import BottomSheetModal from "@/components/ui/BottomSheetModal";
 import { CustomTextInput } from "@/components/ui/CustomInput";
 import { useFocusEffect, useRouter } from "expo-router";
 import {
+    ChevronLeft,
     ChevronRight,
     Filter as FilterIcon,
     Gift,
@@ -32,6 +33,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import HeaderOverflowMenu from "@/components/common/HeaderOverflowMenu";
 import PlatformAdaptiveHeader from "@/components/common/PlatformAdaptiveHeader";
 import {
     selectAllClients,
@@ -42,8 +44,8 @@ import { setClientFilters } from "@/redux/client/client.slice";
 import { fetchAllClients } from "@/redux/client/client.thunks";
 import type { Client, ClientFilters } from "@/redux/client/client.types";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { dialPhone, openEmail, openWhatsApp } from "@/utils/contact";
 import clsx from "clsx";
+import { useAppTheme } from "@/hooks/useAppTheme";
 
 const STATUS_OPTS = ["active", "closed"] as const;
 const SOURCE_OPTS = [
@@ -95,6 +97,8 @@ function normalizeClientStatus(status?: string) {
 }
 
 export default function ClientsIndex() {
+    const { colors, isDark } = useAppTheme();
+    const listRef = useRef<FlatList<Client>>(null);
     const clients = useAppSelector(selectAllClients);
     const displayClients = useMemo(
         () => clients.filter((client) => !client?.isExternal),
@@ -364,7 +368,10 @@ export default function ClientsIndex() {
 
     const gotoPage = (page: number) => {
         const next = { ...filters, page };
-        if (page !== currentPage) dispatch(setClientFilters(next));
+        if (page !== currentPage) {
+            dispatch(setClientFilters(next));
+            listRef.current?.scrollToOffset({ offset: 0, animated: true });
+        }
     };
 
     const appliedFilterCount = useMemo(
@@ -452,68 +459,64 @@ export default function ClientsIndex() {
             edges={
                 isIOS ? ["left", "right"] : ["top", "left", "right", "bottom"]
             }
-            className="flex-1 bg-[#F5F7FB]"
+            className="flex-1 bg-[#F5F7FB] dark:bg-[#0B1120]"
         >
             {/* Header */}
             <PlatformAdaptiveHeader
                 title="Clients"
                 backgroundColor="#F5F7FB"
                 headerRight={({ tintColor }) => (
-                    <View className="flex-row items-center gap-2 ios:mr-3">
-                        <Pressable
-                            onPress={() =>
-                                router.push({
-                                    pathname: "/(admin)/birthdays",
-                                    params: { filter: "clients" },
-                                })
-                            }
-                            className="h-10 w-10 items-center justify-center rounded-full bg-white border border-gray-200"
-                        >
-                            <Gift size={18} color={tintColor ?? "#111827"} />
-                            {birthdayCount > 0 ? (
-                                <View className="absolute -right-0.5 -top-0.5 min-w-4 h-4 rounded-full bg-amber-500 px-1 items-center justify-center">
-                                    <Text className="text-[9px] leading-3 font-kumbhBold text-white">
-                                        {birthdayCount > 99
-                                            ? "99+"
-                                            : birthdayCount}
-                                    </Text>
-                                </View>
-                            ) : null}
-                        </Pressable>
-                        <Pressable
-                            onPress={() => setShowFilters(true)}
-                            className={clsx(
-                                "w-10 h-10 rounded-full items-center justify-center border",
-                                hasAppliedFilters
-                                    ? "bg-[#EEF2FF] border-primary/30"
-                                    : "bg-white border-gray-200",
-                            )}
-                        >
-                            <FilterIcon
-                                size={18}
-                                color={
-                                    hasAppliedFilters
-                                        ? "#4C5FAB"
-                                        : (tintColor ?? "#111827")
-                                }
-                            />
-                            {hasAppliedFilters ? (
-                                <View className="absolute -right-0.5 -top-0.5 min-w-4 h-4 rounded-full bg-primary px-1 items-center justify-center">
-                                    <Text className="text-[9px] leading-3 font-kumbhBold text-white">
-                                        {appliedFilterCount}
-                                    </Text>
-                                </View>
-                            ) : null}
-                        </Pressable>
-                        <Pressable
-                            onPress={() =>
-                                router.push("/(admin)/clients/create")
-                            }
-                            className="w-10 h-10 rounded-full items-center justify-center bg-primary"
-                        >
-                            <Plus size={20} color="#FFFFFF" />
-                        </Pressable>
-                    </View>
+                    <HeaderOverflowMenu
+                        tintColor={tintColor}
+                        wrapperClassName="ios:mr-3"
+                        items={[
+                            {
+                                key: "create",
+                                title: "Add Client",
+                                sfSymbol: "plus",
+                                icon: (
+                                    <Plus
+                                        size={18}
+                                        color={colors.primaryText}
+                                    />
+                                ),
+                                onPress: () =>
+                                    router.push("/(admin)/clients/create"),
+                            },
+                            {
+                                key: "filters",
+                                title: hasAppliedFilters
+                                    ? `Filter (${appliedFilterCount})`
+                                    : "Filter",
+                                sfSymbol: "line.3.horizontal.decrease.circle",
+                                icon: (
+                                    <FilterIcon
+                                        size={18}
+                                        color={
+                                            hasAppliedFilters
+                                                ? colors.primary
+                                                : colors.text
+                                        }
+                                    />
+                                ),
+                                onPress: () => setShowFilters(true),
+                            },
+                            {
+                                key: "birthdays",
+                                title:
+                                    birthdayCount > 0
+                                        ? `Birthdays (${birthdayCount})`
+                                        : "Birthdays",
+                                sfSymbol: "gift",
+                                icon: <Gift size={18} color={colors.text} />,
+                                onPress: () =>
+                                    router.push({
+                                        pathname: "/(admin)/birthdays",
+                                        params: { filter: "clients" },
+                                    }),
+                            },
+                        ]}
+                    />
                 )}
                 headerLeft={() => null}
             />
@@ -521,17 +524,18 @@ export default function ClientsIndex() {
             {loading && clients.length === 0 && !refreshing ? (
                 <View className="flex-1 items-center justify-center">
                     <ActivityIndicator color="#4C5FAB" />
-                    <Text className="mt-2 text-[#6B7280] font-kumbh">
+                    <Text className="mt-2 text-[#6B7280] dark:text-slate-400 font-kumbh">
                         Loading clients…
                     </Text>
                 </View>
             ) : (
                 <>
                     <FlatList
+                        ref={listRef}
                         data={pagedList}
                         keyExtractor={(item) => item._id}
                         contentContainerStyle={{
-                            paddingBottom: totalPages > 1 ? 100 : 24,
+                            paddingBottom: totalPages > 1 ? 84 : 24,
                             paddingHorizontal: 16,
                             paddingTop: 6,
                         }}
@@ -547,9 +551,9 @@ export default function ClientsIndex() {
                         ListHeaderComponent={
                             <View className="mb-3">
                                 {/* Search */}
-                                <View className="h-14 w-full flex-row items-center rounded-2xl border border-gray-200 bg-white px-4">
+                                <View className="h-14 w-full flex-row items-center rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] px-4">
                                     <View className="mr-3">
-                                        <Search size={18} color="#6B7280" />
+                                        <Search size={18} color={colors.iconMuted} />
                                     </View>
                                     <CustomTextInput
                                         value={query}
@@ -562,15 +566,15 @@ export default function ClientsIndex() {
                                         <Pressable
                                             onPress={() => setQuery("")}
                                             hitSlop={8}
-                                            className="ml-2 h-7 w-7 rounded-full bg-[#F3F4F6] items-center justify-center"
+                                            className="ml-2 h-7 w-7 rounded-full bg-[#F3F4F6] dark:bg-[#1D263B] items-center justify-center"
                                         >
-                                            <X size={14} color="#6B7280" />
+                                            <X size={14} color={colors.iconMuted} />
                                         </Pressable>
                                     ) : null}
                                 </View>
 
                                 {/* Status Tabs */}
-                                <View className="mt-3 h-11 flex-row rounded-2xl border border-gray-200 bg-white p-1">
+                                <View className="mt-3 h-11 flex-row rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] p-1">
                                     {(["all", "active", "closed"] as const).map(
                                         (t) => {
                                             const active = tab === t;
@@ -590,7 +594,7 @@ export default function ClientsIndex() {
                                                         className={`text-xs font-kumbhBold ${
                                                             active
                                                                 ? "text-white"
-                                                                : "text-[#6B7280]"
+                                                                : "text-[#6B7280] dark:text-slate-400"
                                                         }`}
                                                     >
                                                         {labelForTab(t)}
@@ -602,18 +606,18 @@ export default function ClientsIndex() {
                                 </View>
 
                                 {hasAppliedFilters ? (
-                                    <View className="mt-3 flex-row items-center justify-between rounded-2xl border border-primary/20 bg-[#EEF2FF] px-3.5 py-2">
-                                        <Text className="text-xs font-kumbhBold text-primary">
+                                    <View className="mt-3 flex-row items-center justify-between rounded-2xl border border-primary/20 dark:border-[#93A8FF]/35 bg-[#EEF2FF] dark:bg-[#1E2949] px-3.5 py-2">
+                                        <Text className="text-xs font-kumbhBold text-primary dark:text-[#93A8FF]">
                                             {appliedFilterCount} filter
                                             {appliedFilterCount > 1 ? "s" : ""}{" "}
                                             active
                                         </Text>
                                         <Pressable
                                             onPress={clearFilters}
-                                            className="flex-row items-center gap-1 rounded-full bg-white px-3 py-1"
+                                            className="flex-row items-center gap-1 rounded-full bg-white dark:bg-[#151D30] px-3 py-1"
                                         >
                                             <X size={12} color="#4C5FAB" />
-                                            <Text className="text-xs font-kumbhBold text-primary">
+                                            <Text className="text-xs font-kumbhBold text-primary dark:text-[#93A8FF]">
                                                 Clear
                                             </Text>
                                         </Pressable>
@@ -621,9 +625,9 @@ export default function ClientsIndex() {
                                 ) : null}
                             </View>
                         }
-                        ItemSeparatorComponent={() => <View className="h-3" />}
+                        ItemSeparatorComponent={() => <View className="h-2.5" />}
                         renderItem={({ item }) => (
-                            <View className="bg-white border border-gray-100 rounded-[24px] p-4">
+                            <View className="bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] rounded-[22px] p-3.5">
                                 <ClientRow
                                     item={item}
                                     onPress={(id) =>
@@ -636,14 +640,14 @@ export default function ClientsIndex() {
                             </View>
                         )}
                         ListEmptyComponent={
-                            <View className="mt-2 rounded-[24px] bg-white border border-gray-100 px-5 py-12 items-center">
-                                <View className="h-12 w-12 rounded-2xl bg-[#EEF2FF] items-center justify-center mb-3">
+                            <View className="mt-2 rounded-[24px] bg-white dark:bg-[#151D30] border border-gray-100 dark:border-[#243049] px-5 py-12 items-center">
+                                <View className="h-12 w-12 rounded-2xl bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mb-3">
                                     <Users size={22} color="#4C5FAB" />
                                 </View>
-                                <Text className="text-center text-[#111827] font-kumbhBold text-base">
+                                <Text className="text-center text-[#111827] dark:text-slate-50 font-kumbhBold text-base">
                                     No clients found
                                 </Text>
-                                <Text className="mt-1 text-center text-[#6B7280] font-kumbh text-sm">
+                                <Text className="mt-1 text-center text-[#6B7280] dark:text-slate-400 font-kumbh text-sm">
                                     Try adjusting your search, status, or timeframe.
                                 </Text>
                             </View>
@@ -651,51 +655,66 @@ export default function ClientsIndex() {
                     />
 
                     {totalPages > 1 && !query.trim() && (
-                        <View className="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-100 px-5 py-3">
-                            <View className="flex-row items-center justify-between">
+                        <View
+                            pointerEvents="box-none"
+                            className="absolute bottom-4 left-0 right-0 items-center"
+                        >
+                            <View
+                                className="flex-row items-center gap-2 rounded-full bg-white dark:bg-[#151D30] border border-gray-200/80 dark:border-[#243049] p-1.5"
+                                style={{
+                                    shadowColor: "#000",
+                                    shadowOpacity: isDark ? 0.28 : 0.08,
+                                    shadowRadius: 12,
+                                    shadowOffset: { width: 0, height: 4 },
+                                    elevation: 4,
+                                }}
+                            >
                                 <Pressable
                                     disabled={!canPrev}
                                     onPress={() => gotoPage(currentPage - 1)}
-                                    className={`px-4 py-2 rounded-2xl border ${
-                                        canPrev
-                                            ? "bg-white border-gray-200"
-                                            : "bg-gray-50 border-gray-100"
+                                    hitSlop={6}
+                                    accessibilityRole="button"
+                                    accessibilityLabel="Previous page"
+                                    className={`h-8 w-8 rounded-full items-center justify-center bg-[#F3F4F6] dark:bg-[#1D263B] ${
+                                        canPrev ? "active:opacity-75" : "opacity-35"
                                     }`}
                                 >
-                                    <Text
-                                        className={`font-kumbhBold text-sm ${
+                                    <ChevronLeft
+                                        size={16}
+                                        color={
                                             canPrev
-                                                ? "text-[#111827]"
-                                                : "text-gray-400"
-                                        }`}
-                                    >
-                                        Prev
-                                    </Text>
+                                                ? colors.text
+                                                : colors.iconMuted
+                                        }
+                                    />
                                 </Pressable>
 
-                                <Text className="font-kumbhBold text-xs text-[#6B7280]">
-                                    Page {currentPage} / {totalPages} •{" "}
-                                    {totalClients} clients
+                                <Text className="px-2.5 font-kumbhBold text-xs text-[#111827] dark:text-slate-100">
+                                    {currentPage}
+                                    <Text className="font-kumbh text-[#9CA3AF] dark:text-slate-400">
+                                        {" "}
+                                        / {totalPages}
+                                    </Text>
                                 </Text>
 
                                 <Pressable
                                     disabled={!canNext}
                                     onPress={() => gotoPage(currentPage + 1)}
-                                    className={`px-4 py-2 rounded-2xl border ${
-                                        canNext
-                                            ? "bg-white border-gray-200"
-                                            : "bg-gray-50 border-gray-100"
+                                    hitSlop={6}
+                                    accessibilityRole="button"
+                                    accessibilityLabel="Next page"
+                                    className={`h-8 w-8 rounded-full items-center justify-center bg-[#F3F4F6] dark:bg-[#1D263B] ${
+                                        canNext ? "active:opacity-75" : "opacity-35"
                                     }`}
                                 >
-                                    <Text
-                                        className={`font-kumbhBold text-sm ${
+                                    <ChevronRight
+                                        size={16}
+                                        color={
                                             canNext
-                                                ? "text-[#111827]"
-                                                : "text-gray-400"
-                                        }`}
-                                    >
-                                        Next
-                                    </Text>
+                                                ? colors.text
+                                                : colors.iconMuted
+                                        }
+                                    />
                                 </Pressable>
                             </View>
                         </View>
@@ -748,6 +767,7 @@ function ClientRow({
     item: Client;
     onPress: (id: string) => void;
 }) {
+    const { colors } = useAppTheme();
     const name = item.name || "Unknown";
     const updatedAt =
         (item as any).updatedAt ??
@@ -757,143 +777,92 @@ function ClientRow({
     const badgeText = item.status
         ? capitalize(normalizeClientStatus(item.status))
         : "—";
-    const badgeStyle =
+    const badgeTone =
         item.status === "closed" ||
         item.status === "completed" ||
         item.status === "past"
-            ? "bg-[#EEF2FF] text-primary"
+            ? {
+                  bg: "bg-[#EEF2FF] dark:bg-[#1E2949]",
+                  text: "text-primary dark:text-[#93A8FF]",
+              }
             : item.status === "pending"
-              ? "bg-amber-50 text-amber-700"
+              ? {
+                    bg: "bg-amber-50 dark:bg-amber-950/50",
+                    text: "text-amber-700 dark:text-amber-300",
+                }
               : item.status === "active" || item.status === "current"
-                ? "bg-emerald-50 text-emerald-700"
-                : "bg-gray-100 text-gray-700";
+                ? {
+                      bg: "bg-emerald-50 dark:bg-emerald-950/50",
+                      text: "text-emerald-700 dark:text-emerald-300",
+                  }
+                : {
+                      bg: "bg-gray-100 dark:bg-[#1D263B]",
+                      text: "text-gray-700 dark:text-slate-200",
+                  };
 
     const initials = getInitials(name);
-    const contactLine = item.email || item.phoneNumber || "No contact info";
+    const subtitle =
+        item.projectName || item.email || item.phoneNumber || "No project name";
 
     return (
-        <Pressable onPress={() => onPress(item._id)}>
-            {/* Top summary header */}
+        <Pressable
+            onPress={() => onPress(item._id)}
+            className="active:opacity-80"
+        >
             <View className="flex-row items-center">
-                <View className="h-11 w-11 rounded-full bg-[#EEF2FF] items-center justify-center mr-3">
-                    <Text className="font-kumbhBold text-[14px] text-primary">
+                <View className="h-10 w-10 rounded-full bg-[#EEF2FF] dark:bg-[#1E2949] items-center justify-center mr-3">
+                    <Text className="font-kumbhBold text-[13px] text-primary dark:text-[#93A8FF]">
                         {initials}
                     </Text>
                 </View>
+
                 <View className="flex-1 mr-2">
                     <Text
-                        className="font-kumbhBold text-[16px] text-[#111827]"
+                        className="font-kumbhBold text-[15px] text-[#111827] dark:text-slate-50"
                         numberOfLines={1}
                     >
                         {name}
                     </Text>
                     <Text
-                        className="font-kumbh text-[13px] text-[#6B7280] mt-0.5"
+                        className="font-kumbh text-[12px] text-[#6B7280] dark:text-slate-400 mt-0.5"
                         numberOfLines={1}
                     >
-                        {item.projectName ?? "No project name"}
+                        {subtitle}
                     </Text>
                 </View>
-                <View className={`px-2.5 py-1 rounded-full ${badgeStyle}`}>
-                    <Text className="text-[11px] font-kumbhBold">
+
+                <View className={`px-2.5 py-1 rounded-full ${badgeTone.bg}`}>
+                    <Text
+                        className={`text-[11px] font-kumbhBold ${badgeTone.text}`}
+                    >
                         {badgeText}
                     </Text>
                 </View>
             </View>
 
-            {/* Key info strip */}
-            <View className="mt-3 rounded-2xl bg-[#F5F7FB] px-3.5 py-2.5 flex-row items-center justify-between gap-2">
-                <View className="flex-1">
-                    <Text className="font-kumbh text-[11px] text-[#6B7280]">
-                        Receivable
-                    </Text>
+            <View className="mt-3 pt-2.5 border-t border-gray-100 dark:border-[#243049] flex-row items-center justify-between">
+                <View className="flex-1 flex-row items-center mr-2">
                     <Text
-                        className="font-kumbhBold text-[14px] text-[#111827] mt-0.5"
+                        className="font-kumbhBold text-[13px] text-[#111827] dark:text-slate-100"
                         numberOfLines={1}
                     >
                         {formatMoney(item.payableAmount)}
                     </Text>
+                    {item.industry ? (
+                        <Text
+                            className="ml-2 font-kumbh text-[12px] text-[#6B7280] dark:text-slate-400"
+                            numberOfLines={1}
+                        >
+                            • {item.industry}
+                        </Text>
+                    ) : null}
                 </View>
-                <View className="flex-1 items-center">
-                    <Text className="font-kumbh text-[11px] text-[#6B7280]">
-                        Industry
-                    </Text>
-                    <Text
-                        className="font-kumbhBold text-[13px] text-primary mt-0.5"
-                        numberOfLines={1}
-                    >
-                        {item.industry ?? "—"}
-                    </Text>
-                </View>
-                <View className="flex-1 items-end">
-                    <Text className="font-kumbh text-[11px] text-[#6B7280]">
-                        Engagement
-                    </Text>
-                    <Text
-                        className="font-kumbhBold text-[13px] text-[#111827] mt-0.5"
-                        numberOfLines={1}
-                    >
-                        {item.engagement ?? "—"}
-                    </Text>
-                </View>
-            </View>
 
-            {/* Compact contact & meta footer */}
-            <View className="mt-3 pt-2.5 border-t border-gray-100 flex-row items-center justify-between">
-                <View className="flex-1 mr-2">
-                    <Text
-                        className="font-kumbh text-[12px] text-[#374151]"
-                        numberOfLines={1}
-                    >
-                        {contactLine}
-                    </Text>
-                    <Text
-                        className="font-kumbh text-[11px] text-[#9CA3AF] mt-0.5"
-                        numberOfLines={1}
-                    >
-                        {item.source ? `${item.source} • ` : ""}
+                <View className="flex-row items-center gap-1">
+                    <Text className="font-kumbh text-[11px] text-[#9CA3AF] dark:text-slate-400">
                         {formatShortDate(updatedAt)}
                     </Text>
-                </View>
-
-                <View className="flex-row items-center gap-1.5">
-                    {item.email ? (
-                        <Pressable
-                            onPress={(event: any) => {
-                                event?.stopPropagation?.();
-                                openEmail(item.email);
-                            }}
-                            className="w-8 h-8 rounded-full border border-gray-200 bg-[#F9FAFB] items-center justify-center"
-                            accessibilityLabel="Email client"
-                        >
-                            <Mail size={14} color="#4C5FAB" />
-                        </Pressable>
-                    ) : null}
-                    {item.phoneNumber ? (
-                        <>
-                            <Pressable
-                                onPress={(event: any) => {
-                                    event?.stopPropagation?.();
-                                    dialPhone(item.phoneNumber);
-                                }}
-                                className="w-8 h-8 rounded-full border border-gray-200 bg-[#F9FAFB] items-center justify-center"
-                                accessibilityLabel="Call client"
-                            >
-                                <Phone size={14} color="#4C5FAB" />
-                            </Pressable>
-                            <Pressable
-                                onPress={(event: any) => {
-                                    event?.stopPropagation?.();
-                                    openWhatsApp(item.phoneNumber);
-                                }}
-                                className="w-8 h-8 rounded-full border border-gray-200 bg-[#F9FAFB] items-center justify-center"
-                                accessibilityLabel="Message on WhatsApp"
-                            >
-                                <MessageCircle size={14} color="#10B981" />
-                            </Pressable>
-                        </>
-                    ) : null}
-                    <ChevronRight size={16} color="#9CA3AF" />
+                    <ChevronRight size={15} color={colors.iconMuted} />
                 </View>
             </View>
         </Pressable>
@@ -921,7 +890,7 @@ function Row({
         <View className="flex-row items-center py-1.5">
             {/* Fixed label column */}
             <Text
-                className="w-24 text-[13px] text-[#6B7280] font-kumbh"
+                className="w-24 text-[13px] text-[#6B7280] dark:text-slate-400 font-kumbh"
                 numberOfLines={1}
             >
                 {label}
@@ -933,7 +902,7 @@ function Row({
                     right
                 ) : (
                     <Text
-                        className="flex-1 min-w-0 text-[13px] text-[#111827] font-kumbhBold text-right"
+                        className="flex-1 min-w-0 text-[13px] text-[#111827] dark:text-slate-50 font-kumbhBold text-right"
                         numberOfLines={1}
                         ellipsizeMode="tail"
                     >
@@ -950,7 +919,7 @@ function Row({
                                     event?.stopPropagation?.();
                                     action.onPress();
                                 }}
-                                className="w-8 h-8 rounded-full border border-gray-200 bg-[#F9FAFB] items-center justify-center ml-1.5"
+                                className="w-8 h-8 rounded-full border border-gray-200 dark:border-[#27344E] bg-[#F9FAFB] dark:bg-[#1D263B] items-center justify-center ml-1.5"
                                 accessibilityLabel={action.label}
                             >
                                 <action.icon size={14} color="#4C5FAB" />
@@ -990,6 +959,7 @@ function FilterModal({
     onApply,
     onClear,
 }: FilterModalProps) {
+    const { colors } = useAppTheme();
     const activeCount = [
         form.status,
         form.industry,
@@ -1010,10 +980,10 @@ function FilterModal({
         >
             <View className="mb-4 flex-row items-center justify-between">
                 <View>
-                    <Text className="text-xl font-kumbhBold text-gray-900">
+                    <Text className="text-xl font-kumbhBold text-gray-900 dark:text-slate-50">
                         Filter Clients
                     </Text>
-                    <Text className="mt-1 text-xs font-kumbh text-gray-500">
+                    <Text className="mt-1 text-xs font-kumbh text-gray-500 dark:text-slate-400">
                         {activeCount
                             ? `${activeCount} active filter${activeCount > 1 ? "s" : ""}`
                             : "No filters applied"}
@@ -1021,10 +991,10 @@ function FilterModal({
                 </View>
                 <Pressable
                     onPress={onClose}
-                    className="h-9 w-9 items-center justify-center rounded-full bg-gray-100"
+                    className="h-9 w-9 items-center justify-center rounded-full bg-gray-100 dark:bg-[#1D263B]"
                     accessibilityLabel="Close filters"
                 >
-                    <X size={17} color="#374151" />
+                    <X size={17} color={colors.textSecondary} />
                 </Pressable>
             </View>
 
@@ -1110,19 +1080,19 @@ function FilterModal({
             </Field>
 
             {/* Actions */}
-            <View className="flex-row items-center justify-between border-t border-gray-100 pt-4 mt-2">
+            <View className="flex-row items-center justify-between border-t border-gray-100 dark:border-[#243049] pt-4 mt-2">
                 <Pressable
                     onPress={onClear}
-                    className="h-12 px-4 rounded-2xl border border-gray-200 bg-white items-center justify-center"
+                    className="h-12 px-4 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] items-center justify-center"
                 >
-                    <Text className="font-kumbhBold text-sm text-[#374151]">Clear</Text>
+                    <Text className="font-kumbhBold text-sm text-[#374151] dark:text-slate-200">Clear</Text>
                 </Pressable>
                 <View className="flex-row gap-2.5">
                     <Pressable
                         onPress={onClose}
-                        className="h-12 px-4 rounded-2xl border border-gray-200 bg-white items-center justify-center"
+                        className="h-12 px-4 rounded-2xl border border-gray-200 dark:border-[#27344E] bg-white dark:bg-[#151D30] items-center justify-center"
                     >
-                        <Text className="font-kumbhBold text-sm text-[#374151]">Cancel</Text>
+                        <Text className="font-kumbhBold text-sm text-[#374151] dark:text-slate-200">Cancel</Text>
                     </Pressable>
                     <Pressable
                         onPress={onApply}
@@ -1147,7 +1117,7 @@ export function Field({
 }) {
     return (
         <View className="mb-3">
-            <Text className="text-[13px] font-kumbhBold text-gray-700 mb-1.5">
+            <Text className="text-[13px] font-kumbhBold text-gray-700 dark:text-slate-200 mb-1.5">
                 {label}
             </Text>
             {children}
@@ -1176,12 +1146,12 @@ function PillGroup({
                         onPress={() => onChange(opt)}
                         className={`px-3.5 py-2 rounded-full border ${
                             active
-                                ? "bg-primary/10 border-primary/50"
-                                : "bg-white border-gray-200"
+                                ? "bg-primary/10 dark:bg-[#4C5FAB]/25 border-primary/50 dark:border-[#93A8FF]/60"
+                                : "bg-white dark:bg-[#151D30] border-gray-200 dark:border-[#27344E]"
                         }`}
                     >
                         <Text
-                            className={`text-xs font-kumbh ${active ? "text-primary font-kumbhBold" : "text-gray-700"}`}
+                            className={`text-xs font-kumbh ${active ? "text-primary dark:text-[#93A8FF] font-kumbhBold" : "text-gray-700 dark:text-slate-200"}`}
                         >
                             {filterLabel(opt)}
                         </Text>
@@ -1207,12 +1177,12 @@ function PillGroup({
                         onPress={() => onChange(item)}
                         className={`px-3.5 py-2 rounded-full border ${
                             active
-                                ? "bg-primary/10 border-primary/50"
-                                : "bg-white border-gray-200"
+                                ? "bg-primary/10 dark:bg-[#4C5FAB]/25 border-primary/50 dark:border-[#93A8FF]/60"
+                                : "bg-white dark:bg-[#151D30] border-gray-200 dark:border-[#27344E]"
                         }`}
                     >
                         <Text
-                            className={`text-xs font-kumbh ${active ? "text-primary font-kumbhBold" : "text-gray-700"}`}
+                            className={`text-xs font-kumbh ${active ? "text-primary dark:text-[#93A8FF] font-kumbhBold" : "text-gray-700 dark:text-slate-200"}`}
                         >
                             {filterLabel(item)}
                         </Text>
@@ -1302,14 +1272,14 @@ function RangeTabs({
                         className={clsx(
                             "flex-1 py-2 rounded-full border items-center justify-center",
                             active
-                                ? "bg-[#EEF2FF] border-primary/40"
-                                : "bg-white border-gray-200",
+                                ? "bg-[#EEF2FF] dark:bg-[#1E2949] border-primary/40 dark:border-[#93A8FF]/50"
+                                : "bg-white dark:bg-[#151D30] border-gray-200 dark:border-[#27344E]",
                         )}
                     >
                         <Text
                             className={clsx(
                                 "font-kumbhBold text-xs",
-                                active ? "text-primary" : "text-[#6B7280]",
+                                active ? "text-primary dark:text-[#93A8FF]" : "text-[#6B7280] dark:text-slate-400",
                             )}
                         >
                             {opt}
