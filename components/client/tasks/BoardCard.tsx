@@ -1,3 +1,4 @@
+import { CalendarDays } from "lucide-react-native";
 import React, { useMemo } from "react";
 import { Pressable, Text, View, type ViewStyle } from "react-native";
 
@@ -7,6 +8,8 @@ type Props = {
     description?: string | null;
     statusLabel: string;
     assignees?: string[];
+    dueDateLabel?: string | null;
+    isOverdue?: boolean;
 
     /** Background color for the card (e.g., STATUS_BGS[status].bgColor) */
     cardBg?: string;
@@ -44,6 +47,8 @@ export default function BoardCard({
     description,
     statusLabel,
     assignees,
+    dueDateLabel,
+    isOverdue = false,
     cardBg = "#7380BD",
     pillBg,
     pillText,
@@ -147,19 +152,51 @@ export default function BoardCard({
             )}
 
             <View
-                className="mt-2 self-start px-3.5 py-1.5 rounded-full"
-                style={{
-                    backgroundColor: chipBg,
-                    borderWidth: 1,
-                    borderColor: hairline,
-                }}
+                className="mt-2 flex-row flex-wrap items-center"
+                style={{ gap: 6 }}
             >
-                <Text
-                    className="text-[12px] font-kumbhBold"
-                    style={{ color: chipText }}
+                <View
+                    className="px-3.5 py-1.5 rounded-full"
+                    style={{
+                        backgroundColor: chipBg,
+                        borderWidth: 1,
+                        borderColor: hairline,
+                    }}
                 >
-                    {statusLabel}
-                </Text>
+                    <Text
+                        className="text-[12px] font-kumbhBold"
+                        style={{ color: chipText }}
+                    >
+                        {statusLabel}
+                    </Text>
+                </View>
+
+                {dueDateLabel ? (
+                    <View
+                        className="flex-row items-center px-3 py-1.5 rounded-full"
+                        style={{
+                            gap: 5,
+                            backgroundColor: isOverdue ? "#FEE2E2" : surface,
+                            borderWidth: 1,
+                            borderColor: isOverdue ? "#FCA5A5" : hairline,
+                        }}
+                    >
+                        <CalendarDays
+                            size={12}
+                            color={isOverdue ? "#B91C1C" : titleColor}
+                        />
+                        <Text
+                            className="text-[11px] font-kumbhBold"
+                            style={{
+                                color: isOverdue ? "#B91C1C" : titleColor,
+                            }}
+                        >
+                            {isOverdue
+                                ? `Overdue • ${dueDateLabel}`
+                                : `Due ${dueDateLabel}`}
+                        </Text>
+                    </View>
+                ) : null}
             </View>
         </Container>
     );

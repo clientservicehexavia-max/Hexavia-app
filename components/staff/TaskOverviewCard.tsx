@@ -7,12 +7,18 @@ import { fetchPersonalTasks } from "@/redux/personalTasks/personalTasks.thunks";
 import { selectUser } from "@/redux/user/user.slice";
 import { fetchProfile } from "@/redux/user/user.thunks";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import {
+  formatTaskDueDate,
+  isTaskOverdue,
+  normalizeDueDate,
+} from "@/utils/taskDueDate";
 
 type UiTask = {
   id: string;
   title: string;
   description?: string | null;
   status: "in-progress" | "not-started" | "completed" | "canceled";
+  dueDate?: number | null;
   channelCode?: string | null;
   createdAt: number;
 };
@@ -49,6 +55,7 @@ export default function TasksOverviewCard() {
           title: t.title,
           description: t.description ?? null,
           status: fromApiStatus(t.status) as UiTask["status"],
+          dueDate: normalizeDueDate(t.dueDate),
           channelCode: "personal",
           createdAt:
             typeof t.createdAt === "number"
@@ -107,13 +114,27 @@ export default function TasksOverviewCard() {
                   {item.description}
                 </Text>
               )}
-              <View className="flex-row mt-2" style={{ gap: 12 }}>
+              <View className="flex-row flex-wrap mt-2" style={{ gap: 12 }}>
                 <Text className="font-kumbh text-[12px] text-[#6B7280]">
                   Type: Personal
                 </Text>
                 <Text className="font-kumbh text-[12px] text-[#6B7280]">
                   Status: {item.status.replace("_", " ")}
                 </Text>
+                {item.dueDate ? (
+                  <Text
+                    className="font-kumbhBold text-[12px]"
+                    style={{
+                      color: isTaskOverdue(item.dueDate, item.status)
+                        ? "#B91C1C"
+                        : "#6B7280",
+                    }}
+                  >
+                    {isTaskOverdue(item.dueDate, item.status)
+                      ? `Overdue: ${formatTaskDueDate(item.dueDate)}`
+                      : `Due: ${formatTaskDueDate(item.dueDate)}`}
+                  </Text>
+                ) : null}
               </View>
             </View>
           )}

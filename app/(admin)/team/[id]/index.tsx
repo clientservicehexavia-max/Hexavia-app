@@ -63,6 +63,17 @@ export default function StaffDetails() {
   const memberChannels = useAppSelector(selectChannelsForUser(userId));
 
   const name = user.fullname || user.username || user.email || "Unknown";
+  const lineManagerLabel = useMemo(() => {
+    const raw = (user as any).lineManager;
+    if (!raw) return "None";
+    if (typeof raw === "object") {
+      return raw.fullname || raw.username || raw.email || "None";
+    }
+    const found = users.find((u) => String(u._id) === String(raw));
+    return found
+      ? found.fullname || found.username || found.email || "None"
+      : "None";
+  }, [user, users]);
   const joined = formatDate(user.createdAt);
   const isIOS = Platform.OS === "ios";
   const [deletingUser, setDeletingUser] = useState(false);
@@ -146,7 +157,7 @@ export default function StaffDetails() {
       className="flex-1 bg-white"
     >
       {/* Header */}
-      <PlatformAdaptiveHeader title="Team Member Details" />
+      <PlatformAdaptiveHeader title="Member Details" />
 
       <ScrollView className="px-4">
         {/* Details */}
@@ -192,6 +203,7 @@ export default function StaffDetails() {
           <Row label="Username" value={user.username ?? "—"} />
           <Row label="Date of Birth" value={formatDate(user.dateOfBirth)} />
           <Row label="Role" value={formatRole(user.role)} />
+          <Row label="Line Manager" value={lineManagerLabel} />
           <Row label="Joined" value={joined} />
           <Row
             label="Status"

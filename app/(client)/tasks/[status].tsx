@@ -19,6 +19,11 @@ import { StatusKey, Task } from "@/features/staff/types";
 
 import { fromApiStatus } from "@/features/client/statusMap";
 import {
+  formatTaskDueDate,
+  isTaskOverdue,
+  normalizeDueDate,
+} from "@/utils/taskDueDate";
+import {
   makeSelectDefaultChannelId,
   selectStatus as selectChannelsStatus,
 } from "@/redux/channels/channels.selectors";
@@ -97,6 +102,7 @@ export default function StatusScreen() {
           title: String(t?.name ?? t?.title ?? "Untitled task"),
           description: t?.description ?? null,
           status: normalized, // one of: in-progress | not-started | completed | canceled
+          dueDate: normalizeDueDate(t?.dueDate),
           channelCode: channel?.code ?? "",
           channelId: t?.channelId ? String(t.channelId) : undefined,
           createdAt:
@@ -168,6 +174,8 @@ export default function StatusScreen() {
                 // you can keep these or let BoardCard auto-pick
                 pillBg="#D1FAE5"
                 pillText="#047857"
+                dueDateLabel={formatTaskDueDate(item.dueDate) || null}
+                isOverdue={isTaskOverdue(item.dueDate, item.status)}
               />
             </Pressable>
           )}

@@ -25,6 +25,7 @@ export interface Channel {
         updatedAt?: string;
         status: "not-started" | "in-progress" | "completed" | "canceled";
         visibility?: "internal" | "client";
+        dueDate?: string | null;
         members?: Array<
             | string
             | {
@@ -162,6 +163,7 @@ export interface CreateTaskBody {
     description?: string | null;
     status?: string;
     visibility?: "internal" | "client";
+    dueDate?: string | null;
     members?: string[];
 }
 export interface CreateTaskResponse {
@@ -175,6 +177,7 @@ export interface ImportTasksBody {
         name: string;
         description?: string | null;
         status?: string;
+        dueDate?: string | null;
     }[];
 }
 
@@ -185,6 +188,7 @@ export interface UpdateTaskBody {
     status?: string;
     description?: string | null;
     visibility?: "internal" | "client";
+    dueDate?: string | null;
 }
 export interface UpdateTaskResponse {
     message: string;

@@ -28,6 +28,7 @@ export const createPersonalTask = createAsyncThunk<
     name: string;
     description: string | null;
     status: PersonalApiStatus; // e.g. "not-started"
+    dueDate?: string | null;
   },
   { state: RootState }
 >("personalTasks/create", async (body, thunkApi) => {
@@ -37,6 +38,7 @@ export const createPersonalTask = createAsyncThunk<
       name: body.name,
       description: body.description ?? "",
       status: body.status,
+      ...(body.dueDate !== undefined ? { dueDate: body.dueDate } : {}),
     });
     return res.data;
   } catch (e: any) {
@@ -51,7 +53,9 @@ export const updatePersonalTask = createAsyncThunk<
   PersonalTaskApi | { task: PersonalTaskApi },
   {
     id: string;
-    changes: Partial<Pick<PersonalTaskApi, "name" | "description" | "status">>;
+    changes: Partial<
+      Pick<PersonalTaskApi, "name" | "description" | "status" | "dueDate">
+    >;
   },
   { state: RootState }
 >("personalTasks/update", async ({ id, changes }, thunkApi) => {
@@ -94,6 +98,7 @@ export const assignPersonalTask = createAsyncThunk<
     name: string;
     description: string | null;
     status: PersonalApiStatus;
+    dueDate?: string | null;
   },
   { state: RootState }
 >("personalTasks/assign", async (body, thunkApi) => {
@@ -103,6 +108,7 @@ export const assignPersonalTask = createAsyncThunk<
       description: body.description ?? "",
       assignedTo: body.assignedTo,
       status: body.status,
+      ...(body.dueDate !== undefined ? { dueDate: body.dueDate } : {}),
     });
     return res.data;
   } catch (e: any) {

@@ -32,6 +32,11 @@ import TaskDetailModal from "@/components/staff/tasks/modals/TaskDetailModal";
 import { fromApiStatus } from "@/features/client/statusMap";
 import type { PersonalTaskApi } from "@/features/staff/personalTasks.types";
 import type { Task } from "@/features/staff/types";
+import {
+    formatTaskDueDate,
+    isTaskOverdue,
+    normalizeDueDate,
+} from "@/utils/taskDueDate";
 
 type ApiTask = {
     _id: string;
@@ -223,6 +228,7 @@ export default function TaskBoard() {
                     title: api.name || "(Untitled Task)",
                     description: api.description || "",
                     status: uiStatus,
+                    dueDate: normalizeDueDate(t?.dueDate),
                     channelCode: chCode,
                     channelId: chId,
                     createdAt: normalizeCreatedAt(t),
@@ -249,6 +255,7 @@ export default function TaskBoard() {
                 title: api.name || "(Untitled Task)",
                 description: api.description || "",
                 status: uiStatus,
+                dueDate: normalizeDueDate(t?.dueDate),
                 channelCode: "Personal",
                 channelId: "personal",
                 createdAt: normalizeCreatedAt(t),
@@ -547,6 +554,24 @@ function Column({
                     >
                         {formatCreatedAt(t.ui.createdAt)}
                     </Text>
+
+                    {t.ui.dueDate ? (
+                        <Text
+                            className="mt-1 text-[11px] font-kumbhBold"
+                            style={{
+                                color: isTaskOverdue(
+                                    t.ui.dueDate,
+                                    t.ui.status,
+                                )
+                                    ? "#B91C1C"
+                                    : "#4C5FAB",
+                            }}
+                        >
+                            {isTaskOverdue(t.ui.dueDate, t.ui.status)
+                                ? `Overdue • ${formatTaskDueDate(t.ui.dueDate)}`
+                                : `Due ${formatTaskDueDate(t.ui.dueDate)}`}
+                        </Text>
+                    ) : null}
                 </Pressable>
             ))}
 

@@ -14,6 +14,7 @@ import {
 import { selectAllChannels } from "@/redux/channels/channels.slice";
 import { fetchChannels } from "@/redux/channels/channels.thunks";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { normalizeDueDate } from "@/utils/taskDueDate";
 import { Plus } from "lucide-react-native";
 import React, { useEffect, useMemo, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
@@ -47,6 +48,7 @@ export default function ClientTasksScreen() {
                             title: String(task?.name ?? "Untitled task"),
                             description: task?.description ?? null,
                             status,
+                            dueDate: normalizeDueDate((task as any)?.dueDate),
                             channelCode: project?.code ?? "",
                             channelId: project?._id ?? undefined,
                             createdAt:

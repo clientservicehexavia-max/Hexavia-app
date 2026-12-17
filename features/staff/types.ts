@@ -17,6 +17,7 @@ export type Task = {
     channelCode: string;
     channelId?: string;
     status: StatusKey;
+    dueDate?: number | null;
     createdAt: number;
     assignee?: TaskAssignee;
 };

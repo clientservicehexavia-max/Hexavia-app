@@ -17,6 +17,11 @@ import CreateTaskModal from "@/components/staff/tasks/modals/CreateTaskModal";
 import TaskDetailModal from "@/components/staff/tasks/modals/TaskDetailModal";
 import { fromApiStatus } from "@/features/client/statusMap";
 import { StatusKey, Task } from "@/features/staff/types";
+import {
+    formatTaskDueDate,
+    isTaskOverdue,
+    normalizeDueDate,
+} from "@/utils/taskDueDate";
 
 import {
     selectAllChannels,
@@ -133,6 +138,7 @@ export default function StatusScreen() {
                     title: String(t?.name ?? t?.title ?? "Untitled task"),
                     description: t?.description ?? null,
                     status: fromApiStatus(t?.status) as StatusKey,
+                    dueDate: normalizeDueDate(t?.dueDate),
                     channelCode: channelCode,
                     channelId: ch?._id
                         ? String(ch._id)
@@ -208,6 +214,13 @@ export default function StatusScreen() {
                                 cardBg={screenCardBg}
                                 pillBg="#D1FAE5"
                                 pillText="#047857"
+                                dueDateLabel={
+                                    formatTaskDueDate(item.dueDate) || null
+                                }
+                                isOverdue={isTaskOverdue(
+                                    item.dueDate,
+                                    item.status,
+                                )}
                             />
                         </Pressable>
                     )}

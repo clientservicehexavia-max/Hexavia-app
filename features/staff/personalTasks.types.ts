@@ -10,6 +10,7 @@ export interface PersonalTaskApi {
   name: string;
   description?: string | null;
   status: PersonalApiStatus;
+  dueDate?: string | null;
   createdAt: string | number;
   updatedAt?: string | number;
 }
@@ -19,6 +20,7 @@ export interface PersonalTaskUI {
   title: string;
   description: string | null;
   status: PersonalApiStatus;
+  dueDate?: number | null;
   createdAt: number;
   updatedAt?: number;
   channelCode?: "personal";

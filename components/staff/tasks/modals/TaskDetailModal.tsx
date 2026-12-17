@@ -1,6 +1,8 @@
 import { api } from "@/api/axios";
 import OptionSheet from "@/components/common/OptionSheet";
+import TaskDueDateField from "@/components/staff/tasks/TaskDueDateField";
 import { showError } from "@/components/ui/toast";
+import { toDueDateInput } from "@/utils/taskDueDate";
 import { fromApiStatus, toApiStatus } from "@/features/client/statusMap";
 import { StatusKey, TAB_ORDER, Task } from "@/features/staff/types";
 import {
@@ -90,6 +92,7 @@ export default function TaskDetailModal({
             description:
                 freshTaskAny?.description ?? task.description ?? null,
             status: fromApiStatus(freshTaskAny?.status) as StatusKey,
+            dueDate: freshTaskAny?.dueDate ?? task.dueDate ?? null,
         };
         hydratedTask.assignee = rawAssignee ?? null;
         return hydratedTask;
@@ -98,6 +101,9 @@ export default function TaskDetailModal({
     const [name, setName] = useState<string>(liveTask.title);
     const [desc, setDesc] = useState<string>(liveTask.description ?? "");
     const [pending, setPending] = useState<StatusKey>(liveTask.status);
+    const [dueDate, setDueDate] = useState<string>(() =>
+        toDueDateInput(liveTask.dueDate),
+    );
     const [saving, setSaving] = useState(false);
     const [assignedMember, setAssignedMember] = useState<{
         id: string;
@@ -124,6 +130,7 @@ export default function TaskDetailModal({
             setName(liveTask.title);
             setDesc(liveTask.description ?? "");
             setPending(liveTask.status);
+            setDueDate(toDueDateInput(liveTask.dueDate));
         }
     }, [visible, liveTask]);
 
@@ -326,8 +333,9 @@ export default function TaskDetailModal({
             name.trim() !== task.title ||
             (desc.trim() || "") !== (task.description?.trim() || "");
         const changedStatus = pending !== task.status;
-        return changedText || changedStatus;
-    }, [name, desc, pending, task]);
+        const changedDueDate = dueDate !== toDueDateInput(liveTask.dueDate);
+        return changedText || changedStatus || changedDueDate;
+    }, [name, desc, pending, dueDate, task, liveTask.dueDate]);
 
     const save = async () => {
         if (!canSave || saving || deleting) return;
@@ -341,6 +349,7 @@ export default function TaskDetailModal({
                 name: name.trim(),
                 description: desc.trim() === "" ? null : desc.trim(),
                 status: toApiStatus(pending),
+                dueDate: dueDate || null,
             };
 
             if (isPersonal) {
@@ -352,6 +361,7 @@ export default function TaskDetailModal({
                         name: payload.name,
                         description: payload.description,
                         status: payload.status,
+                        dueDate: payload.dueDate,
                     },
                     brr
                         ? { headers: { Authorization: `BRR ${brr}` } }
@@ -373,6 +383,7 @@ export default function TaskDetailModal({
                     name: payload.name,
                     description: payload.description,
                     status: payload.status,
+                    dueDate: payload.dueDate,
                 });
 
                 // console.log(res.data);
@@ -488,6 +499,12 @@ export default function TaskDetailModal({
                             placeholder="Add a short description"
                             className="font-kumbh text-[#111827] border border-[#E5E7EB] rounded-xl px-4 py-3"
                             style={{ minHeight: 120 }}
+                        />
+
+                        <TaskDueDateField
+                            value={dueDate}
+                            onChange={setDueDate}
+                            status={pending}
                         />
 
                         <Text className="font-kumbh text-[#6B7280] mt-4 mb-2">

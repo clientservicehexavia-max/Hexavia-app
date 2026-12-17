@@ -12,12 +12,21 @@ export type PromoteRole = Extract<
     "staff" | "clientservice" | "admin"
 >;
 
+export interface LineManagerSummary {
+    _id: string;
+    fullname?: string;
+    username?: string;
+    email?: string;
+    role?: AdminRole;
+}
+
 export interface AdminUser {
     _id: string;
     email: string;
     fullname?: string;
     username?: string;
     role: AdminRole;
+    lineManager?: string | LineManagerSummary | null;
     suspended?: boolean;
     createdAt?: string;
     updatedAt?: string;
@@ -54,6 +63,7 @@ export interface UpdateUserBody {
     username?: string;
     email?: string;
     dateOfBirth?: string | null;
+    lineManager?: string | null;
 }
 
 /** Channel member ops */

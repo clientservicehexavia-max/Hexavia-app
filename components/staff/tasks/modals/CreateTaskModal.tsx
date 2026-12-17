@@ -1,5 +1,6 @@
 import { api } from "@/api/axios";
 import OptionSheet from "@/components/common/OptionSheet";
+import TaskDueDateField from "@/components/staff/tasks/TaskDueDateField";
 import { showError, showSuccess } from "@/components/ui/toast";
 import { toApiStatus } from "@/features/client/statusMap";
 import { StatusKey, TAB_ORDER } from "@/features/staff/types";
@@ -96,6 +97,7 @@ export default function CreateTaskModal({
     const [desc, setDesc] = useState("");
     const [channelCode, setChannelCode] = useState("");
     const [status, setStatus] = useState<StatusKey>("in-progress");
+    const [dueDate, setDueDate] = useState("");
     const [showChannelPicker, setShowChannelPicker] = useState(false);
     const [selectedChannelId, setSelectedChannelId] = useState<string | null>(
         null,
@@ -128,6 +130,7 @@ export default function CreateTaskModal({
         setDesc("");
         setChannelCode("");
         setStatus("in-progress");
+        setDueDate("");
         setShowChannelPicker(false);
         setSelectedChannelId(null);
         setSelectedMemberId(null);
@@ -300,6 +303,7 @@ export default function CreateTaskModal({
                             name,
                             description,
                             status: toApiStatus(status) as any,
+                            dueDate: dueDate || null,
                         }),
                     ).unwrap();
 
@@ -318,6 +322,7 @@ export default function CreateTaskModal({
                             name,
                             description,
                             status: toApiStatus(status) as any,
+                            dueDate: dueDate || null,
                         }),
                     ).unwrap();
 
@@ -339,6 +344,7 @@ export default function CreateTaskModal({
                         name,
                         description,
                         status: toApiStatus(status),
+                        dueDate: dueDate || null,
                         members: selectedMemberId ? [selectedMemberId] : undefined,
                     }),
                 ).unwrap();
@@ -593,6 +599,13 @@ export default function CreateTaskModal({
                                                 )}
                                             </View>
                                         )}
+
+                                    {/* Due Date */}
+                                    <TaskDueDateField
+                                        value={dueDate}
+                                        onChange={setDueDate}
+                                        status={status}
+                                    />
 
                                     {/* Status */}
                                     <View className="mt-4">

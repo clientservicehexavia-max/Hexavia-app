@@ -18,6 +18,7 @@ import {
     fetchPersonalTasks,
 } from "@/redux/personalTasks/personalTasks.thunks";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { normalizeDueDate } from "@/utils/taskDueDate";
 import { StatusBar } from "expo-status-bar";
 import React, {
     useCallback,
@@ -286,6 +287,7 @@ export default function TaskScreen() {
                     title: String(t?.name ?? t?.title ?? "Untitled task"),
                     description: t?.description ?? null,
                     status: fromApiStatus(t?.status),
+                    dueDate: normalizeDueDate(t?.dueDate),
                     channelCode: code,
                     channelId: ch?._id
                         ? String(ch._id)
@@ -307,6 +309,7 @@ export default function TaskScreen() {
             title: t.title,
             description: t.description as any,
             status: t.status as StatusKey,
+            dueDate: normalizeDueDate(t.dueDate),
             channelCode: "personal",
             channelId: "personal",
             createdAt:

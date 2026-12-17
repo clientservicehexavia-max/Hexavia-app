@@ -34,6 +34,7 @@ import FabCreate from "@/components/staff/tasks/FabCreate";
 import CreateTaskModal from "@/components/staff/tasks/modals/CreateTaskModal";
 import TaskDetailModal from "@/components/staff/tasks/modals/TaskDetailModal";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { formatTaskDueDate, isTaskOverdue } from "@/utils/taskDueDate";
 
 import { showError } from "@/components/ui/toast";
 import {
@@ -1054,6 +1055,15 @@ export default function StatusScreen() {
                                                                 task.status
                                                             ].arrowBg
                                                         }
+                                                        dueDateLabel={
+                                                            formatTaskDueDate(
+                                                                task.dueDate,
+                                                            ) || null
+                                                        }
+                                                        isOverdue={isTaskOverdue(
+                                                            task.dueDate,
+                                                            task.status,
+                                                        )}
                                                     />
                                                     {selectionMode && taskId ? (
                                                         <View className="absolute right-6 top-4">

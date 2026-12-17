@@ -4,6 +4,7 @@ import type {
   PersonalTaskUI,
   PersonalTaskApi,
 } from "@/features/staff/personalTasks.types";
+import { normalizeDueDate } from "@/utils/taskDueDate";
 import {
   fetchPersonalTasks,
   createPersonalTask,
@@ -37,6 +38,7 @@ const toUI = (a: PersonalTaskApi): PersonalTaskUI => ({
   title: String(a.name ?? "Untitled task"),
   description: a.description ?? null,
   status: a.status,
+  dueDate: normalizeDueDate(a.dueDate),
   createdAt:
     typeof a.createdAt === "number"
       ? a.createdAt

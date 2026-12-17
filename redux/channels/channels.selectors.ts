@@ -1,4 +1,5 @@
 import type { RootState } from "@/store";
+import { normalizeDueDate } from "@/utils/taskDueDate";
 import { createSelector } from "@reduxjs/toolkit";
 import { Channel } from "./channels.types";
 
@@ -174,6 +175,7 @@ export type ChannelTask = {
     title: string;
     description: string | null;
     status: ChannelStatusKey;
+    dueDate?: number | null;
     channelCode: string;
     channelId?: string;
     createdAt: number;
@@ -200,6 +202,7 @@ export const makeSelectChannelTasksByChannelId = (channelId?: string | null) =>
                 title: String(t?.name ?? t?.title ?? "Untitled task"),
                 description: t?.description ?? null,
                 status: t?.status,
+                dueDate: normalizeDueDate(t?.dueDate),
                 channelCode: String((channel as any)?.code ?? ""),
                 channelId: t?.channelId
                     ? String(t.channelId)
